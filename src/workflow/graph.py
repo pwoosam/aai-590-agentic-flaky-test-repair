@@ -69,6 +69,7 @@ class Run:
             "retry_counts_by_category": retries,
             "rejection_reason": (last.reason if last else self.baseline.reason) or None,
             "validated": last.validated if last else None,
+            "maven_passed": bool(last and last.maven_passed),
             "wall_clock_seconds": round(
                 perf_counter()
                 - self.started
@@ -186,7 +187,9 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
         )
     verdict = run.verdict
     run.attempts[-1].update(
-        rejection_reason=verdict.reason or None, validated=verdict.validated
+        rejection_reason=verdict.reason or None,
+        validated=verdict.validated,
+        maven_passed=verdict.maven_passed,
     )
     if verdict.applied_patch is not None:
         run.candidate = verdict.applied_patch

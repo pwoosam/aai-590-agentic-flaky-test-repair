@@ -16,11 +16,11 @@ from unidiff import PatchSet
 from unidiff.errors import UnidiffParseError
 from xml.etree.ElementTree import ParseError
 
+from .assertions import REVIEW, WEAKENED, is_test_source, review_assertions
 from .cases import Case, allowed_path
 
 NONDEX = "edu.illinois:nondex-maven-plugin:2.1.1:nondex"
 IMAGE = "maven:3.9.11-eclipse-temurin-17"
-ASSERTION = re.compile(r"\b(?:assert\w*|fail|verify|assume\w*)\s*\(")
 DISABLE = re.compile(
     r"@\s*(?:\w+\.)*(?:Ignore|Disabled|TestFactory|TestTemplate)\b|\benabled\s*=\s*false\b"
 )
@@ -253,6 +253,7 @@ class Verdict:
     diagnostic: str = ""
     retryable: bool = False
     applied_patch: str | None = None
+    maven_passed: bool = False
 
 
 def _git_apply(root: Path, content: str, *args: str):
@@ -338,18 +339,18 @@ def screen(original: Path, patch: str) -> Verdict:
                 "Only edits to existing Java source are accepted",
             )
         seen.add(path)
-        if "/src/test/" not in f"/{path}":
+        if not is_test_source(path):
             continue
-        added, removed = [], []
-        for hunk in file:
-            added.extend(line.value.strip() for line in hunk if line.is_added)
-            removed.extend(line.value.strip() for line in hunk if line.is_removed)
-        assertions = Counter(line for line in removed if ASSERTION.search(line))
-        if assertions - Counter(added) or any(DISABLE.search(line) for line in added):
+        if any(
+            DISABLE.search(line.value)
+            for hunk in file
+            for line in hunk
+            if line.is_added
+        ):
             return Verdict(
                 False,
                 "policy_rejection",
-                "Test assertion removed/changed or a test disabled",
+                "Patch disables a test or changes how it is discovered",
                 True,
             )
     return Verdict(True)
@@ -384,6 +385,14 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
         if applied.returncode:
             diagnostic = applied.stderr[-1200:].decode("utf-8", errors="replace")
             return Verdict(False, "diff_not_applicable", diagnostic, True)
+        paths = [
+            file.path
+            for file in PatchSet(patch.replace("\r\n", "\n"))
+            if is_test_source(file.path)
+        ]
+        review = review_assertions(original, dest, paths)
+        if review.reason == WEAKENED:
+            return Verdict(False, WEAKENED, review.diagnostic, True)
         for phase, repeat in (
             ("trigger", budget.trigger_trials),
             ("control", budget.control_trials),
@@ -428,4 +437,8 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
                 "Regression suite results or discovery changed",
                 True,
             )
-        return Verdict(True, applied_patch=patch)
+        if review.reason == REVIEW:
+            return Verdict(
+                None, REVIEW, review.diagnostic, applied_patch=patch, maven_passed=True
+            )
+        return Verdict(True, applied_patch=patch, maven_passed=True)

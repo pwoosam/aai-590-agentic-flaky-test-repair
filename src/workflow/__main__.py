@@ -12,6 +12,7 @@ from pathlib import Path
 from time import perf_counter
 from zipfile import BadZipFile
 
+from .assertions import REVIEW
 from .cases import Case, load_cases, stage_archive
 from .experiment import (
     complete_rows,
@@ -103,6 +104,7 @@ def configure(args):
         "maven_images": args.image or "per_case_java_version",
         "regression_scope": args.regression_scope,
         "patch_line_endings": "match_source",
+        "assertion_policy": "purpose_v1",
         "jobs": args.jobs,
     }, live
 
@@ -273,6 +275,7 @@ async def execute(args):
                                 "rejection_reason": reason,
                                 "stop_reason": reason,
                                 "validated": None,
+                                "maven_passed": False,
                                 "wall_clock_seconds": round(perf_counter() - start, 4),
                                 "attempts": [],
                             },
@@ -340,6 +343,10 @@ async def execute(args):
                     (artifact / "diagnostic.txt").write_text(
                         diagnostic, encoding="utf-8"
                     )
+                    if run.verdict and run.verdict.reason == REVIEW:
+                        (artifact / "review.patch").write_bytes(
+                            run.candidate.encode("utf-8")
+                        )
                 save_row(args.output, run.record())
 
     slots = asyncio.Semaphore(args.jobs)

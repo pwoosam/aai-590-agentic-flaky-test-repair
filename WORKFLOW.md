@@ -10,6 +10,17 @@ context checks. Mixed-ending files require exact matching. The exported patch
 uses the same line endings as the patch that was tested. No changes are pushed
 and no PR is opened.
 
+The validator compares edited Java test assertions within their original method,
+not against ReproFlake's reference patches. It accepts supported order-independent
+rewrites that retain the expected values, including the published Hutool
+membership pattern, without treating order as part of the test's purpose. A
+size check that was already separate must stay in place unless its coverage is
+preserved. Removed checks with no replacement, vacuous replacements, and
+disabled tests still fail. For unfamiliar rewrites, a candidate that passes
+Maven is recorded as `assertion_review_required` and saved in `review.patch`,
+not counted as a validated repair. References can be audited separately without
+being exposed to the repair workflow.
+
 ## Run the vertical slice
 
 Use Python 3.11+, Git, a working Docker engine, and an authenticated Copilot

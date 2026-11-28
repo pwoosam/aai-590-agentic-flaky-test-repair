@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
+from .assertions import REVIEW
 from .graph import ARMS
 
 
@@ -133,8 +134,12 @@ def summarize(records, output: Path, *, manifest=None):
                 ),
                 "validated": validated,
                 "rejected": sum(row["validated"] is False for row in rows),
+                "needs_assertion_review": sum(
+                    row["rejection_reason"] == REVIEW for row in rows
+                ),
                 "inconclusive_or_not_attempted": sum(
-                    row["validated"] is None for row in rows
+                    row["validated"] is None and row["rejection_reason"] != REVIEW
+                    for row in rows
                 ),
                 "repair_rate_selected": rate(validated, len(rows)),
                 "repair_rate_reproduced": rate(validated, reproduced),
