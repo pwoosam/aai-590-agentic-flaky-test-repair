@@ -77,6 +77,9 @@ and matching 4-bit quantization. It must return the actual served model ID,
 object in each completion. For the base model `adapter_sha256` must be `null`.
 The endpoint should derive this metadata from the loaded model, not echo the
 request. Switching away from replay involves configuration, not a code edit.
+Run `python -m src.workflow doctor --qwen` to check both model identities
+without sending any case data. A live benchmark also runs this preflight
+before recording any case results.
 
 ```json
 {

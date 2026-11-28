@@ -7,7 +7,7 @@ import os
 import re
 import shutil
 import tempfile
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from time import perf_counter
 from zipfile import BadZipFile
@@ -23,13 +23,21 @@ from .experiment import (
 )
 from .graph import ARMS, Run, recipe_for, run_case
 from .maven import IMAGE, Budget, Maven
-from .providers import COORDINATOR, ProviderFailure, Qwen, Replay, coordinate
+from .providers import (
+    BASE,
+    COORDINATOR,
+    REVISION,
+    ProviderFailure,
+    Qwen,
+    Replay,
+    coordinate,
+)
 from .training_audit import audit
 
 FIXTURE = Path(__file__).resolve().parents[2] / "workflow_fixture"
 
 
-def live_setup(args):
+def live_setup():
     values = {}
     for key in (
         "QWEN_ENDPOINT",
@@ -84,7 +92,7 @@ def configure(args):
             else (50 if args.profile == "smoke" else 150)
         ),
     )
-    live = None if args.replay else live_setup(args)
+    live = None if args.replay else live_setup()
     return {
         "profile": args.profile,
         "budget": asdict(budget),
@@ -139,15 +147,23 @@ def case_rows(args):
     return rows
 
 
-def arm_provider(live, arm, args):
-    if args.replay:
-        return Replay(args.replay)
+def live_provider(live, arm):
     adapted = arm == "workflow-adapted"
     return Qwen(
         live["QWEN_ENDPOINT"],
         live["QWEN_ADAPTED_MODEL" if adapted else "QWEN_BASE_MODEL"],
         live["QWEN_ADAPTER_SHA256"] if adapted else None,
     )
+
+
+async def verify_live_models(live):
+    messages = [{"role": "user", "content": "Reply with READY. Do not write code."}]
+    for arm in ("workflow-base", "workflow-adapted"):
+        provider = replace(live_provider(live, arm), max_tokens=16)
+        try:
+            await provider.propose(messages)
+        except ProviderFailure as exc:
+            raise ProviderFailure(f"{arm} preflight failed: {exc}") from exc
 
 
 def save_row(output, result):
@@ -186,6 +202,8 @@ async def execute(args):
         )
         if len(rows) != len(order):
             raise ValueError("Frozen cohort is not fully available")
+    if live and args.profile == "benchmark":
+        await verify_live_models(live)
     manifest = {
         "settings": settings,
         "split": args.split,
@@ -282,7 +300,7 @@ async def execute(args):
                     budget,
                     original,
                     runner,
-                    arm_provider(live, arm, args),
+                    Replay(args.replay) if args.replay else live_provider(live, arm),
                     context,
                     args.coordinator,
                     recipe=recipe_for(case),
@@ -350,14 +368,23 @@ def freeze(args):
         raise ValueError("Freeze requires all validation cases and all arms")
     records = jsonl(args.validation / "runs.jsonl")
     complete_rows(records, val["case_ids"], ARMS)
+    if any(
+        record["split"] != "validation" or record["provider_mode"] != "live"
+        for record in records
+    ):
+        raise ValueError("Validation records include the wrong split or provider mode")
     if not all(
         any(row["arm"] == arm and row["attempt_count"] for row in records)
         for arm in ARMS
     ):
         raise ValueError("Require observed model proposals from all arms before freeze")
     audit = json.loads(args.training_audit.read_text(encoding="utf-8"))
-    if audit["adapter_sha256"] != val["settings"]["models"]["QWEN_ADAPTER_SHA256"]:
-        raise ValueError("Training audit is for a different adapter")
+    if (
+        audit["base"] != BASE
+        or audit["revision"] != REVISION
+        or audit["adapter_sha256"] != val["settings"]["models"]["QWEN_ADAPTER_SHA256"]
+    ):
+        raise ValueError("Training audit is for a different base or adapter")
     test = [row for row in rows if row["split"] == "test"]
     limit = args.limit if args.limit is not None else len(test)
     if not 1 <= limit <= len(test):
@@ -383,6 +410,11 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     doc = commands.add_parser("doctor")
     doc.add_argument("--coordinator", default=COORDINATOR)
+    doc.add_argument(
+        "--qwen",
+        action="store_true",
+        help="Also check both configured Qwen model identities",
+    )
     run = commands.add_parser("run")
     run.add_argument(
         "--split", choices=("fixture", "train", "validation", "test"), default="fixture"
@@ -429,10 +461,14 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "doctor":
+            live = live_setup() if args.qwen else None
             result = asyncio.run(
                 coordinate(("ready",), "provider connectivity check", args.coordinator)
             )
             print(f"{args.coordinator}: {result}")
+            if live:
+                asyncio.run(verify_live_models(live))
+                print("Qwen base and adapted model identities verified")
         elif args.command == "run":
             asyncio.run(execute(args))
         elif args.command == "freeze":
