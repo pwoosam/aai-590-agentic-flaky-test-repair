@@ -102,6 +102,7 @@ def configure(args):
         ),
         "maven_images": args.image or "per_case_java_version",
         "regression_scope": args.regression_scope,
+        "patch_line_endings": "match_source",
         "jobs": args.jobs,
     }, live
 
@@ -321,8 +322,8 @@ async def execute(args):
                 if run.verdict and run.verdict.validated:
                     artifact = args.output / case.case_id / arm
                     artifact.mkdir(parents=True, exist_ok=True)
-                    (artifact / "repair.patch").write_text(
-                        run.candidate, encoding="utf-8"
+                    (artifact / "repair.patch").write_bytes(
+                        run.candidate.encode("utf-8")
                     )
                     (artifact / "pr.md").write_text(
                         f"# Repair {case.test_name}\n\n"

@@ -188,6 +188,8 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
     run.attempts[-1].update(
         rejection_reason=verdict.reason or None, validated=verdict.validated
     )
+    if verdict.applied_patch is not None:
+        run.candidate = verdict.applied_patch
     if not verdict.validated:
         if verdict.retryable and len(run.attempts) < run.limit:
             run.retry_category = verdict.reason

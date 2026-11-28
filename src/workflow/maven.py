@@ -252,6 +252,7 @@ class Verdict:
     reason: str = ""
     diagnostic: str = ""
     retryable: bool = False
+    applied_patch: str | None = None
 
 
 def _git_apply(root: Path, content: str, *args: str):
@@ -262,12 +263,41 @@ def _git_apply(root: Path, content: str, *args: str):
     return subprocess.run(
         ["git", "apply", "--whitespace=nowarn", *args, "-"],
         cwd=root,
-        input=content,
+        input=content.encode("utf-8"),
         capture_output=True,
-        text=True,
         timeout=10,
         env=env,
     )
+
+
+def _match_source_line_endings(root: Path, patch: str) -> str:
+    """Keep diff headers LF while matching hunk lines to each target file."""
+    incoming = patch.split("\n")
+    lines = patch.replace("\r\n", "\n").split("\n")
+    for file in PatchSet("\n".join(lines)):
+        source = (root / file.path).read_bytes()
+        crlf_count = source.count(b"\r\n")
+        lf_count = source.count(b"\n")
+        if not crlf_count:
+            continue
+        mixed = crlf_count != lf_count
+        for hunk in file:
+            for line in hunk:
+                if line.diff_line_no is None or not (
+                    line.is_context or line.is_added or line.is_removed
+                ):
+                    continue
+                index = line.diff_line_no - 1
+                if (
+                    index + 1 == len(lines)
+                    or lines[index + 1] == r"\ No newline at end of file"
+                ):
+                    continue
+                if mixed:
+                    lines[index] = incoming[index]
+                else:
+                    lines[index] += "\r"
+    return "\n".join(lines)
 
 
 def screen(original: Path, patch: str) -> Verdict:
@@ -286,7 +316,7 @@ def screen(original: Path, patch: str) -> Verdict:
             "Only textual edits to existing source are accepted",
         )
     try:
-        parsed = PatchSet(patch)
+        parsed = PatchSet(patch.replace("\r\n", "\n"))
     except UnidiffParseError as exc:
         return Verdict(False, "malformed_diff", str(exc), True)
     if not parsed or not all(file for file in parsed):
@@ -345,12 +375,15 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
     with tempfile.TemporaryDirectory(prefix="reproflake-candidate-") as root:
         dest = Path(root) / "original-copy"
         shutil.copytree(original, dest)
+        patch = _match_source_line_endings(dest, patch)
         checked = _git_apply(dest, patch, "--check")
         if checked.returncode:
-            return Verdict(False, "diff_not_applicable", checked.stderr[-1200:], True)
+            diagnostic = checked.stderr[-1200:].decode("utf-8", errors="replace")
+            return Verdict(False, "diff_not_applicable", diagnostic, True)
         applied = _git_apply(dest, patch)
         if applied.returncode:
-            return Verdict(False, "diff_not_applicable", applied.stderr[-1200:], True)
+            diagnostic = applied.stderr[-1200:].decode("utf-8", errors="replace")
+            return Verdict(False, "diff_not_applicable", diagnostic, True)
         for phase, repeat in (
             ("trigger", budget.trigger_trials),
             ("control", budget.control_trials),
@@ -395,4 +428,4 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
                 "Regression suite results or discovery changed",
                 True,
             )
-        return Verdict(True)
+        return Verdict(True, applied_patch=patch)

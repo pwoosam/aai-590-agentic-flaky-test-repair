@@ -48,6 +48,16 @@ def fixture_case(arm, provider, attempts=3):
 
 
 class GraphTests(unittest.IsolatedAsyncioTestCase):
+    async def test_report_contains_the_applied_diff(self):
+        provider = FixtureProposal(["raw model diff"])
+        baseline = Baseline("reproduced", suite=Trial())
+        with patch("src.workflow.graph.reproduce", return_value=baseline), patch(
+            "src.workflow.graph.validate",
+            return_value=Verdict(True, applied_patch="tested diff\r\n"),
+        ):
+            run = await run_case(fixture_case("one-shot-base", provider))
+        self.assertEqual(run.candidate, "tested diff\r\n")
+
     async def exercise(self, arm, provider, verdicts, attempts=3):
         baseline = Baseline("reproduced", failure="original failure", suite=Trial())
         with patch("src.workflow.graph.reproduce", return_value=baseline), patch(

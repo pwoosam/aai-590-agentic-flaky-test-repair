@@ -4,8 +4,11 @@ The Python Microsoft Agent Framework graph reproduces an original Java/Maven
 failure before asking for a repair. Copilot GPT-6.1 Sol only coordinates; the
 configured Qwen model is the only live diff generator. Maven and deterministic
 validation code decide whether a candidate passes. Each retry asks for a full
-replacement diff against the same original source. No changes are pushed and
-no PR is opened.
+replacement diff against the same original source. Before apply, the validator
+matches diff lines to each target file's LF or CRLF endings without relaxing
+context checks. Mixed-ending files require exact matching. The exported patch
+uses the same line endings as the patch that was tested. No changes are pushed
+and no PR is opened.
 
 ## Run the vertical slice
 
