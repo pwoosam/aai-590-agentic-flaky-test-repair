@@ -1,0 +1,5 @@
+[
+  "not a unified diff",
+  "--- a/src/main/java/example/Value.java\n+++ b/src/main/java/example/Value.java\n@@ -2,6 +2,6 @@\n \n public class Value {\n     public String label() {\n-        return Boolean.getBoolean(\"reproflake.fixture.trigger\") ? \"wrong\" : \"stable\";\n+        return \"stable\"\n     }\n }\n",
+  "--- a/src/main/java/example/Value.java\n+++ b/src/main/java/example/Value.java\n@@ -2,6 +2,6 @@\n \n public class Value {\n     public String label() {\n-        return Boolean.getBoolean(\"reproflake.fixture.trigger\") ? \"wrong\" : \"stable\";\n+        return \"stable\";\n     }\n }\n"
+]
