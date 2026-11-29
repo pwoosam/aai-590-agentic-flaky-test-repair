@@ -21,8 +21,10 @@ cleaning, repair patterns, historical execution outcomes, and project-wise split
 [reproflake_data.py](./reproflake_data.py) supports acquisition, parsing, and
 reference-pair preparation. The [Colab pipeline](#train-and-compare-on-colab)
 implements LoRA training and static comparison against the same un-tuned Qwen
-checkpoint. Agent orchestration and independent Maven repair validation remain
-separate work. Neither the EDA nor the static comparison establishes repair performance.
+checkpoint. The [workflow guide](WORKFLOW.md) shows how to reproduce a failure,
+validate candidate repairs in Maven, and run the paired comparison after the
+Qwen endpoints are deployed. Neither the EDA nor the static comparison
+establishes repair performance.
 
 ## Run the data analysis
 

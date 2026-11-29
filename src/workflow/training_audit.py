@@ -1,0 +1,124 @@
+"""Export training curves from the actual Colab run, never notebook screenshots."""
+
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .experiment import jsonl, write_json
+from .providers import BASE, REVISION
+
+
+def _read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _losses(rows):
+    result = []
+    for row in rows:
+        for key in ("loss", "eval_loss"):
+            if key in row and "step" in row:
+                loss = float(row[key])
+                if not math.isfinite(loss) or loss < 0:
+                    raise ValueError(f"Invalid {key} value at step {row['step']}")
+                result.append((key, int(row["step"]), loss))
+    return result
+
+
+def audit(run: Path, output: Path):
+    train, comparison = run / "train", run / "comparison-validation"
+    training = _read(train / "run_config.json")
+    evaluated = _read(comparison / "run_config.json")
+    config = training["config"]
+    if (
+        config["model_id"] != BASE
+        or config["revision"] != REVISION
+        or training["dry_run"]
+        or config != evaluated["config"]
+        or evaluated["split"] != "validation"
+        or training["data_manifest_sha256"] != evaluated["data_manifest_sha256"]
+    ):
+        raise ValueError(
+            "Training and validation do not have matching full-run provenance"
+        )
+    adapter = train / "adapter"
+    if (
+        not (adapter / "adapter_config.json").is_file()
+        or not (adapter / "tokenizer_config.json").is_file()
+    ):
+        raise ValueError("Adapter/tokenizer export is incomplete")
+    with (adapter / "adapter_model.safetensors").open("rb") as file:
+        digest = hashlib.file_digest(file, "sha256").hexdigest()
+    if digest != evaluated["adapter_sha256"]:
+        raise ValueError("Validation used a different adapter")
+    logged = set(_losses(jsonl(train / "metrics.jsonl")))
+    state = _losses(_read(train / "trainer_state.json")["log_history"])
+    # Colab evaluates again after saving trainer_state, possibly on the best checkpoint.
+    loss = {(kind, step): value for kind, step, value in state}
+    if not set(state) <= logged or any(
+        sum(kind == key for kind, _ in loss) < 2 for key in ("loss", "eval_loss")
+    ):
+        raise ValueError("Training loss logs disagree or do not contain curves")
+    likelihood = _read(comparison / "validation_likelihood.json")
+    base, lora = likelihood["base"], likelihood["lora"]
+    if (
+        base["sequence_sha256"] != lora["sequence_sha256"]
+        or base["examples"] != lora["examples"]
+        or base["examples"] < 1
+        or any(
+            not math.isfinite(item["cross_entropy"]) or item["cross_entropy"] < 0
+            for item in (base, lora)
+        )
+    ):
+        raise ValueError("Base and adapted validation examples differ")
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "loss.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(("step", "series", "loss"))
+        writer.writerows(
+            (step, kind, value) for (kind, step), value in sorted(loss.items())
+        )
+    _plot(loss, output / "loss.svg")
+    write_json(
+        output / "training-audit.json",
+        {
+            "base": BASE,
+            "revision": REVISION,
+            "adapter_sha256": digest,
+            "data_manifest_sha256": training["data_manifest_sha256"],
+            "sequence_sha256": base["sequence_sha256"],
+            "matched_validation_examples": base["examples"],
+            "cohort": likelihood["cohort"],
+            "base_validation_cross_entropy": base["cross_entropy"],
+            "adapted_validation_cross_entropy": lora["cross_entropy"],
+            "loss_points": len(loss),
+        },
+    )
+
+
+def _plot(loss, path):
+    max_step = max(1, max(step for _, step in loss))
+    max_loss = max(0.01, max(loss.values()))
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">',
+        '<path d="M56 36V300H608" fill="none" stroke="#333"/>',
+        '<text x="260" y="346">Optimizer step</text>',
+        f'<text x="24" y="44">{max_loss:.3g}</text>',
+        '<text x="38" y="315">0</text>',
+        f'<text x="575" y="319">{max_step}</text>',
+        '<text x="56" y="24">Cross-entropy loss</text>',
+    ]
+    for index, (kind, color) in enumerate(
+        (("loss", "#2563eb"), ("eval_loss", "#b45309"))
+    ):
+        points = " ".join(
+            f"{56 + 552 * step / max_step:.1f},{300 - 264 * value / max_loss:.1f}"
+            for (key, step), value in sorted(loss.items())
+            if key == kind
+        )
+        lines += [
+            f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"/>',
+            f'<text x="{400 + index * 100}" y="24" fill="{color}">{kind}</text>',
+        ]
+    path.write_text("\n".join(lines + ["</svg>"]) + "\n", encoding="utf-8")
