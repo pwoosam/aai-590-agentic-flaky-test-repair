@@ -12,6 +12,8 @@ from pathlib import Path
 from time import perf_counter
 from zipfile import BadZipFile
 
+from dotenv import dotenv_values
+
 from .assertions import REVIEW
 from .cases import Case, load_cases, stage_archive
 from .experiment import (
@@ -23,10 +25,18 @@ from .experiment import (
     write_json,
 )
 from .graph import ARMS, Run, recipe_for, run_case
-from .maven import IMAGE, Budget, Maven
+from .maven import CANDIDATE_FORMAT_POLICY, IMAGE, REPRODUCTION_POLICY, Budget, Maven
+from .progress import progress, show_progress
+from .prompting import (
+    COORDINATOR_PREFLIGHT_SIGNAL,
+    DIFF_PROMPT_POLICY,
+    USER_PROMPT_CHAR_LIMIT,
+    qwen_preflight_messages,
+)
 from .providers import (
     BASE,
     COORDINATOR,
+    QWEN_TIMEOUT_SECONDS,
     REVISION,
     ProviderFailure,
     Qwen,
@@ -35,20 +45,22 @@ from .providers import (
 )
 from .training_audit import audit
 
-FIXTURE = Path(__file__).resolve().parents[2] / "workflow_fixture"
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "workflow_fixture"
+MODEL_SETTINGS = ("QWEN_BASE_MODEL", "QWEN_ADAPTED_MODEL", "QWEN_ADAPTER_SHA256")
 
 
 def live_setup():
-    values = {}
-    for key in (
-        "QWEN_ENDPOINT",
-        "QWEN_BASE_MODEL",
-        "QWEN_ADAPTED_MODEL",
-        "QWEN_ADAPTER_SHA256",
-    ):
-        values[key] = os.environ.get(key)
+    file_values = dotenv_values(ROOT / ".env", interpolate=False)
+    values = {
+        key: os.environ.get(key, file_values.get(key))
+        for key in ("QWEN_ENDPOINT", *MODEL_SETTINGS, "QWEN_API_KEY")
+    }
+    for key in ("QWEN_ENDPOINT", *MODEL_SETTINGS):
         if not values[key]:
-            raise ValueError(f"{key} is required for live comparison")
+            raise ValueError(
+                f"{key} is required in the repository .env or shell environment"
+            )
     if values["QWEN_BASE_MODEL"] == values["QWEN_ADAPTED_MODEL"]:
         raise ValueError("Base and adapted model IDs must differ")
     if not re.fullmatch(r"[a-f0-9]{64}", values["QWEN_ADAPTER_SHA256"]):
@@ -57,6 +69,9 @@ def live_setup():
 
 
 def configure(args):
+    save_candidates = getattr(args, "save_candidates", False)
+    if save_candidates and args.profile != "smoke":
+        raise ValueError("--save-candidates is only available for smoke runs")
     if args.replay and (args.profile != "smoke" or args.split == "test"):
         raise ValueError(
             "Replay/mocked proposals are only allowed for a non-test smoke"
@@ -98,12 +113,16 @@ def configure(args):
         "profile": args.profile,
         "budget": asdict(budget),
         "coordinator": args.coordinator,
-        "models": (
-            {key: live[key] for key in live if key != "QWEN_ENDPOINT"} if live else None
-        ),
+        "models": {key: live[key] for key in MODEL_SETTINGS} if live else None,
+        **({"qwen_timeout_seconds": QWEN_TIMEOUT_SECONDS} if live else {}),
+        **({"save_candidates": True} if save_candidates else {}),
         "maven_images": args.image or "per_case_java_version",
         "regression_scope": args.regression_scope,
         "patch_line_endings": "match_source",
+        "candidate_format_policy": CANDIDATE_FORMAT_POLICY,
+        "diff_prompt_policy": DIFF_PROMPT_POLICY,
+        "user_prompt_char_limit": USER_PROMPT_CHAR_LIMIT,
+        "reproduction_policy": REPRODUCTION_POLICY,
         "assertion_policy": "purpose_v1",
         "jobs": args.jobs,
     }, live
@@ -156,17 +175,20 @@ def live_provider(live, arm):
         live["QWEN_ENDPOINT"],
         live["QWEN_ADAPTED_MODEL" if adapted else "QWEN_BASE_MODEL"],
         live["QWEN_ADAPTER_SHA256"] if adapted else None,
+        api_key=live.get("QWEN_API_KEY"),
     )
 
 
 async def verify_live_models(live):
-    messages = [{"role": "user", "content": "Reply with READY. Do not write code."}]
+    messages = qwen_preflight_messages()
     for arm in ("workflow-base", "workflow-adapted"):
+        progress("preflight", "Checking Qwen %s", arm)
         provider = replace(live_provider(live, arm), max_tokens=16)
         try:
             await provider.propose(messages)
         except ProviderFailure as exc:
             raise ProviderFailure(f"{arm} preflight failed: {exc}") from exc
+        progress("preflight", "Verified Qwen %s", arm)
 
 
 def save_row(output, result):
@@ -235,10 +257,21 @@ async def execute(args):
         if len(completed) != len(prior):
             raise ValueError("Existing batch has duplicate records")
     budget = Budget(**settings["budget"])
+    progress(
+        "batch",
+        "%s: %d cases, %d arms, %d concurrent cases",
+        args.split,
+        len(rows),
+        len(arms),
+        args.jobs,
+    )
 
     async def process_case(row):
+        case_id = row["case_id"]
         if all((row["case_id"], arm) in completed for arm in arms):
+            progress(case_id, "Skipping already recorded arms")
             return
+        progress(case_id, "Staging original source and Maven dependencies")
         with tempfile.TemporaryDirectory(prefix="reproflake-study-") as workdir:
             start = perf_counter()
             root = Path(workdir)
@@ -297,7 +330,14 @@ async def execute(args):
             staging_seconds = perf_counter() - start
             for arm in arms:
                 if (case.case_id, arm) in completed:
+                    progress(case.case_id, "%s: result already recorded", arm)
                     continue
+                progress(
+                    case.case_id,
+                    "Starting %s (%s)",
+                    arm,
+                    "replay" if args.replay else "live",
+                )
                 run = Run(
                     case,
                     arm,
@@ -311,6 +351,7 @@ async def execute(args):
                     route=route if arm != "one-shot-base" else "",
                     staging_seconds=staging_seconds
                     + (route_seconds if arm != "one-shot-base" else 0),
+                    candidate_history=() if settings.get("save_candidates") else None,
                 )
                 if baseline is not None:
                     run.use_prior_baseline, run.baseline, run.baseline_seconds = (
@@ -322,8 +363,17 @@ async def execute(args):
                 baseline, baseline_seconds = run.baseline, run.baseline_seconds
                 if run.route and not route:
                     route, route_seconds = run.route, run.route_seconds
+                artifact = args.output / case.case_id / arm
+                if run.candidate_history is not None:
+                    artifact.mkdir(parents=True, exist_ok=True)
+                    write_json(
+                        artifact / "candidates.json",
+                        [
+                            {"attempt": index, "text": text}
+                            for index, text in run.candidate_history
+                        ],
+                    )
                 if run.verdict and run.verdict.validated:
-                    artifact = args.output / case.case_id / arm
                     artifact.mkdir(parents=True, exist_ok=True)
                     (artifact / "repair.patch").write_bytes(
                         run.candidate.encode("utf-8")
@@ -335,7 +385,6 @@ async def execute(args):
                         encoding="utf-8",
                     )
                 elif run.baseline.failure or (run.verdict and run.verdict.diagnostic):
-                    artifact = args.output / case.case_id / arm
                     artifact.mkdir(parents=True, exist_ok=True)
                     diagnostic = (
                         run.verdict.diagnostic if run.verdict else run.baseline.failure
@@ -437,6 +486,17 @@ def main():
     run.add_argument("--replay", type=Path)
     run.add_argument("--coordinator", default=COORDINATOR)
     run.add_argument("--allow-public-source", action="store_true")
+    run.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Show live workflow and Maven trial progress on stderr",
+    )
+    run.add_argument(
+        "--save-candidates",
+        action="store_true",
+        help="Save raw model responses locally for smoke runs, even if rejected",
+    )
     run.add_argument("--arm", action="append", choices=ARMS)
     run.add_argument("--case", action="append")
     run.add_argument("--frozen", type=Path)
@@ -471,14 +531,15 @@ def main():
         if args.command == "doctor":
             live = live_setup() if args.qwen else None
             result = asyncio.run(
-                coordinate(("ready",), "provider connectivity check", args.coordinator)
+                coordinate(("ready",), COORDINATOR_PREFLIGHT_SIGNAL, args.coordinator)
             )
             print(f"{args.coordinator}: {result}")
             if live:
                 asyncio.run(verify_live_models(live))
                 print("Qwen base and adapted model identities verified")
         elif args.command == "run":
-            asyncio.run(execute(args))
+            with show_progress(args.verbose):
+                asyncio.run(execute(args))
         elif args.command == "freeze":
             freeze(args)
         elif args.command == "training-audit":

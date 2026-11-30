@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import tempfile
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from uuid import uuid4
 
@@ -18,9 +18,29 @@ from xml.etree.ElementTree import ParseError
 
 from .assertions import REVIEW, WEAKENED, is_test_source, review_assertions
 from .cases import Case, allowed_path
+from .diff_context import (
+    NO_NEWLINE,
+    match_old_whitespace,
+    recount_hunks,
+    restore_context_prefixes,
+    source_lines,
+)
+from .progress import progress
 
 NONDEX = "edu.illinois:nondex-maven-plugin:2.1.1:nondex"
 IMAGE = "maven:3.9.11-eclipse-temurin-17"
+CANDIDATE_FORMAT_POLICY = "source_whitespace_v5"
+REPRODUCTION_POLICY = "stop_after_pass_and_failure_v1"
+MAX_PATCH_CHARS = 120_000
+PATCH_PREFIXES = ("diff --git ", "--- ")
+FENCED_PATCH = re.compile(
+    r"(?:[ \t]*\r?\n)*```(?:diff)?[ \t]*\r?\n"
+    r"(?P<body>[\s\S]*?\n)```[ \t]*(?:\r?\n[ \t]*)*"
+)
+GNU_DIFF_PREAMBLE = re.compile(
+    r"diff -ruN [^\r\n]+ [^\r\n]+\r?\n"
+    r"(?=--- [^\r\n]+\r?\n\+\+\+ [^\r\n]+(?:\r?\n|\Z))"
+)
 DISABLE = re.compile(
     r"@\s*(?:\w+\.)*(?:Ignore|Disabled|TestFactory|TestTemplate)\b|\benabled\s*=\s*false\b"
 )
@@ -220,30 +240,46 @@ class Baseline:
 def reproduce(
     runner: Maven, original: Path, case: Case, recipe: str, budget: Budget
 ) -> Baseline:
-    passes, failures = 0, []
+    saw_clean_pass = False
+    first_failure = None
     for phase, repeat in (
         ("control", budget.control_trials),
         ("trigger", budget.trigger_trials),
     ):
-        for _ in range(repeat):
+        for index in range(1, repeat + 1):
+            progress(
+                case.case_id, "Maven original %s trial %d/%d", phase, index, repeat
+            )
             trial = runner.trial(original, case, recipe, phase)
             if trial.error:
                 return Baseline("inconclusive", trial.error, trial.diagnostic)
             outcomes = trial.target(case.test_name)
             if not outcomes or any(kind == "skipped" for kind, _ in outcomes):
                 return Baseline("inconclusive", "target_missing_or_skipped")
-            if any(kind != "pass" for kind, _ in outcomes):
-                failures.extend(detail for kind, detail in outcomes if kind != "pass")
-            else:
-                passes += 1
-    if not failures:
+            failure = next(
+                (detail for kind, detail in outcomes if kind != "pass"), None
+            )
+            if failure is None:
+                saw_clean_pass = True
+            elif first_failure is None:
+                first_failure = failure
+            if saw_clean_pass and first_failure is not None:
+                progress(
+                    case.case_id,
+                    "Observed both outcomes; skipping remaining original target trials",
+                )
+                progress(case.case_id, "Maven original regression suite")
+                suite = runner.trial(original, case, recipe, "control", suite=True)
+                if suite.error:
+                    return Baseline(
+                        "reproduced",
+                        "regression_baseline_" + suite.error,
+                        first_failure,
+                    )
+                return Baseline("reproduced", failure=first_failure, suite=suite)
+    if first_failure is None:
         return Baseline("not_reproduced", "no_target_failure")
-    if not passes:
-        return Baseline("inconclusive", "no_original_pass")
-    suite = runner.trial(original, case, recipe, "control", suite=True)
-    if suite.error:
-        return Baseline("reproduced", "regression_baseline_" + suite.error, failures[0])
-    return Baseline("reproduced", failure=failures[0], suite=suite)
+    return Baseline("inconclusive", "no_original_pass")
 
 
 @dataclass(frozen=True)
@@ -254,13 +290,14 @@ class Verdict:
     retryable: bool = False
     applied_patch: str | None = None
     maven_passed: bool = False
+    validation_stage: str | None = None
 
 
 def _git_apply(root: Path, content: str, *args: str):
     env = {
         key: value for key, value in os.environ.items() if not key.startswith("GIT_")
     }
-    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, LC_ALL="C")
     return subprocess.run(
         ["git", "apply", "--whitespace=nowarn", *args, "-"],
         cwd=root,
@@ -301,10 +338,99 @@ def _match_source_line_endings(root: Path, patch: str) -> str:
     return "\n".join(lines)
 
 
+def _parse_patch(patch: str) -> PatchSet:
+    normalized = patch.replace("\r\n", "\n")
+    parsed = PatchSet(normalized)
+    lines = normalized.split("\n")
+    for file in parsed:
+        for hunk in file:
+            end = max((line.diff_line_no or 0 for line in hunk), default=0)
+            if not end:
+                continue
+            if lines[end : end + 1] == [NO_NEWLINE]:
+                end += 1
+            extra = lines[end : end + 1]
+            if not extra or extra[0][:1] not in {" ", "+", "-"}:
+                continue
+            if (
+                extra[0].startswith("--- ")
+                and len(lines) > end + 2
+                and lines[end + 1].startswith("+++ ")
+                and lines[end + 2].startswith("@@ ")
+            ):
+                continue
+            # unidiff can leave extra marked lines outside a too-short hunk.
+            raise UnidiffParseError(f"Marked line outside hunk at diff line {end + 1}")
+    return parsed
+
+
+def normalize_candidate(
+    raw: str, original: Path | None = None
+) -> tuple[str, list[str]]:
+    """Unwrap known packaging and normalize source-proven hunk details."""
+    if len(raw) > MAX_PATCH_CHARS:
+        return raw, []
+    body, changes = raw, []
+    fence = FENCED_PATCH.fullmatch(raw)
+    if fence and not re.search(r"^```", fence["body"], re.MULTILINE):
+        body = fence["body"]
+        changes.append("markdown_fence")
+    preamble = GNU_DIFF_PREAMBLE.match(body)
+    if preamble:
+        body = body[preamble.end() :]
+        changes.append("gnu_diff_preamble")
+    if not body.startswith(PATCH_PREFIXES):
+        return raw, []
+    if original is None and body.endswith("\n"):
+        return body, changes
+    try:
+        parsed = _parse_patch(body)
+    except UnidiffParseError as exc:
+        if original is None:
+            return body, changes
+        repairs = [(recount_hunks, "hunk_recount")]
+        if str(exc).startswith("Hunk diff line expected:"):
+            repairs.insert(0, (restore_context_prefixes, "missing_context_prefix"))
+        for repair, kind in repairs:
+            repaired = repair(body, original)
+            if repaired is None or repaired == body or len(repaired) > MAX_PATCH_CHARS:
+                continue
+            try:
+                parsed = _parse_patch(repaired)
+            except UnidiffParseError:
+                continue
+            body = repaired
+            changes.append(kind)
+            break
+        else:
+            return body, changes
+    if (
+        not body.endswith("\n")
+        and len(body) < MAX_PATCH_CHARS
+        and parsed
+        and parsed[-1]
+    ):
+        last_line = body.count("\n") + 1
+        if body.rsplit("\n", 1)[-1].removesuffix("\r") == NO_NEWLINE:
+            last_line -= 1
+        # A parsed final hunk line (or its explicit EOF marker) is not stray prose.
+        if any(line.diff_line_no == last_line for line in parsed[-1][-1]):
+            body += "\n"
+            changes.append("terminal_newline")
+    if original is not None:
+        matched = match_old_whitespace(body, original, parsed)
+        if matched != body and len(matched) <= MAX_PATCH_CHARS:
+            return matched, [*changes, "source_whitespace"]
+    return body, changes
+
+
 def screen(original: Path, patch: str) -> Verdict:
-    if len(patch) > 120_000 or not patch.startswith(("diff --git ", "--- ")):
+    if len(patch) > MAX_PATCH_CHARS or not patch.startswith(PATCH_PREFIXES):
         return Verdict(
-            False, "malformed_diff", "Expected one complete unified diff", True
+            False,
+            "malformed_diff",
+            "Expected one complete unified diff starting with 'diff --git ' or '--- '",
+            True,
         )
     if re.search(
         r"^(?:old mode |new mode |new file mode |deleted file mode |rename |copy |GIT binary patch|Binary files )",
@@ -317,7 +443,7 @@ def screen(original: Path, patch: str) -> Verdict:
             "Only textual edits to existing source are accepted",
         )
     try:
-        parsed = PatchSet(patch.replace("\r\n", "\n"))
+        parsed = _parse_patch(patch)
     except UnidiffParseError as exc:
         return Verdict(False, "malformed_diff", str(exc), True)
     if not parsed or not all(file for file in parsed):
@@ -369,40 +495,95 @@ def _regressed(original: Trial, updated: Trial) -> bool:
     return False
 
 
+def _apply_diagnostic(original: Path, patch: str, stderr: bytes) -> str:
+    diagnostic = stderr[-1200:].decode("utf-8", errors="replace")
+    failed = re.search(
+        r"^error: patch failed: (.+):([0-9]+)$", diagnostic, re.MULTILINE
+    )
+    if not failed:
+        return diagnostic
+    path, start = failed[1], int(failed[2])
+    for file in _parse_patch(patch):
+        if file.path != path:
+            continue
+        source = source_lines(original, path)
+        if source is None:
+            break
+        for hunk in file:
+            if hunk.source_start != start:
+                continue
+            for line in hunk:
+                number = line.source_line_no
+                if number is None or not (line.is_context or line.is_removed):
+                    continue
+                actual = source[number - 1] if 0 < number <= len(source) else None
+                supplied = line.value.removesuffix("\n")
+                if supplied != actual:
+                    expected = (
+                        repr(actual[:140]) if actual is not None else "end of file"
+                    )
+                    return (
+                        f"Old-side mismatch at {path}:{number} (declared position).\n"
+                        f"Staged source: {expected}\nPatch old line: {supplied[:140]!r}\n"
+                        + diagnostic
+                    )
+    return diagnostic
+
+
 def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict:
+    progress(case.case_id, "Screening unified diff")
     screened = screen(original, patch)
     if not screened.validated:
-        return screened
+        return replace(screened, validation_stage="screen")
     with tempfile.TemporaryDirectory(prefix="reproflake-candidate-") as root:
         dest = Path(root) / "original-copy"
         shutil.copytree(original, dest)
         patch = _match_source_line_endings(dest, patch)
+        progress(case.case_id, "Applying patch to an isolated copy")
         checked = _git_apply(dest, patch, "--check")
         if checked.returncode:
-            diagnostic = checked.stderr[-1200:].decode("utf-8", errors="replace")
-            return Verdict(False, "diff_not_applicable", diagnostic, True)
+            diagnostic = _apply_diagnostic(dest, patch, checked.stderr)
+            return Verdict(
+                False, "diff_not_applicable", diagnostic, True, validation_stage="apply"
+            )
         applied = _git_apply(dest, patch)
         if applied.returncode:
-            diagnostic = applied.stderr[-1200:].decode("utf-8", errors="replace")
-            return Verdict(False, "diff_not_applicable", diagnostic, True)
+            diagnostic = _apply_diagnostic(dest, patch, applied.stderr)
+            return Verdict(
+                False, "diff_not_applicable", diagnostic, True, validation_stage="apply"
+            )
         paths = [
             file.path
             for file in PatchSet(patch.replace("\r\n", "\n"))
             if is_test_source(file.path)
         ]
+        progress(case.case_id, "Checking assertion preservation")
         review = review_assertions(original, dest, paths)
         if review.reason == WEAKENED:
-            return Verdict(False, WEAKENED, review.diagnostic, True)
+            return Verdict(
+                False, WEAKENED, review.diagnostic, True, validation_stage="assertions"
+            )
         for phase, repeat in (
             ("trigger", budget.trigger_trials),
             ("control", budget.control_trials),
         ):
-            for _ in range(repeat):
+            for index in range(1, repeat + 1):
+                progress(
+                    case.case_id, "Maven patched %s trial %d/%d", phase, index, repeat
+                )
                 trial = runner.trial(dest, case, recipe, phase)
                 if trial.error == "compile_failure":
-                    return Verdict(False, trial.error, trial.diagnostic, True)
+                    return Verdict(
+                        False,
+                        trial.error,
+                        trial.diagnostic,
+                        True,
+                        validation_stage="maven",
+                    )
                 if trial.error:
-                    return Verdict(None, trial.error, trial.diagnostic)
+                    return Verdict(
+                        None, trial.error, trial.diagnostic, validation_stage="maven"
+                    )
                 outcomes = trial.target(case.test_name)
                 if not outcomes or any(kind == "skipped" for kind, _ in outcomes):
                     return Verdict(
@@ -410,6 +591,7 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
                         "policy_rejection",
                         "Target disappeared or was skipped",
                         True,
+                        validation_stage="maven",
                     )
                 failed = [detail for kind, detail in outcomes if kind != "pass"]
                 if failed:
@@ -418,6 +600,7 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
                         "target_still_fails",
                         f"{case.test_name} ({phase}): {failed[0]}",
                         True,
+                        validation_stage="maven",
                     )
                 if any(
                     kind in {"failure", "error"}
@@ -425,20 +608,35 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
                     for kind, _ in results
                 ):
                     return Verdict(
-                        False, "regression", f"Other tests failed during {phase}", True
+                        False,
+                        "regression",
+                        f"Other tests failed during {phase}",
+                        True,
+                        validation_stage="maven",
                     )
+        progress(case.case_id, "Maven patched regression suite")
         suite = runner.trial(dest, case, recipe, "control", suite=True)
         if suite.error:
-            return Verdict(None, suite.error, suite.diagnostic)
+            return Verdict(
+                None, suite.error, suite.diagnostic, validation_stage="maven"
+            )
         if _regressed(baseline.suite, suite):
             return Verdict(
                 False,
                 "regression",
                 "Regression suite results or discovery changed",
                 True,
+                validation_stage="maven",
             )
         if review.reason == REVIEW:
             return Verdict(
-                None, REVIEW, review.diagnostic, applied_patch=patch, maven_passed=True
+                None,
+                REVIEW,
+                review.diagnostic,
+                applied_patch=patch,
+                maven_passed=True,
+                validation_stage="maven",
             )
-        return Verdict(True, applied_patch=patch, maven_passed=True)
+        return Verdict(
+            True, applied_patch=patch, maven_passed=True, validation_stage="maven"
+        )

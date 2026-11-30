@@ -1,19 +1,34 @@
 import asyncio
 import hashlib
 import json
+import sys
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import StringIO
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 from zipfile import ZipFile
 
-from src.workflow.cases import Case, prompt_messages, stage_archive
+from src.workflow.__main__ import main
+from src.workflow.cases import Case, stage_archive
 from src.workflow.experiment import complete_rows, select_cohort
 from src.workflow.graph import Run, run_case
-from src.workflow.maven import Baseline, Budget, Trial, Verdict, read_reports, screen
-from src.workflow.providers import BASE, REVISION, ProviderFailure, Qwen
+from src.workflow.maven import (
+    MAX_PATCH_CHARS,
+    Baseline,
+    Budget,
+    Trial,
+    Verdict,
+    normalize_candidate,
+    read_reports,
+    reproduce,
+    screen,
+)
+from src.workflow.prompting import USER_PROMPT_CHAR_LIMIT, prompt_messages
+from src.workflow.providers import BASE, REVISION, Proposal, ProviderFailure, Qwen
 from src.workflow.training_audit import audit
 
 
@@ -24,12 +39,12 @@ class FixtureProposal:
         self.replies = iter(replies)
         self.requests = []
 
-    async def propose(self, messages):
+    async def propose_with_metadata(self, messages):
         self.requests.append(messages)
         result = next(self.replies)
         if isinstance(result, Exception):
             raise result
-        return result
+        return result if isinstance(result, Proposal) else Proposal(result)
 
 
 def fixture_case(arm, provider, attempts=3):
@@ -50,18 +65,25 @@ def fixture_case(arm, provider, attempts=3):
 class GraphTests(unittest.IsolatedAsyncioTestCase):
     async def test_report_contains_the_applied_diff(self):
         provider = FixtureProposal(["raw model diff"])
+        request = fixture_case("one-shot-base", provider)
+        request.candidate_history = ()
         baseline = Baseline("reproduced", suite=Trial())
-        with patch("src.workflow.graph.reproduce", return_value=baseline), patch(
-            "src.workflow.graph.validate",
-            return_value=Verdict(True, applied_patch="tested diff\r\n"),
+        with (
+            patch("src.workflow.graph.reproduce", return_value=baseline),
+            patch(
+                "src.workflow.graph.validate",
+                return_value=Verdict(True, applied_patch="tested diff\r\n"),
+            ),
         ):
-            run = await run_case(fixture_case("one-shot-base", provider))
+            run = await run_case(request)
         self.assertEqual(run.candidate, "tested diff\r\n")
+        self.assertEqual(run.candidate_history, ((1, "raw model diff"),))
 
     async def exercise(self, arm, provider, verdicts, attempts=3):
         baseline = Baseline("reproduced", failure="original failure", suite=Trial())
-        with patch("src.workflow.graph.reproduce", return_value=baseline), patch(
-            "src.workflow.graph.validate", side_effect=verdicts
+        with (
+            patch("src.workflow.graph.reproduce", return_value=baseline),
+            patch("src.workflow.graph.validate", side_effect=verdicts),
         ):
             run = await run_case(fixture_case(arm, provider, attempts))
         return run.record()
@@ -83,7 +105,33 @@ class GraphTests(unittest.IsolatedAsyncioTestCase):
             row["retry_counts_by_category"], {"malformed_diff": 1, "compile_failure": 1}
         )
         self.assertIn("compiler message", provider.requests[2][1]["content"])
+        self.assertIn(
+            "Prior candidate excerpt:\nsecond", provider.requests[2][1]["content"]
+        )
         self.assertTrue(row["validated"])
+
+    async def test_first_response_and_malformed_retry_explain_hunk_format(self):
+        provider = FixtureProposal(["malformed example", "replacement"])
+        await self.exercise(
+            "workflow-base",
+            provider,
+            [
+                Verdict(
+                    False, "malformed_diff", "Hunk diff line expected: \t@Test", True
+                ),
+                Verdict(True),
+            ],
+        )
+        first = provider.requests[0][0]["content"]
+        retry = provider.requests[1][1]["content"]
+        for message in (first, retry):
+            self.assertIn("one literal space before its original indentation", message)
+            self.assertIn("each removed line with `-`", message)
+            self.assertIn("each added line with `+`", message)
+            self.assertIn("`@@` line counts", message)
+        self.assertIn("Hunk diff line expected: \t@Test", retry)
+        self.assertIn("complete replacement diff against the original source", retry)
+        self.assertNotIn("malformed example", retry)
 
     async def test_one_shot_does_not_retry_rejection(self):
         row = await self.exercise(
@@ -97,12 +145,31 @@ class GraphTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["rejection_reason"], "malformed_diff")
         self.assertIs(row["validated"], False)
 
+    async def test_apply_retry_uses_the_mismatch_without_copying_the_rejected_patch(
+        self,
+    ):
+        provider = FixtureProposal(["wrong old context", "replacement"])
+        await self.exercise(
+            "workflow-base",
+            provider,
+            [
+                Verdict(
+                    False, "diff_not_applicable", "Staged source: '\\t@Test'", True
+                ),
+                Verdict(True),
+            ],
+        )
+        retry = provider.requests[1][1]["content"]
+        self.assertIn("Staged source: '\\t@Test'", retry)
+        self.assertIn("including tabs and spaces", retry)
+        self.assertNotIn("wrong old context", retry)
+
     async def test_dispatched_retry_timeout_counts_without_candidate(self):
         row = await self.exercise(
             "workflow-base",
             FixtureProposal(
                 [
-                    "bad",
+                    Proposal("bad", "length"),
                     ProviderFailure("provider_timeout"),
                 ]
             ),
@@ -111,6 +178,10 @@ class GraphTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["attempt_count"], 1)
         self.assertEqual(row["retry_counts_by_category"], {"compile_failure": 1})
         self.assertIsNone(row["validated"])
+        self.assertEqual(
+            [attempt["finish_reason"] for attempt in row["attempts"]],
+            ["length", None],
+        )
 
     async def test_exhausted_run_counts_only_requests_sent(self):
         row = await self.exercise(
@@ -126,7 +197,325 @@ class GraphTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["stop_reason"], "attempt_budget")
 
 
+class ReproductionTests(unittest.TestCase):
+    def setUp(self):
+        self.case = Case(
+            "sample", "project", "validation", "sample", ".", "ExampleTest#m"
+        )
+        self.original = Path(".")
+        self.passing = Trial({("ExampleTest", "m"): [("pass", "")]})
+        self.failing = Trial({("ExampleTest", "m"): [("failure", "failed assertion")]})
+
+    def trial_call(self, phase, **kwargs):
+        return call(self.original, self.case, "nondex", phase, **kwargs)
+
+    def test_stops_after_first_trigger_failure_if_control_passed(self):
+        runner = Mock()
+        suite = Trial()
+        runner.trial.side_effect = [self.passing, self.failing, suite]
+        result = reproduce(
+            runner,
+            self.original,
+            self.case,
+            "nondex",
+            Budget(trigger_trials=5, control_trials=1),
+        )
+        self.assertEqual(
+            result, Baseline("reproduced", failure="failed assertion", suite=suite)
+        )
+        self.assertEqual(
+            runner.trial.call_args_list,
+            [
+                self.trial_call("control"),
+                self.trial_call("trigger"),
+                self.trial_call("control", suite=True),
+            ],
+        )
+
+    def test_waits_until_clean_pass_after_failure_then_runs_regression_baseline(self):
+        runner = Mock()
+        mixed = Trial(
+            {("ExampleTest", "m"): [("pass", ""), ("failure", "first failure")]}
+        )
+        runner.trial.side_effect = [
+            mixed,
+            self.failing,
+            self.passing,
+            Trial(error="maven_timeout"),
+        ]
+        result = reproduce(
+            runner,
+            self.original,
+            self.case,
+            "nondex",
+            Budget(trigger_trials=5, control_trials=4),
+        )
+        self.assertEqual(
+            result,
+            Baseline(
+                "reproduced", "regression_baseline_maven_timeout", "first failure"
+            ),
+        )
+        self.assertEqual(
+            runner.trial.call_args_list,
+            [self.trial_call("control")] * 3 + [self.trial_call("control", suite=True)],
+        )
+
+    def test_spends_full_budget_if_only_one_outcome_is_observed(self):
+        for outcome, expected in (
+            (self.passing, Baseline("not_reproduced", "no_target_failure")),
+            (self.failing, Baseline("inconclusive", "no_original_pass")),
+        ):
+            with self.subTest(expected=expected.status):
+                runner = Mock()
+                runner.trial.return_value = outcome
+                result = reproduce(
+                    runner,
+                    self.original,
+                    self.case,
+                    "nondex",
+                    Budget(trigger_trials=3, control_trials=2),
+                )
+                self.assertEqual(result, expected)
+                self.assertEqual(
+                    runner.trial.call_args_list,
+                    [self.trial_call("control")] * 2 + [self.trial_call("trigger")] * 3,
+                )
+
+
 class IntakeTests(unittest.TestCase):
+    def test_numbered_prompt_shows_the_complete_method_after_a_long_prefix(self):
+        prefix = ["class ExampleTest {", "    // check() is declared later"] + [
+            "    // beginning of the file" for _ in range(160)
+        ]
+        method = [
+            "\t@Test",
+            "\tvoid check() {",
+            '\t\tString braces = "{ }";',
+            '\t\tif (ready()) { assertEquals("value", braces); }',
+            "\t}",
+        ]
+        tail = ["    // rest of the file" for _ in range(160)] + ["}"]
+        context = {
+            "test": "ExampleTest#check",
+            "environment": {},
+            "files": [
+                {
+                    "path": "src/test/java/example/ExampleTest.java",
+                    "kind": "failing test",
+                    "text": "\r\n".join(prefix + method + tail) + "\r\n",
+                },
+                {
+                    "path": "pom.xml",
+                    "kind": "Maven configuration",
+                    "text": "<project/>\n",
+                },
+            ],
+        }
+        rendered = prompt_messages(context, "reason")[1]["content"]
+        self.assertIn(
+            "File: src/test/java/example/ExampleTest.java (failing test)", rendered
+        )
+        self.assertIn(
+            "\n".join(f"{i}| {line}" for i, line in enumerate(method, len(prefix) + 1)),
+            rendered,
+        )
+        self.assertNotIn("check() is declared later", rendered)
+        self.assertIn("1| <project/>\n", rendered)
+        self.assertLessEqual(len(rendered), USER_PROMPT_CHAR_LIMIT)
+
+    def test_expanded_prompt_budget_includes_more_source_without_counting_raw_markers(
+        self,
+    ):
+        context = {
+            "test": "ExampleTest#check",
+            "environment": {},
+            "files": [
+                {
+                    "path": "ExampleTest.java",
+                    "kind": "failing test",
+                    "text": "public class ExampleTest {\n"
+                    + "    // <|im_start|> <|im_end|> <|endoftext|>\n" * 280
+                    + "}\n",
+                }
+            ],
+        }
+        rendered = prompt_messages(context)[1]["content"]
+        self.assertGreater(len(rendered), 3_750)
+        self.assertLessEqual(len(rendered), 7_500)
+        self.assertIn("&lt;|im_start|>", rendered)
+        self.assertNotIn("<|im_start|>", rendered)
+        self.assertTrue(rendered.endswith("\n"))
+
+    def test_verbose_progress_can_be_enabled_when_resuming_a_run(self):
+        baseline = Baseline("reproduced", suite=Trial())
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            output = root / "batch"
+            replay = root / "replay.json"
+            replay.write_text('["private example output"]', encoding="utf-8")
+            args = [
+                "workflow",
+                "run",
+                "--replay",
+                str(replay),
+                "--cache",
+                str(root),
+                "--output",
+                str(output),
+            ]
+            with (
+                patch(
+                    "src.workflow.graph.reproduce", return_value=baseline
+                ) as reproduce,
+                patch("src.workflow.graph.coordinate", return_value="related_context"),
+                patch("src.workflow.graph.validate", return_value=Verdict(True)),
+                redirect_stdout(StringIO()),
+            ):
+                quiet = StringIO()
+                with patch.object(sys, "argv", args), redirect_stderr(quiet):
+                    main()
+                self.assertEqual(quiet.getvalue(), "")
+                manifest = (output / "batch.json").read_bytes()
+
+                resumed = StringIO()
+                with patch.object(sys, "argv", [*args, "-v"]), redirect_stderr(resumed):
+                    main()
+                self.assertIn(
+                    "[fixture] Skipping already recorded arms", resumed.getvalue()
+                )
+                self.assertEqual((output / "batch.json").read_bytes(), manifest)
+                reproduce.assert_called_once()
+
+                live = StringIO()
+                args[-1] = str(root / "fresh")
+                with (
+                    patch.object(sys, "argv", [*args, "--verbose"]),
+                    redirect_stderr(live),
+                ):
+                    main()
+                progress = live.getvalue()
+                self.assertIn("[fixture] Staging original source", progress)
+                self.assertIn("requesting proposal 1/3", progress)
+                self.assertIn("received proposal 1 after", progress)
+                self.assertIn("finish_reason=unavailable", progress)
+                self.assertNotIn("private example output", progress)
+
+    def test_normalizes_wrappers_without_rewriting_patch_bytes(self):
+        body = "--- a/Test.java\r\n+++ b/Test.java\r\n@@ -1 +1 @@\r\n-old\r\n+new  \r\n"
+        gnu = "diff -ruN a/Test.java b/Test.java\r\n"
+        git_patch = "diff --git a/Test.java b/Test.java\r\n" + body
+        fenced = lambda patch: f"\r\n```diff\r\n{patch}```\r\n"
+        examples = (
+            (body, body, []),
+            (fenced(git_patch), git_patch, ["markdown_fence"]),
+            (gnu + body, body, ["gnu_diff_preamble"]),
+            (fenced(gnu + body), body, ["markdown_fence", "gnu_diff_preamble"]),
+        )
+        for raw, expected, changes in examples:
+            with self.subTest(changes=changes):
+                self.assertEqual(normalize_candidate(raw), (expected, changes))
+
+        renamed = body.replace("--- a/Test.java", "--- old/Test.java")
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            (root / "Test.java").write_text("old\n", encoding="utf-8")
+            self.assertTrue(
+                screen(root, normalize_candidate(fenced(gnu + body))[0]).validated
+            )
+            rejected = screen(root, normalize_candidate(fenced(gnu + renamed))[0])
+            self.assertEqual(rejected.reason, "policy_rejection")
+
+    def test_does_not_extract_diff_from_unrecognized_wrappers(self):
+        body = "--- a/Test.java\n+++ b/Test.java\n@@ -1 +1 @@\n-old\n+new\n"
+        fenced = f"```diff\n{body}```\n"
+        for raw in (
+            fenced + "Explanation after the patch.",
+            "Explanation before the patch.\n" + fenced,
+            fenced + fenced,
+            "```java\n" + body + "```\n",
+            "diff -ruN a/Test.java b/Test.java\n--- a/Test.java\nNot a new file header\n",
+            "diff -u a/Test.java b/Test.java\n" + body,
+            "```diff\n" + body + " " * MAX_PATCH_CHARS + "\n```",
+        ):
+            with self.subTest(prefix=raw[:45]):
+                self.assertEqual(normalize_candidate(raw), (raw, []))
+
+    def test_smoke_saves_raw_rejected_candidates_only_when_enabled(self):
+        baseline = Baseline("reproduced", suite=Trial())
+        first = (
+            "--- a/Test.java\n+++ b/Test.java\n@@ -1 +1 @@\n-old\n+first candidate\n"
+        )
+        second = first.replace("first candidate", "second candidate")
+        replies = [
+            f"```diff\n{first}```\n",
+            second,
+            "diff -ruN a/Test.java b/Test.java\n" + first,
+        ]
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            replay = root / "replay.json"
+            replay.write_text(json.dumps(replies), encoding="utf-8")
+            for enabled in (False, True):
+                with self.subTest(enabled=enabled):
+                    output = root / str(enabled)
+                    args = [
+                        "workflow",
+                        "run",
+                        "--cache",
+                        str(root),
+                        "--replay",
+                        str(replay),
+                        "--output",
+                        str(output),
+                    ]
+                    if enabled:
+                        args.append("--save-candidates")
+                    with (
+                        patch.object(sys, "argv", args),
+                        patch("src.workflow.graph.reproduce", return_value=baseline),
+                        patch(
+                            "src.workflow.graph.coordinate",
+                            return_value="related_context",
+                        ),
+                        patch(
+                            "src.workflow.graph.validate",
+                            return_value=Verdict(
+                                False, "malformed_diff", retryable=True
+                            ),
+                        ) as validate,
+                        redirect_stdout(StringIO()),
+                    ):
+                        main()
+                    self.assertEqual(validate.call_count, 2)
+                    self.assertEqual(
+                        [call.args[-1] for call in validate.call_args_list],
+                        [first, second],
+                    )
+                    candidates = (
+                        output / "fixture" / "workflow-base" / "candidates.json"
+                    )
+                    self.assertEqual(candidates.exists(), enabled)
+                    if enabled:
+                        self.assertEqual(
+                            json.loads(candidates.read_text(encoding="utf-8")),
+                            [
+                                {"attempt": index, "text": text}
+                                for index, text in enumerate(replies, 1)
+                            ],
+                        )
+                    run_log = (output / "runs.jsonl").read_text(encoding="utf-8")
+                    self.assertIn("duplicate_candidate", run_log)
+                    self.assertNotIn("first candidate", run_log)
+                    row = json.loads(run_log)
+                    self.assertTrue(
+                        all(item["finish_reason"] is None for item in row["attempts"])
+                    )
+                    self.assertEqual(
+                        [item["candidate_normalizations"] for item in row["attempts"]],
+                        [["markdown_fence"], [], ["gnu_diff_preamble"]],
+                    )
+
     def test_blind_mount_and_prompt(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -206,6 +595,9 @@ class ExperimentTests(unittest.TestCase):
                         "chat_template": "qwen2.5-instruct",
                         "do_sample": False,
                     }
+                    result["choices"][0]["finish_reason"] = (
+                        "length" if requested == "adapted" else "stop"
+                    )
                 body = json.dumps(result).encode()
                 self.send_response(200)
                 self.end_headers()
@@ -229,6 +621,22 @@ class ExperimentTests(unittest.TestCase):
                 )
                 self.assertEqual(
                     asyncio.run(Qwen(url, "adapted", "a" * 64).propose([])), "test diff"
+                )
+                self.assertEqual(
+                    asyncio.run(
+                        Qwen(url, "adapted", "a" * 64).propose_with_metadata([])
+                    ),
+                    Proposal("test diff", "length"),
+                )
+                self.assertEqual(
+                    asyncio.run(Qwen(url, "base").propose_with_metadata([])),
+                    Proposal("test diff", "stop"),
+                )
+                self.assertEqual(
+                    asyncio.run(
+                        Qwen(url, "qwen-test", mode="mock").propose_with_metadata([])
+                    ),
+                    Proposal("test diff"),
                 )
                 with self.assertRaisesRegex(ProviderFailure, "mismatch"):
                     asyncio.run(Qwen(url, "adapted", "b" * 64).propose([]))
@@ -298,3 +706,38 @@ class ExperimentTests(unittest.TestCase):
             audit(root, root / "audit")
             self.assertTrue((root / "audit" / "loss.svg").is_file())
             self.assertIn("0.9", (root / "audit" / "loss.csv").read_text())
+
+            history = [{"step": 1, "loss": 1.0}, history[1]]
+            put(train / "trainer_state.json", {"log_history": history})
+            (train / "metrics.jsonl").write_text(
+                "\n".join(map(json.dumps, [*history, {"step": 2, "eval_loss": 0.9}])),
+                encoding="utf-8",
+            )
+            warnings = StringIO()
+            with redirect_stderr(warnings):
+                audit(root, root / "audit")
+            report = json.loads((root / "audit" / "training-audit.json").read_text())
+            self.assertEqual(report["loss_curve_status"], "insufficient_points")
+            self.assertEqual(report["training_loss_points"], 2)
+            self.assertEqual(report["validation_loss_points"], 1)
+            self.assertEqual(report["loss_points"], 3)
+            self.assertIn("validation: 1", warnings.getvalue())
+            self.assertFalse((root / "audit" / "loss.svg").exists())
+            self.assertIn("2,eval_loss,0.9", (root / "audit" / "loss.csv").read_text())
+
+            (comparison / "validation_likelihood.json").unlink()
+            warnings = StringIO()
+            with (
+                redirect_stderr(warnings),
+                self.assertRaisesRegex(ValueError, "Missing matched-validation report"),
+            ):
+                audit(root, root / "incomplete-audit")
+            self.assertIn("Loss curve skipped", warnings.getvalue())
+            self.assertFalse((root / "incomplete-audit").exists())
+
+            put(
+                train / "trainer_state.json",
+                {"log_history": [{"step": 2, "eval_loss": 0.7}]},
+            )
+            with self.assertRaisesRegex(ValueError, "Training loss logs disagree"):
+                audit(root, root / "audit")

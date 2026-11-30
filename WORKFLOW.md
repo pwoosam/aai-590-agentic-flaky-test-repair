@@ -3,12 +3,44 @@
 The Python Microsoft Agent Framework graph reproduces an original Java/Maven
 failure before asking for a repair. Copilot GPT-6.1 Sol only coordinates; the
 configured Qwen model is the only live diff generator. Maven and deterministic
-validation code decide whether a candidate passes. Each retry asks for a full
-replacement diff against the same original source. Before apply, the validator
-matches diff lines to each target file's LF or CRLF endings without relaxing
-context checks. Mixed-ending files require exact matching. The exported patch
-uses the same line endings as the patch that was tested. No changes are pushed
-and no PR is opened.
+validation code decide whether a candidate passes. Original target trials stop
+as soon as they show both a clean pass and a failure; the original regression
+suite still runs to establish a baseline. If only one outcome appears and
+the trials remain valid, the runner uses the full trial budget. A patch must
+still pass every configured target trial and the regression check.
+
+All arms ask Qwen to produce a minimal unified diff that preserves the
+original assertions. The prompt includes a small unrelated formatting example,
+repository-relative paths, and numbered source. When the source file doesn't
+fit, the prompt prioritizes the complete failing Java method; oversized
+methods are still bounded by the prompt budget. Displayed line numbers are
+not part of the diff body. The user message can include up to 7,500
+characters, with at most 2,800 characters of source per related file.
+Colab enforces the checkpoint's separate 32,768-token combined input/output
+limit and a 512 KiB request body limit. With 2,048 output tokens reserved, the
+tokenized input can use up to 30,720 tokens. The prompt specifies `diff --git `
+or `--- `, hunk prefixes, and line counts. A malformed-diff retry sends the
+parser diagnostic and repeats those rules.
+
+All arms use the same wrapper cleanup:
+unwrap a single Markdown fence that encloses the whole response or remove an
+initial `diff -ruN` preamble directly before `---`/`+++` file headers. When a
+hunk fails parsing, the workflow can also restore a missing context space if
+the old lines match the staged original at the declared positions and the
+declared counts balance. It can separately recount a well-marked hunk when
+its boundaries are unambiguous and context and removed lines match the
+staged original. If the entire old side of a hunk has a unique source match
+after ignoring leading or trailing tabs and spaces, the workflow copies the
+original whitespace into its context and removed lines and logs
+`source_whitespace`. It leaves added lines, internal whitespace, paths, and
+hunk start positions unchanged. Git still has to accept the result.
+If a complete patch response ends without a newline, the workflow adds the
+terminator Git requires and logs `terminal_newline`. On an apply failure, retry
+feedback shows the first old-side mismatch at the reported hunk position
+when available, including indentation. Duplicate detection compares the
+normalized patch text. Before apply, the validator matches diff lines to the
+target's LF or CRLF endings; mixed-ending files require exact matching.
+The exported patch is the one tested. No changes are pushed and no PR is opened.
 
 The validator compares edited Java test assertions within their original method,
 not against ReproFlake's reference patches. It accepts supported order-independent
@@ -20,6 +52,19 @@ disabled tests still fail. For unfamiliar rewrites, a candidate that passes
 Maven is recorded as `assertion_review_required` and saved in `review.patch`,
 not counted as a validated repair. References can be audited separately without
 being exposed to the repair workflow.
+
+## Where prompts are defined
+
+[Qwen's prompt templates](prompts/qwen.toml) contain the repair instructions,
+source-context layout, retry feedback, and connectivity probe.
+[Copilot's templates](prompts/copilot.toml) contain the route-selection prompt
+and its connectivity variant. [`src/workflow/prompting.py`](src/workflow/prompting.py)
+renders them; the workflow graph decides when to use each one. The training
+and serving notebooks keep their own prompts so they remain self-contained.
+
+If you change experimental prompt wording, update `DIFF_PROMPT_POLICY` in
+`prompting.py` and use a fresh output directory so results from different prompts
+aren't combined.
 
 ## Run the vertical slice
 
@@ -75,14 +120,107 @@ The smoke narrows the regression check to the target class. The default is
 the whole target module; freeze and report whichever regression scope the
 validation pilot supports.
 
+For a live smoke run, add `--save-candidates` and use a new output directory
+to inspect raw model responses. Each case/arm gets a `candidates.json` with
+attempt numbers and response text, including duplicates and malformed diffs.
+A failed request that returned no candidate appears only in `runs.jsonl`.
+Each attempt in `runs.jsonl` records `finish_reason` independently of the
+validation result. `length` means Qwen reached the output token limit; `stop`
+means it emitted an end-of-sequence token in the Colab server. The field is
+`null` when no recognized reason is available, including failed requests and
+replay. Verbose progress also shows the reason for returned proposals.
+Keep these files local; they may contain excerpts of the input source.
+`runs.jsonl` records `candidate_normalizations` separately for each returned
+response, including `missing_context_prefix`, `hunk_recount`,
+`source_whitespace`, and `terminal_newline`. An empty list means no
+normalization was applied. `validation_stage` records where validation
+finished (`screen`, `apply`, `assertions`, or `maven`), separate from whether
+it passed. It is `null` when validation was not reached. Use a fresh output
+directory when changing recorded settings, including the prompt budget.
+
+Add `-v` or `--verbose` to `python -m src.workflow run` to see timestamped
+progress in the terminal: case staging, original reproduction, coordinator
+and proposal activity, patch validation, and each Maven trial. Progress goes
+to stderr without printing credentials, prompts, raw model output, or Maven
+output. It does not change benchmark settings, so it can also be enabled when
+resuming a run.
+
 ## Connect deployed Qwen and freeze the comparison
 
-Set `QWEN_ENDPOINT` to the URL of your chat-completions endpoint,
+To run Qwen on Colab, upload or open
+[`notebooks/serve_colab.ipynb`](./notebooks/serve_colab.ipynb), select a GPU
+runtime, and select the same Drive `train/adapter` export that you will audit.
+The notebook loads the pinned base and adapted model together. Add
+`NGROK_AUTHTOKEN` to Colab Secrets and grant the notebook access. Run the
+optional ngrok tunnel section to connect from your workflow host, then copy
+the four exports from **Connection URL and MAF configuration** into the
+repository-root `.env` file. Leave Docker, Maven, and the authenticated GitHub
+Copilot coordinator on the workflow host. If you're switching tunnel
+providers mid-session, restart the Colab runtime and rerun the notebook.
+
+```bash
+python -m pip install -r requirements-workflow.txt
+cp -n .env.example .env
+chmod 600 .env
+```
+
+Replace the four Qwen connection settings in `.env` with the notebook's values
+and add the generated bearer token as `QWEN_API_KEY`. Both `NAME=value` and
+the notebook's `export NAME='value'` syntax work. The workflow loads these five
+settings automatically for `doctor --qwen` and live runs. Shell exports take
+precedence over `.env`; unset stale exports if you want to use the file instead.
+`.env` is ignored by Git. Never put the token in `.env.example`.
+
+```bash
+python -m src.workflow doctor --qwen
+```
+
+The ngrok auth token starts the tunnel; it is not the Qwen API bearer token.
+Keep the ngrok token in Colab Secrets, not in the repository `.env`. Inference
+does not call OpenAI. Colab sign-in and Drive authorization are still required.
+Use the public HTTPS hostname for temporary, interactive experiments where
+permitted by [Colab's restrictions](https://research.google.com/colaboratory/faq.html#disallowed-activities).
+The API still returns non-streaming completions; switching tunnels does not
+change the workflow's Qwen timeout. See [ngrok's free-plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits).
+Stop the tunnel and server when finished, clear token output, and remove the
+expired token from `.env` or unset `QWEN_API_KEY` if you exported it. After a
+notebook restart, refresh the URL and token from the notebook. If free runtime
+or network limits prevent the validation pilot from completing
+reliably, use a suitable runtime before freezing the run. The API can also
+run without a tunnel for clients on the same host as the notebook runtime.
+
+An application using the OpenAI Python SDK can make the same request using
+the `/v1` base URL printed by the notebook (not the full MAF endpoint):
+
+```python
+import os
+
+from dotenv import dotenv_values
+from openai import OpenAI
+
+config = {**dotenv_values(".env", interpolate=False), **os.environ}
+client = OpenAI(
+    base_url=config["QWEN_ENDPOINT"].removesuffix("/chat/completions"),
+    api_key=config["QWEN_API_KEY"],
+)
+reply = client.chat.completions.create(
+    model=config["QWEN_ADAPTED_MODEL"],
+    messages=[{"role": "user", "content": "Reply with READY. Do not write code."}],
+    temperature=0,
+    max_tokens=16,
+)
+print(reply.choices[0].message.content)
+```
+
+### Endpoint contract
+
+Set `QWEN_ENDPOINT` to the chat-completions URL,
 `QWEN_BASE_MODEL` and `QWEN_ADAPTED_MODEL` to its two model IDs, and
 `QWEN_ADAPTER_SHA256` to the SHA-256 of the deployed adapter file. Supply
-`QWEN_API_KEY` through the environment if needed. Do not copy tokens into source
-or experiment artifacts. Enable source transmission only for reviewed, public
-ReproFlake inputs with `--allow-public-source`.
+`QWEN_API_KEY` in `.env` or through the shell environment if needed. For any
+deployment, do not copy tokens into source or experiment artifacts. Enable
+source transmission only for reviewed, public ReproFlake inputs with
+`--allow-public-source`.
 
 The client sends `model`, `messages`, `temperature: 0`, and `max_tokens: 2048`.
 The service must use the pinned Qwen tokenizer/chat template, greedy decoding,
@@ -106,13 +244,14 @@ before recording any case results.
 }
 ```
 
-1. Rerun the real validation case twice without `--replay`, once with
-   `--arm workflow-base` and once with `--arm workflow-adapted`. Use new output
-   directories and `--allow-public-source`. This verifies the actual service
-   identity and the path from proposal to verdict.
-2. Audit the exported Colab run and review the training/validation curve and
-   matched validation loss. Notebook screenshots and synthetic logs do not
-   satisfy this gate.
+1. Rerun the real validation case without `--replay`, using a fresh output
+   directory and `--arm workflow-base --arm workflow-adapted --allow-public-source`.
+   If the flake reproduces, this exercises both models on the same baseline.
+2. Before freezing the holdout, audit the exported Colab run. Use the run
+   directory containing `train/` and `comparison-validation/`, including
+   `comparison-validation/validation_likelihood.json`. The audit is not needed
+   to run validation. It records available loss points in `loss.csv`; too few
+   points to plot a curve do not block the freeze.
 
    ```bash
    python -m src.workflow training-audit --colab-run /path/to/colab-run \
@@ -121,13 +260,16 @@ before recording any case results.
 
 3. Use validation-only pilots to calibrate trial limits and timeouts; keep the
    exact same finalized flags for the held-out run. `--jobs` permits up to
-   four concurrent cases; use what the validation machine can sustain.
-   Run all validation cases
-   with all three paired arms and then freeze:
+   four concurrent cases; use `--jobs 1` for the single-GPU notebook endpoint,
+   which returns HTTP 429 if a completion is already in progress. Check real
+   generations in the pilot: the short `doctor` prompt does not exercise the
+   full output budget. The Qwen client uses a five-minute request timeout;
+   `--timeout` controls Maven only. Run all validation cases with all three
+   paired arms, then freeze the holdout:
 
    ```bash
    python -m src.workflow.prepare --split validation
-   python -m src.workflow run --split validation --profile benchmark \
+   python -m src.workflow run --split validation --profile benchmark --jobs 1 \
      --allow-public-source --output outputs/workflow/validation
    python -m src.workflow freeze --cases data/reproflake/workflow_cases.csv \
      --validation outputs/workflow/validation \
@@ -135,16 +277,16 @@ before recording any case results.
      --output outputs/workflow/frozen.json
    ```
 
-   If validation indicates that all 182 held-out cases are impractical, choose
-   `freeze --limit N` before executing **any** held-out case. Sampling is
-   seeded and project-aware. The freeze records the full population size and
-   selected case IDs.
+   The command above selects all 182 holdout cases. To run a smaller cohort,
+   add `--limit 10` (or another size) before executing **any** holdout case.
+   This samples a seeded, project-aware cohort without reducing validation
+   or dropping benchmark arms. The freeze records the population and selected IDs.
 4. Download the frozen held-out cohort, run it without changes, and export the
    paper tables:
 
    ```bash
    python -m src.workflow.prepare --split test --frozen outputs/workflow/frozen.json
-   python -m src.workflow run --split test --profile benchmark --allow-public-source \
+   python -m src.workflow run --split test --profile benchmark --jobs 1 --allow-public-source \
      --frozen outputs/workflow/frozen.json --output outputs/workflow/test
    python -m src.workflow summarize --batch outputs/workflow/test \
      --output outputs/workflow/paper

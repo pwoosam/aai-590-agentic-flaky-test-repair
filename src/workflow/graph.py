@@ -7,8 +7,23 @@ from time import perf_counter
 
 from agent_framework import WorkflowBuilder, WorkflowContext, executor
 
-from .cases import Case, prompt_messages
-from .maven import Baseline, Budget, Maven, Verdict, reproduce, validate
+from .cases import Case
+from .maven import (
+    Baseline,
+    Budget,
+    Maven,
+    Verdict,
+    normalize_candidate,
+    reproduce,
+    validate,
+)
+from .progress import progress
+from .prompting import (
+    REPRODUCED_TARGET_EVIDENCE,
+    coordinator_routing_signal,
+    prompt_messages,
+    retry_feedback,
+)
 from .providers import ProviderFailure, coordinate
 
 ARMS = ("one-shot-base", "workflow-base", "workflow-adapted")
@@ -35,6 +50,7 @@ class Run:
     retry_category: str | None = None
     feedback: str = ""
     candidate: str = ""
+    candidate_history: tuple[tuple[int, str], ...] | None = None
     seen: set[str] = field(default_factory=set)
     verdict: Verdict | None = None
     stopped_by: str = ""
@@ -95,7 +111,9 @@ def recipe_for(case: Case) -> str:
 @executor(id="reproduce")
 async def baseline_node(run: Run, ctx: WorkflowContext[Run]) -> None:
     run = replace(run)
-    if not run.use_prior_baseline:
+    if run.use_prior_baseline:
+        progress(run.case.case_id, "%s: reusing the paired original baseline", run.arm)
+    else:
         if run.recipe == "unsupported":
             run.baseline = Baseline("unsupported", "unsupported_recipe")
         else:
@@ -104,6 +122,13 @@ async def baseline_node(run: Run, ctx: WorkflowContext[Run]) -> None:
                 reproduce, run.runner, run.original, run.case, run.recipe, run.budget
             )
             run.baseline_seconds = perf_counter() - start
+    progress(
+        run.case.case_id,
+        "%s: original baseline %s (%s)",
+        run.arm,
+        run.baseline.status,
+        run.baseline.reason or "no error",
+    )
     await ctx.send_message(run)
 
 
@@ -111,19 +136,19 @@ async def baseline_node(run: Run, ctx: WorkflowContext[Run]) -> None:
 async def coordinator_node(run: Run, ctx: WorkflowContext[Run]) -> None:
     run = replace(run)
     if run.coordinator_model and run.arm != "one-shot-base" and not run.route:
+        progress(run.case.case_id, "%s: waiting for the coordinator", run.arm)
         start = perf_counter()
         try:
             run.route = await coordinate(
                 ("test_context", "related_context"),
-                f"The trigger recipe is {run.recipe}. Select test_context for a "
-                "test-local repair, or related_context to also include "
-                "original imports and Maven configuration.",
+                coordinator_routing_signal(run.recipe),
                 run.coordinator_model,
             )
         except ProviderFailure as exc:
             run.verdict = Verdict(None, str(exc))
             run.stopped_by = "coordinator_error"
         run.route_seconds = perf_counter() - start
+        progress(run.case.case_id, "%s: coordinator %s", run.arm, run.route or "failed")
     await ctx.send_message(run)
 
 
@@ -138,29 +163,58 @@ async def propose_node(run: Run, ctx: WorkflowContext[Run]) -> None:
             for item in context["files"]
             if item["kind"] in {"failing test", "reported polluter"}
         ]
-    context["environment"][
-        "Fresh original result"
-    ] = "target failed and passed across original trials"
+    context["environment"]["Fresh original result"] = REPRODUCED_TARGET_EVIDENCE
     if run.arm != "one-shot-base" and run.baseline.failure:
         context["environment"]["Original failure"] = run.baseline.failure[:350]
     attempt = {
         "index": len(run.attempts) + 1,
         "retry_category": run.retry_category,
         "candidate_returned": False,
+        "finish_reason": None,
         "rejection_reason": None,
         "validated": None,
     }
     run.attempts.append(attempt)
+    progress(
+        run.case.case_id,
+        "%s: requesting proposal %d/%d (%s)",
+        run.arm,
+        attempt["index"],
+        run.limit,
+        run.retry_category or "initial",
+    )
+    start = perf_counter()
     try:
-        run.candidate = await run.provider.propose(
+        proposal = await run.provider.propose_with_metadata(
             prompt_messages(context, run.feedback)
         )
     except ProviderFailure as exc:
         run.verdict = Verdict(None, str(exc))
         run.stopped_by = "provider_error"
         attempt["rejection_reason"] = str(exc)
+        progress(
+            run.case.case_id,
+            "%s: proposal request failed after %.1fs",
+            run.arm,
+            perf_counter() - start,
+        )
     else:
+        run.candidate = proposal.text
         attempt["candidate_returned"] = True
+        attempt["finish_reason"] = proposal.finish_reason
+        progress(
+            run.case.case_id,
+            "%s: received proposal %d after %.1fs (finish_reason=%s)",
+            run.arm,
+            attempt["index"],
+            perf_counter() - start,
+            proposal.finish_reason or "unavailable",
+        )
+        if run.candidate_history is not None:
+            run.candidate_history += ((attempt["index"], run.candidate),)
+        run.candidate, attempt["candidate_normalizations"] = await asyncio.to_thread(
+            normalize_candidate, run.candidate, run.original
+        )
     await ctx.send_message(run)
 
 
@@ -175,6 +229,12 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
         run.stopped_by = "duplicate_candidate"
     else:
         run.seen.add(run.candidate)
+        progress(
+            run.case.case_id,
+            "%s: validating proposal %d",
+            run.arm,
+            run.attempts[-1]["index"],
+        )
         run.verdict = await asyncio.to_thread(
             validate,
             run.runner,
@@ -186,19 +246,27 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
             run.candidate,
         )
     verdict = run.verdict
+    progress(
+        run.case.case_id,
+        "%s: proposal %d %s (%s)",
+        run.arm,
+        run.attempts[-1]["index"],
+        verdict.reason or "validated",
+        verdict.validation_stage or "proposal",
+    )
     run.attempts[-1].update(
         rejection_reason=verdict.reason or None,
         validated=verdict.validated,
         maven_passed=verdict.maven_passed,
+        validation_stage=verdict.validation_stage,
     )
     if verdict.applied_patch is not None:
         run.candidate = verdict.applied_patch
     if not verdict.validated:
         if verdict.retryable and len(run.attempts) < run.limit:
             run.retry_category = verdict.reason
-            run.feedback = (
-                f"{verdict.reason}: {verdict.diagnostic[:720]}\n"
-                f"Prior candidate excerpt:\n{run.candidate[:300]}"
+            run.feedback = retry_feedback(
+                verdict.reason, verdict.diagnostic, run.candidate
             )
         elif not run.stopped_by:
             run.stopped_by = "attempt_budget" if verdict.retryable else verdict.reason

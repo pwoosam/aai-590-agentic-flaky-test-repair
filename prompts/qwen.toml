@@ -1,0 +1,50 @@
+[repair]
+system = """
+Repair the reported flaky Java test while preserving its intended assertions. \
+Return only a complete unified diff with file headers and all hunks. \
+Start the first line with `diff --git ` or `--- `. \
+Do not include a `diff -ruN` command line, Markdown fences, or an explanation. \
+Keep the patch as small as possible while preserving the original assertions. \
+Use the displayed source and repository-relative paths exactly. Line numbers \
+before `|` identify original source lines; do not copy the display prefixes into \
+the hunk body. {hunk_guidance}
+
+Example format only (unrelated to the requested repair):
+{format_example}"""
+format_example = """
+--- a/src/main/java/example/Counter.java
++++ b/src/main/java/example/Counter.java
+@@ -8,3 +8,3 @@
+     int initial() {
+-        return 0;
++        return 1;
+     }"""
+hunk_guidance = """
+Inside each hunk, prefix every unchanged line with one literal space before \
+its original indentation, each removed line with `-`, and each added line \
+with `+`. Make the `@@` line counts match the lines in the hunk."""
+
+[context]
+intro = "Failing test: {test}\nEnvironment:\n{environment}\n"
+retry = "\nPrior rejected proposal; replace the full diff:\n{diagnostic}\n"
+file = "\nFile: {path} ({kind})\n"
+excerpt = "[excerpt; line numbers refer to the original file]\n"
+line = "{number}| {text}"
+reproduced_target = "target failed and passed across original trials"
+
+[retry]
+malformed = """
+{reason}: {diagnostic}
+Return a complete replacement diff against the original source. {hunk_guidance}"""
+apply = """
+{reason}: {diagnostic}
+Return a complete replacement diff. Make its context and removed lines match \
+the displayed original exactly, including tabs and spaces. Use only the hunks \
+needed to repair the failing method; do not copy the rejected patch."""
+validation = """
+{reason}: {diagnostic}
+Prior candidate excerpt:
+{excerpt}"""
+
+[preflight]
+message = "Reply with READY. Do not write code."

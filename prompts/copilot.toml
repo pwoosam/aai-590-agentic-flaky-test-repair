@@ -1,0 +1,7 @@
+[coordinator]
+message = "Select a route label: {labels}. {signal}"
+routing_signal = """
+The trigger recipe is {recipe}. Select test_context for a \
+test-local repair, or related_context to also include \
+original imports and Maven configuration."""
+preflight_signal = "provider connectivity check"

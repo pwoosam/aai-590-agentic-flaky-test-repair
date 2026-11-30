@@ -22,11 +22,6 @@ HIDDEN = {
     "fixed.patch",
     ".env",
 }
-SYSTEM = (
-    "Repair the reported flaky Java test while preserving its intended assertions. "
-    "Return only a unified diff with file headers and all hunks. "
-    "Do not include Markdown fences or an explanation."
-)
 
 
 @dataclass(frozen=True)
@@ -154,41 +149,3 @@ def stage_archive(zip_path: Path, case: Case, work: Path) -> tuple[Path, Path, d
             item for item in context["files"] if allowed_path(item["path"])
         ]
     return original, cache, context
-
-
-def prompt_messages(context: dict, diagnostic: str = "") -> list[dict[str, str]]:
-    environment = "\n".join(
-        f"{key}: {value}" for key, value in context["environment"].items()
-    )
-    prefix = f"Failing test: {context['test']}\nEnvironment:\n{environment}\n"
-    if diagnostic:
-        prefix += (
-            f"\nPrior rejected proposal; replace the full diff:\n{diagnostic[:1100]}\n"
-        )
-    files = []
-    remainder = 3750 - len(prefix)
-    for item in context["files"]:
-        header = f"\nFile: {item['path']} ({item['kind']})\n"
-        if remainder < len(header) + 60:
-            break
-        content = item["text"]
-        limit = min(remainder - len(header), 2800)
-        if len(content) > limit:
-            lines = content.splitlines(keepends=True)
-            method = item.get("method")
-            anchor = next(
-                (
-                    index
-                    for index, line in enumerate(lines)
-                    if method and re.search(rf"\b{re.escape(method)}\s*\(", line)
-                ),
-                0,
-            )
-            start = max(0, anchor - 9)
-            content = ("[excerpt]\n" + "".join(lines[start:]))[:limit]
-        files.append(header + content)
-        remainder -= len(files[-1])
-    user = prefix + "".join(files)
-    for special in ("<|im_start|>", "<|im_end|>", "<|endoftext|>"):
-        user = user.replace(special, "&lt;" + special[1:])
-    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
