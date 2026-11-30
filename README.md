@@ -163,9 +163,11 @@ python -m src.training.prepare --output outputs/reproflake/repair_pairs
 After reviewing the project licenses and sensitive content, upload
 `repair_pairs.zip` to `MyDrive/reproflake/`. Run the notebook top to bottom.
 The default configuration trains for one epoch and compares the base and
-adapted model on validation. It uses a 3,072-token sequence budget with up to
+adapted model on validation. It uses a 32,768-token sequence budget with up to
 2,048 patch tokens. A longest-sequence memory preflight runs first; its recorded
 memory use must be checked rather than inferred from a smaller-budget run.
+The cap does not pad examples to 32K or guarantee that a Colab T4 can train on
+a full-length example.
 The T4 allocator guard remains in place. A positive training `max_steps` provides
 a shorter smoke run. Keep test evaluation reserved until model choices are frozen.
 
@@ -192,11 +194,23 @@ reference-similarity diagnostics, not validated repair rates. The pipeline does
 not apply patches or run Maven, repeated-trigger tests, or regression checks.
 Peak CUDA measurements describe PyTorch's allocator, not GPU-wide usage.
 
+## Serve Qwen for the live MAF evaluation
+
+Open [the serving notebook](./notebooks/serve_colab.ipynb) in a fresh Colab GPU
+runtime and select the audited `train/adapter` directory from Drive. It serves
+both the pinned base and the fine-tuned model from one GPU. The optional
+ngrok tunnel takes an `NGROK_AUTHTOKEN` from Colab Secrets. No OpenAI key is
+needed. The notebook's **Connection URL and MAF configuration**
+cell gives you the live URL and settings to put in the repository-root `.env`
+file (see [`.env.example`](./.env.example)) for the
+[local MAF evaluation](./WORKFLOW.md#connect-deployed-qwen-and-freeze-the-comparison).
+
 ## Validation
 
 ```bash
 python -m compileall -q reproflake_data.py src
 python -m black --check reproflake_data.py src dataset_acquisition_eda.ipynb notebooks/train_colab.ipynb
+python -m black --check notebooks/serve_colab.ipynb
 ```
 
 For headless execution with the existing dependencies:

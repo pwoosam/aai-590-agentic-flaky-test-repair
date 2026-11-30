@@ -4,7 +4,7 @@ import asyncio
 import json
 import os
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 from urllib.error import HTTPError, URLError
@@ -16,13 +16,23 @@ from agent_framework.github import GitHubCopilotAgent
 from copilot import CopilotClient
 from pydantic import ConfigDict, create_model
 
+from .prompting import coordinator_message
+
 BASE = "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit"
 REVISION = "84f4805873850233fe5b2b156d3e3435425b4098"
 COORDINATOR = "gpt-6.1-sol"
+QWEN_TIMEOUT_SECONDS = 300
+_FINISH_REASONS = {"stop", "length", "content_filter", "tool_calls", "function_call"}
 
 
 class ProviderFailure(Exception):
     pass
+
+
+@dataclass(frozen=True)
+class Proposal:
+    text: str
+    finish_reason: str | None = None
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -35,9 +45,10 @@ class Qwen:
     endpoint: str
     model: str
     adapter_sha256: str | None = None
-    timeout: int = 60
+    timeout: int = QWEN_TIMEOUT_SECONDS
     max_tokens: int = 2048
     mode: str = "live"
+    api_key: str | None = field(default=None, repr=False)
 
     def __post_init__(self):
         url = urlparse(self.endpoint)
@@ -52,7 +63,9 @@ class Qwen:
 
     def _request(self, payload):
         headers = {"Content-Type": "application/json"}
-        token = os.environ.get("QWEN_API_KEY")
+        token = (
+            self.api_key if self.api_key is not None else os.environ.get("QWEN_API_KEY")
+        )
         if token and self.mode == "live":
             headers["Authorization"] = f"Bearer {token}"
         request = Request(self.endpoint, json.dumps(payload).encode(), headers)
@@ -71,7 +84,10 @@ class Qwen:
         except (URLError, OSError, UnicodeError, ValueError) as exc:
             raise ProviderFailure("provider_invalid_or_unreachable") from exc
 
-    async def propose(self, messages):
+    async def propose(self, messages) -> str:
+        return (await self.propose_with_metadata(messages)).text
+
+    async def propose_with_metadata(self, messages) -> Proposal:
         body = await asyncio.to_thread(
             self._request,
             {
@@ -82,7 +98,8 @@ class Qwen:
             },
         )
         try:
-            content = body["choices"][0]["message"]["content"]
+            choice = body["choices"][0]
+            content = choice["message"]["content"]
             if not isinstance(content, str) or not content.strip():
                 raise ValueError("empty candidate")
             if body["model"] != self.model:
@@ -98,7 +115,15 @@ class Qwen:
                     or identity["do_sample"] is not False
                 ):
                     raise ValueError("unexpected model configuration")
-            return content
+            reason = choice.get("finish_reason")
+            return Proposal(
+                content,
+                (
+                    reason
+                    if isinstance(reason, str) and reason in _FINISH_REASONS
+                    else None
+                ),
+            )
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise ProviderFailure("provider_model_or_response_mismatch") from exc
 
@@ -114,6 +139,9 @@ class Replay:
         if not isinstance(response, str):
             raise ProviderFailure("replay_exhausted")
         return response
+
+    async def propose_with_metadata(self, messages) -> Proposal:
+        return Proposal(await self.propose(messages))
 
 
 async def coordinate(allowed: tuple[str, ...], signal: str, model=COORDINATOR) -> str:
@@ -148,7 +176,7 @@ async def coordinate(allowed: tuple[str, ...], signal: str, model=COORDINATOR) -
                     )
                     result = await asyncio.wait_for(
                         agent.run(
-                            f"Select a route label: {', '.join(allowed)}. {signal}",
+                            coordinator_message(allowed, signal),
                             options={"response_format": route_schema},
                         ),
                         timeout=45,

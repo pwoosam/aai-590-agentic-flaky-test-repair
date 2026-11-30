@@ -1,9 +1,10 @@
-"""Export training curves from the actual Colab run, never notebook screenshots."""
+"""Audit Colab training provenance and export recorded loss metrics."""
 
 import csv
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 from .experiment import jsonl, write_json
@@ -56,11 +57,25 @@ def audit(run: Path, output: Path):
     state = _losses(_read(train / "trainer_state.json")["log_history"])
     # Colab evaluates again after saving trainer_state, possibly on the best checkpoint.
     loss = {(kind, step): value for kind, step, value in state}
-    if not set(state) <= logged or any(
-        sum(kind == key for kind, _ in loss) < 2 for key in ("loss", "eval_loss")
-    ):
-        raise ValueError("Training loss logs disagree or do not contain curves")
-    likelihood = _read(comparison / "validation_likelihood.json")
+    if not set(state) <= logged:
+        raise ValueError("Training loss logs disagree")
+    training_points = sum(kind == "loss" for kind, _ in loss)
+    validation_points = sum(kind == "eval_loss" for kind, _ in loss)
+    has_curve = min(training_points, validation_points) >= 2
+    if not has_curve:
+        print(
+            "warning: Loss curve skipped; need at least two distinct steps per series "
+            f"(training: {training_points}, validation: {validation_points}).",
+            file=sys.stderr,
+        )
+    likelihood_path = comparison / "validation_likelihood.json"
+    try:
+        likelihood = _read(likelihood_path)
+    except FileNotFoundError as exc:
+        raise ValueError(
+            f"Missing matched-validation report: {likelihood_path}. "
+            "Export it from the same Colab run."
+        ) from exc
     base, lora = likelihood["base"], likelihood["lora"]
     if (
         base["sequence_sha256"] != lora["sequence_sha256"]
@@ -79,7 +94,11 @@ def audit(run: Path, output: Path):
         writer.writerows(
             (step, kind, value) for (kind, step), value in sorted(loss.items())
         )
-    _plot(loss, output / "loss.svg")
+    curve = output / "loss.svg"
+    if has_curve:
+        _plot(loss, curve)
+    else:
+        curve.unlink(missing_ok=True)
     write_json(
         output / "training-audit.json",
         {
@@ -93,6 +112,9 @@ def audit(run: Path, output: Path):
             "base_validation_cross_entropy": base["cross_entropy"],
             "adapted_validation_cross_entropy": lora["cross_entropy"],
             "loss_points": len(loss),
+            "training_loss_points": training_points,
+            "validation_loss_points": validation_points,
+            "loss_curve_status": "available" if has_curve else "insufficient_points",
         },
     )
 

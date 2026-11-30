@@ -1,19 +1,167 @@
 import asyncio
 import json
+import os
 import tempfile
 import unittest
 from argparse import Namespace
 from pathlib import Path
 from unittest.mock import patch
 
-from src.workflow.__main__ import freeze, verify_live_models
+from src.workflow.__main__ import configure, freeze, live_provider, verify_live_models
 from src.workflow.cases import load_cases
 from src.workflow.experiment import fingerprint, summarize, write_json
 from src.workflow.graph import ARMS
-from src.workflow.providers import BASE, REVISION, ProviderFailure
+from src.workflow.prompting import (
+    COORDINATOR_PREFLIGHT_SIGNAL,
+    coordinator_message,
+    coordinator_routing_signal,
+    prompt_messages,
+    qwen_preflight_messages,
+    retry_feedback,
+)
+from src.workflow.providers import BASE, REVISION, ProviderFailure, Qwen
 
 
 class HandoffTests(unittest.TestCase):
+    def test_external_prompt_templates_render_numbered_source_and_probe_messages(self):
+        context = {
+            "test": "ExampleTest#check",
+            "environment": {"Java version": 11},
+            "files": [
+                {"path": "ExampleTest.java", "kind": "failing test", "text": "line\n"}
+            ],
+        }
+        diagnostic = retry_feedback("compile_failure", "compiler message", "candidate")
+        self.assertEqual(
+            prompt_messages(context, diagnostic),
+            [
+                {
+                    "role": "system",
+                    "content": (
+                        "Repair the reported flaky Java test while preserving its intended assertions. "
+                        "Return only a complete unified diff with file headers and all hunks. "
+                        "Start the first line with `diff --git ` or `--- `. "
+                        "Do not include a `diff -ruN` command line, Markdown fences, or an explanation. "
+                        "Keep the patch as small as possible while preserving the original assertions. "
+                        "Use the displayed source and repository-relative paths exactly. Line numbers "
+                        "before `|` identify original source lines; do not copy the display prefixes into "
+                        "the hunk body. "
+                        "Inside each hunk, prefix every unchanged line with one literal space before "
+                        "its original indentation, each removed line with `-`, and each added line "
+                        "with `+`. Make the `@@` line counts match the lines in the hunk.\n\n"
+                        "Example format only (unrelated to the requested repair):\n"
+                        "--- a/src/main/java/example/Counter.java\n"
+                        "+++ b/src/main/java/example/Counter.java\n"
+                        "@@ -8,3 +8,3 @@\n"
+                        "     int initial() {\n"
+                        "-        return 0;\n"
+                        "+        return 1;\n"
+                        "     }"
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "Failing test: ExampleTest#check\nEnvironment:\nJava version: 11\n"
+                        "\nPrior rejected proposal; replace the full diff:\n"
+                        "compile_failure: compiler message\nPrior candidate excerpt:\ncandidate\n"
+                        "\nFile: ExampleTest.java (failing test)\n1| line\n"
+                    ),
+                },
+            ],
+        )
+        self.assertEqual(
+            coordinator_message(
+                ("test_context", "related_context"),
+                coordinator_routing_signal("nondex"),
+            ),
+            "Select a route label: test_context, related_context. The trigger recipe is "
+            "nondex. Select test_context for a test-local repair, or related_context to "
+            "also include original imports and Maven configuration.",
+        )
+        self.assertEqual(
+            coordinator_message(("ready",), COORDINATOR_PREFLIGHT_SIGNAL),
+            "Select a route label: ready. provider connectivity check",
+        )
+        self.assertEqual(
+            qwen_preflight_messages(),
+            [{"role": "user", "content": "Reply with READY. Do not write code."}],
+        )
+
+    def test_dotenv_fallback_and_shell_precedence_do_not_persist_secrets(self):
+        args = Namespace(
+            replay=None,
+            profile="benchmark",
+            split="validation",
+            arm=None,
+            coordinator="gpt-6.1-sol",
+            allow_public_source=True,
+            attempts=None,
+            trigger_trials=None,
+            control_trials=None,
+            timeout=None,
+            image=None,
+            regression_scope="module",
+            jobs=1,
+        )
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            (root / ".env").write_text(
+                "export QWEN_ENDPOINT='http://127.0.0.1:8000/v1/chat/completions'\n"
+                "QWEN_BASE_MODEL=file-base\n"
+                "QWEN_ADAPTED_MODEL=adapted\n"
+                f"QWEN_ADAPTER_SHA256={'a' * 64}\n"
+                "QWEN_API_KEY='file-token-${UNRELATED}'\n"
+                "UNRELATED=should-not-be-loaded\n",
+                encoding="utf-8",
+            )
+            shell = {"QWEN_BASE_MODEL": "shell-base"}
+            with patch("src.workflow.__main__.ROOT", root), patch.dict(
+                os.environ, shell, clear=True
+            ):
+                settings, live = configure(args)
+                self.assertEqual(
+                    settings["models"],
+                    {
+                        "QWEN_BASE_MODEL": "shell-base",
+                        "QWEN_ADAPTED_MODEL": "adapted",
+                        "QWEN_ADAPTER_SHA256": "a" * 64,
+                    },
+                )
+                self.assertEqual(dict(os.environ), shell)
+                provider = live_provider(live, "workflow-base")
+                self.assertEqual(settings["qwen_timeout_seconds"], 300)
+                self.assertEqual(settings["user_prompt_char_limit"], 7500)
+                self.assertEqual(
+                    settings["diff_prompt_policy"], "source_mismatch_feedback_v4"
+                )
+                self.assertEqual(
+                    settings["candidate_format_policy"], "source_whitespace_v5"
+                )
+                self.assertEqual(
+                    settings["reproduction_policy"], "stop_after_pass_and_failure_v1"
+                )
+                self.assertEqual(provider.timeout, settings["qwen_timeout_seconds"])
+                self.assertEqual(provider.api_key, "file-token-${UNRELATED}")
+                self.assertNotIn("file-token", repr(provider))
+                os.environ["QWEN_API_KEY"] = "shell-token"
+                self.assertEqual(
+                    live_provider(configure(args)[1], "workflow-base").api_key,
+                    "shell-token",
+                )
+                (root / ".env").unlink()
+                with self.assertRaisesRegex(ValueError, "QWEN_ENDPOINT"):
+                    configure(args)
+
+    def test_qwen_uses_300_second_http_timeout(self):
+        provider = Qwen("http://127.0.0.1:8000/v1/chat/completions", "base", api_key="")
+        with patch("src.workflow.providers.build_opener") as build_opener:
+            opener = build_opener.return_value
+            opener.open.side_effect = TimeoutError
+            with self.assertRaisesRegex(ProviderFailure, "provider_timeout"):
+                provider._request({"model": "base"})
+            self.assertEqual(opener.open.call_args.kwargs["timeout"], 300)
+
     def test_preflight_dispatches_only_generic_prompts_to_both_models(self):
         requests = []
 
