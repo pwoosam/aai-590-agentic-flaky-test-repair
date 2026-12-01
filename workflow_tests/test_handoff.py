@@ -19,7 +19,14 @@ from src.workflow.prompting import (
     qwen_preflight_messages,
     retry_feedback,
 )
-from src.workflow.providers import BASE, REVISION, ProviderFailure, Qwen
+from src.workflow.providers import (
+    BASE,
+    QWEN_7B_BASE,
+    QWEN_7B_REVISION,
+    REVISION,
+    ProviderFailure,
+    Qwen,
+)
 
 
 class HandoffTests(unittest.TestCase):
@@ -131,6 +138,20 @@ class HandoffTests(unittest.TestCase):
                 self.assertEqual(dict(os.environ), shell)
                 provider = live_provider(live, "workflow-base")
                 self.assertEqual(settings["qwen_timeout_seconds"], 300)
+                self.assertEqual(settings["qwen_max_tokens"], 2048)
+                args.qwen_max_tokens = 1024
+                capped, _ = configure(args)
+                for arm in ARMS:
+                    self.assertEqual(
+                        live_provider(
+                            live, arm, max_tokens=capped["qwen_max_tokens"]
+                        ).max_tokens,
+                        1024,
+                    )
+                args.qwen_max_tokens = 2049
+                with self.assertRaisesRegex(ValueError, "--qwen-max-tokens"):
+                    configure(args)
+                args.qwen_max_tokens = 2048
                 self.assertEqual(settings["user_prompt_char_limit"], 7500)
                 self.assertEqual(
                     settings["diff_prompt_policy"], "source_mismatch_feedback_v4"
@@ -161,6 +182,87 @@ class HandoffTests(unittest.TestCase):
             with self.assertRaisesRegex(ProviderFailure, "provider_timeout"):
                 provider._request({"model": "base"})
             self.assertEqual(opener.open.call_args.kwargs["timeout"], 300)
+
+    def test_7b_pins_identity_without_enabling_holdout(self):
+        args = Namespace(
+            qwen_checkpoint="7b",
+            qwen_max_tokens=1024,
+            replay=None,
+            profile="benchmark",
+            split="validation",
+            arm=None,
+            case=["pilot-case"],
+            coordinator="gpt-6.1-sol",
+            allow_public_source=True,
+            attempts=None,
+            trigger_trials=None,
+            control_trials=None,
+            timeout=None,
+            image=None,
+            regression_scope="module",
+            jobs=1,
+        )
+        inputs = {
+            "QWEN_ENDPOINT": "http://127.0.0.1:8000/v1/chat/completions",
+            "QWEN_BASE_MODEL": "base",
+            "QWEN_ADAPTED_MODEL": "adapted",
+            "QWEN_ADAPTER_SHA256": "a" * 64,
+        }
+        with patch("src.workflow.__main__.live_setup", return_value=inputs):
+            settings, live = configure(args)
+            self.assertEqual(
+                settings["qwen_checkpoint"],
+                {
+                    "family": "7b",
+                    "base": QWEN_7B_BASE,
+                    "revision": QWEN_7B_REVISION,
+                },
+            )
+            self.assertEqual(settings["qwen_max_tokens"], 1024)
+            self.assertEqual(
+                live_provider(live, "workflow-adapted", checkpoint="7b").checkpoint,
+                "7b",
+            )
+            for overrides in (
+                {"split": "test", "frozen": Path("frozen.json")},
+                {"case": None},
+                {"jobs": 2},
+            ):
+                with self.subTest(overrides=overrides), self.assertRaisesRegex(
+                    ValueError, "explicit validation pilot"
+                ):
+                    configure(Namespace(**{**vars(args), **overrides}))
+
+        def inference(provider, payload):
+            return {
+                "model": payload["model"],
+                "choices": [{"message": {"content": "READY"}}],
+                "reproflake_model": {
+                    "base": QWEN_7B_BASE,
+                    "revision": QWEN_7B_REVISION,
+                    "quantization": "bnb-4bit-nf4",
+                    "chat_template": "qwen2.5-instruct",
+                    "do_sample": False,
+                    "adapter_sha256": (
+                        "a" * 64 if payload["model"] == "adapted" else None
+                    ),
+                },
+            }
+
+        with patch("src.workflow.providers.Qwen._request", inference):
+            asyncio.run(verify_live_models(inputs, checkpoint="7b"))
+            with self.assertRaisesRegex(
+                ProviderFailure, "workflow-base preflight failed"
+            ):
+                asyncio.run(verify_live_models(inputs))
+            with self.assertRaisesRegex(
+                ProviderFailure, "workflow-adapted preflight failed"
+            ):
+                asyncio.run(
+                    verify_live_models(
+                        dict(inputs, QWEN_ADAPTER_SHA256="b" * 64), checkpoint="7b"
+                    )
+                )
 
     def test_preflight_dispatches_only_generic_prompts_to_both_models(self):
         requests = []

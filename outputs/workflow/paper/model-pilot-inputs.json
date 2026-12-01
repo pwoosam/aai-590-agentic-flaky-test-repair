@@ -1,0 +1,68 @@
+{
+  "case_ids": [
+    "elideelidecore5c39308testGetIdAnnotationsSubClass",
+    "elideelidecore80439b6writeSingleIncluded",
+    "jsonschemacore43fda7dtoStringTest",
+    "hutoolhutoolcore33121a4getAnnotationSyncAlias",
+    "hutoolhutoolcore8761c24getFieldNamesTest",
+    "commonkafkacommonkafkad787351nextRecord_manyRecords"
+  ],
+  "full_validation_paused": true,
+  "held_out": false,
+  "reference_batch_sha256": "affa6b2f492c8c40dc1cdc3ac5f48a9e2bce6622b223f98437a728427820bd17",
+  "retained_ledgers": {
+    "pilot-default": {
+      "cases": 6,
+      "ledger": "pilot-default/runs.jsonl",
+      "rows": 18,
+      "sha256": "73328d0b97e73d791b5eefd5e453c6039317421c8edc13380bca5c105047264e",
+      "terminal_reasons": {
+        "maven_error": 9,
+        "maven_timeout": 6,
+        "regression_baseline_maven_timeout": 3
+      }
+    },
+    "pilot-offline-compatibility": {
+      "cases": 6,
+      "ledger": "pilot-offline-compatibility/runs.jsonl",
+      "rows": 18,
+      "sha256": "cb80f1a5a7bc864bba1a2f146cab4b24aed62ca0fcae2b65740d1b8fcb6d96cb",
+      "terminal_reasons": {
+        "diff_not_applicable": 6,
+        "malformed_diff": 6,
+        "policy_rejection": 4,
+        "provider_timeout": 2
+      }
+    },
+    "pilot-offline-compatibility-service-recovery": {
+      "cases": 2,
+      "ledger": "pilot-offline-compatibility-service-recovery/runs.jsonl",
+      "rows": 2,
+      "sha256": "83692ead701dbc5f897ac3e03bd66f9c028017eeb62d6120ef2ac142c8a57104",
+      "terminal_reasons": {
+        "provider_timeout": 2
+      }
+    },
+    "pilot-qwen-1024": {
+      "cases": 6,
+      "ledger": "pilot-qwen-1024/runs.jsonl",
+      "rows": 18,
+      "sha256": "ff69d9453e7f83ba86f462046577dee7289ff6733cf2517eea1b160de0c69725",
+      "terminal_reasons": {
+        "diff_not_applicable": 3,
+        "malformed_diff": 9,
+        "policy_rejection": 6
+      }
+    },
+    "validation": {
+      "cases": 6,
+      "ledger": "validation/runs.jsonl",
+      "rows": 18,
+      "sha256": "d3163534f2e8bef0b83be28e35be86078ca99d51b1035c09cc9b0ef4cb614d6c",
+      "terminal_reasons": {
+        "maven_error": 18
+      }
+    }
+  },
+  "split": "validation"
+}

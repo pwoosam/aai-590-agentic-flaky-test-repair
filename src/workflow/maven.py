@@ -29,6 +29,10 @@ from .progress import progress
 
 NONDEX = "edu.illinois:nondex-maven-plugin:2.1.1:nondex"
 IMAGE = "maven:3.9.11-eclipse-temurin-17"
+STUDY_IMAGES = {
+    java: f"maven:3.8.8-eclipse-temurin-{java}" for java in ("8", "11", "17")
+}
+MAVEN_COMPATIBILITY_POLICY = "java17_maven388_archived_nondex217_v1"
 CANDIDATE_FORMAT_POLICY = "source_whitespace_v5"
 REPRODUCTION_POLICY = "stop_after_pass_and_failure_v1"
 MAX_PATCH_CHARS = 120_000
@@ -119,6 +123,16 @@ class Maven:
     timeout: int
     regression_scope: str = "module"
 
+    def nondex_goal(self, case: Case) -> str:
+        if case.java_version == "17":
+            plugin = self.cache / "edu/illinois/nondex-maven-plugin/2.1.7"
+            if all(
+                (plugin / f"nondex-maven-plugin-2.1.7.{suffix}").is_file()
+                for suffix in ("jar", "pom")
+            ):
+                return "edu.illinois:nondex-maven-plugin:2.1.7:nondex"
+        return NONDEX
+
     def trial(self, source: Path, case: Case, recipe: str, phase: str, *, suite=False):
         with tempfile.TemporaryDirectory(prefix="reproflake-maven-") as root:
             dest = Path(root) / "source"
@@ -167,7 +181,7 @@ class Maven:
                         "-DnondexRuns=1",
                         "-DnondexRunsWithoutShuffling=0",
                         "test-compile",
-                        NONDEX,
+                        self.nondex_goal(case),
                     )
                 )
             else:

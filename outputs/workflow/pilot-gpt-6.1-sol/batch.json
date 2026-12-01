@@ -1,0 +1,40 @@
+{
+  "arms": [
+    "workflow-base"
+  ],
+  "case_ids": [
+    "elideelidecore5c39308testGetIdAnnotationsSubClass",
+    "elideelidecore80439b6writeSingleIncluded",
+    "jsonschemacore43fda7dtoStringTest",
+    "hutoolhutoolcore33121a4getAnnotationSyncAlias",
+    "hutoolhutoolcore8761c24getFieldNamesTest",
+    "commonkafkacommonkafkad787351nextRecord_manyRecords"
+  ],
+  "case_manifest": "78d94ab1cbd354af21032aa5be440f21a0917db18b596fb118227ad8bf7db803",
+  "provider_mode": "copilot_live_smoke",
+  "settings": {
+    "assertion_policy": "purpose_v1",
+    "budget": {
+      "attempts": 2,
+      "control_trials": 2,
+      "timeout": 300,
+      "trigger_trials": 3
+    },
+    "candidate_format_policy": "source_whitespace_v5",
+    "coordinator": "gpt-6.1-sol",
+    "copilot_generator": "gpt-6.1-sol",
+    "copilot_output_limit": "provider_managed",
+    "copilot_timeout_seconds": 300,
+    "diff_prompt_policy": "source_mismatch_feedback_v4",
+    "jobs": 1,
+    "maven_compatibility_policy": "java17_maven388_archived_nondex217_v1",
+    "maven_images": "per_case_java_version",
+    "models": null,
+    "patch_line_endings": "match_source",
+    "profile": "smoke",
+    "regression_scope": "test-class",
+    "reproduction_policy": "stop_after_pass_and_failure_v1",
+    "user_prompt_char_limit": 7500
+  },
+  "split": "validation"
+}

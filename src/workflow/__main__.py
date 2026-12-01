@@ -7,7 +7,7 @@ import os
 import re
 import shutil
 import tempfile
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 from zipfile import BadZipFile
@@ -25,7 +25,15 @@ from .experiment import (
     write_json,
 )
 from .graph import ARMS, Run, recipe_for, run_case
-from .maven import CANDIDATE_FORMAT_POLICY, IMAGE, REPRODUCTION_POLICY, Budget, Maven
+from .maven import (
+    CANDIDATE_FORMAT_POLICY,
+    IMAGE,
+    MAVEN_COMPATIBILITY_POLICY,
+    REPRODUCTION_POLICY,
+    STUDY_IMAGES,
+    Budget,
+    Maven,
+)
 from .progress import progress, show_progress
 from .prompting import (
     COORDINATOR_PREFLIGHT_SIGNAL,
@@ -36,8 +44,11 @@ from .prompting import (
 from .providers import (
     BASE,
     COORDINATOR,
+    QWEN_CHECKPOINTS,
+    QWEN_MAX_TOKENS,
     QWEN_TIMEOUT_SECONDS,
     REVISION,
+    PilotCopilot,
     ProviderFailure,
     Qwen,
     Replay,
@@ -69,6 +80,34 @@ def live_setup():
 
 
 def configure(args):
+    generator = getattr(args, "copilot_generator", None)
+    checkpoint = getattr(args, "qwen_checkpoint", "3b")
+    if checkpoint == "7b" and (
+        args.split != "validation"
+        or args.profile != "benchmark"
+        or args.replay
+        or generator
+        or args.jobs != 1
+        or not getattr(args, "case", None)
+        or getattr(args, "frozen", None)
+    ):
+        raise ValueError(
+            "Qwen 7B requires an explicit validation pilot cohort, benchmark profile, and jobs 1"
+        )
+    if generator and (
+        args.split != "validation"
+        or args.profile != "smoke"
+        or args.replay
+        or args.arm != ["workflow-base"]
+        or args.jobs != 1
+        or not getattr(args, "case", None)
+    ):
+        raise ValueError(
+            "--copilot-generator requires an explicit validation smoke cohort, workflow-base, and jobs 1"
+        )
+    qwen_max_tokens = getattr(args, "qwen_max_tokens", QWEN_MAX_TOKENS)
+    if not 1 <= qwen_max_tokens <= QWEN_MAX_TOKENS:
+        raise ValueError(f"--qwen-max-tokens must be between 1 and {QWEN_MAX_TOKENS}")
     save_candidates = getattr(args, "save_candidates", False)
     if save_candidates and args.profile != "smoke":
         raise ValueError("--save-candidates is only available for smoke runs")
@@ -108,15 +147,37 @@ def configure(args):
             else (50 if args.profile == "smoke" else 150)
         ),
     )
-    live = None if args.replay else live_setup()
+    live = None if args.replay or generator else live_setup()
     return {
         "profile": args.profile,
         "budget": asdict(budget),
         "coordinator": args.coordinator,
         "models": {key: live[key] for key in MODEL_SETTINGS} if live else None,
         **({"qwen_timeout_seconds": QWEN_TIMEOUT_SECONDS} if live else {}),
+        **({"qwen_max_tokens": qwen_max_tokens} if live else {}),
+        **(
+            {
+                "qwen_checkpoint": {
+                    "family": checkpoint,
+                    "base": QWEN_CHECKPOINTS[checkpoint][0],
+                    "revision": QWEN_CHECKPOINTS[checkpoint][1],
+                }
+            }
+            if checkpoint != "3b"
+            else {}
+        ),
+        **(
+            {
+                "copilot_generator": generator,
+                "copilot_timeout_seconds": QWEN_TIMEOUT_SECONDS,
+                "copilot_output_limit": "provider_managed",
+            }
+            if generator
+            else {}
+        ),
         **({"save_candidates": True} if save_candidates else {}),
         "maven_images": args.image or "per_case_java_version",
+        "maven_compatibility_policy": MAVEN_COMPATIBILITY_POLICY,
         "regression_scope": args.regression_scope,
         "patch_line_endings": "match_source",
         "candidate_format_policy": CANDIDATE_FORMAT_POLICY,
@@ -169,21 +230,23 @@ def case_rows(args):
     return rows
 
 
-def live_provider(live, arm):
+def live_provider(live, arm, *, max_tokens=QWEN_MAX_TOKENS, checkpoint="3b"):
     adapted = arm == "workflow-adapted"
     return Qwen(
         live["QWEN_ENDPOINT"],
         live["QWEN_ADAPTED_MODEL" if adapted else "QWEN_BASE_MODEL"],
         live["QWEN_ADAPTER_SHA256"] if adapted else None,
+        max_tokens=max_tokens,
         api_key=live.get("QWEN_API_KEY"),
+        checkpoint=checkpoint,
     )
 
 
-async def verify_live_models(live):
+async def verify_live_models(live, *, checkpoint="3b"):
     messages = qwen_preflight_messages()
     for arm in ("workflow-base", "workflow-adapted"):
         progress("preflight", "Checking Qwen %s", arm)
-        provider = replace(live_provider(live, arm), max_tokens=16)
+        provider = live_provider(live, arm, max_tokens=16, checkpoint=checkpoint)
         try:
             await provider.propose(messages)
         except ProviderFailure as exc:
@@ -206,6 +269,7 @@ def save_row(output, result):
 
 async def execute(args):
     settings, live = configure(args)
+    checkpoint = settings.get("qwen_checkpoint", {}).get("family", "3b")
     rows = case_rows(args)
     arms = args.arm or (["workflow-base"] if args.profile == "smoke" else list(ARMS))
     if args.split == "test":
@@ -228,12 +292,16 @@ async def execute(args):
         if len(rows) != len(order):
             raise ValueError("Frozen cohort is not fully available")
     if live and args.profile == "benchmark":
-        await verify_live_models(live)
+        await verify_live_models(live, checkpoint=checkpoint)
     manifest = {
         "settings": settings,
         "split": args.split,
         "arms": arms,
-        "provider_mode": "replay" if args.replay else "live",
+        "provider_mode": (
+            "replay"
+            if args.replay
+            else "copilot_live_smoke" if settings.get("copilot_generator") else "live"
+        ),
         "case_ids": [row["case_id"] for row in rows],
     }
     if args.split != "fixture":
@@ -316,12 +384,13 @@ async def execute(args):
                 print(f"Staging failed for {row['case_id']}: {exc}")
                 return
             image = args.image or (
-                f"maven:3.8.8-eclipse-temurin-{case.java_version}"
-                if case.java_version in {"8", "11"}
-                else (
-                    IMAGE
-                    if not case.java_version
-                    else f"maven:3.9.11-eclipse-temurin-{case.java_version}"
+                STUDY_IMAGES.get(
+                    case.java_version,
+                    (
+                        f"maven:3.9.11-eclipse-temurin-{case.java_version}"
+                        if case.java_version
+                        else IMAGE
+                    ),
                 )
             )
             runner = Maven(cache, image, budget.timeout, args.regression_scope)
@@ -338,13 +407,24 @@ async def execute(args):
                     arm,
                     "replay" if args.replay else "live",
                 )
+                if args.replay:
+                    provider = Replay(args.replay)
+                elif settings.get("copilot_generator"):
+                    provider = PilotCopilot(settings["copilot_generator"])
+                else:
+                    provider = live_provider(
+                        live,
+                        arm,
+                        max_tokens=settings["qwen_max_tokens"],
+                        checkpoint=checkpoint,
+                    )
                 run = Run(
                     case,
                     arm,
                     budget,
                     original,
                     runner,
-                    Replay(args.replay) if args.replay else live_provider(live, arm),
+                    provider,
                     context,
                     args.coordinator,
                     recipe=recipe_for(case),
@@ -437,7 +517,8 @@ def freeze(args):
         raise ValueError("Require observed model proposals from all arms before freeze")
     audit = json.loads(args.training_audit.read_text(encoding="utf-8"))
     if (
-        audit["base"] != BASE
+        val["settings"].get("qwen_checkpoint") is not None
+        or audit["base"] != BASE
         or audit["revision"] != REVISION
         or audit["adapter_sha256"] != val["settings"]["models"]["QWEN_ADAPTER_SHA256"]
     ):
@@ -473,6 +554,13 @@ def main():
         help="Also check both configured Qwen model identities",
     )
     run = commands.add_parser("run")
+    for subcommand in (doc, run):
+        subcommand.add_argument(
+            "--qwen-checkpoint",
+            choices=QWEN_CHECKPOINTS,
+            default="3b",
+            help="Check a pinned Qwen checkpoint; 7b runs require a validation pilot cohort",
+        )
     run.add_argument(
         "--split", choices=("fixture", "train", "validation", "test"), default="fixture"
     )
@@ -498,6 +586,11 @@ def main():
         help="Save raw model responses locally for smoke runs, even if rejected",
     )
     run.add_argument("--arm", action="append", choices=ARMS)
+    run.add_argument(
+        "--copilot-generator",
+        choices=(COORDINATOR,),
+        help="Validation-only comparison generator",
+    )
     run.add_argument("--case", action="append")
     run.add_argument("--frozen", type=Path)
     run.add_argument("--image")
@@ -513,6 +606,12 @@ def main():
     )
     for name in ("attempts", "trigger-trials", "control-trials", "timeout"):
         run.add_argument("--" + name, type=int)
+    run.add_argument(
+        "--qwen-max-tokens",
+        type=int,
+        default=QWEN_MAX_TOKENS,
+        help="Shared completion budget for all live arms; recorded in the protocol",
+    )
     frozen = commands.add_parser("freeze")
     frozen.add_argument("--cases", type=Path, required=True)
     frozen.add_argument("--validation", type=Path, required=True)
@@ -529,13 +628,15 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "doctor":
+            if args.qwen_checkpoint != "3b" and not args.qwen:
+                raise ValueError("--qwen-checkpoint requires --qwen for doctor")
             live = live_setup() if args.qwen else None
             result = asyncio.run(
                 coordinate(("ready",), COORDINATOR_PREFLIGHT_SIGNAL, args.coordinator)
             )
             print(f"{args.coordinator}: {result}")
             if live:
-                asyncio.run(verify_live_models(live))
+                asyncio.run(verify_live_models(live, checkpoint=args.qwen_checkpoint))
                 print("Qwen base and adapted model identities verified")
         elif args.command == "run":
             with show_progress(args.verbose):

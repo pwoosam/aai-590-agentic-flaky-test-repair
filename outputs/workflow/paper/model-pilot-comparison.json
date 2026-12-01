@@ -1,0 +1,161 @@
+{
+  "case_ids": [
+    "elideelidecore5c39308testGetIdAnnotationsSubClass",
+    "elideelidecore80439b6writeSingleIncluded",
+    "jsonschemacore43fda7dtoStringTest",
+    "hutoolhutoolcore33121a4getAnnotationSyncAlias",
+    "hutoolhutoolcore8761c24getFieldNamesTest",
+    "commonkafkacommonkafkad787351nextRecord_manyRecords"
+  ],
+  "held_out": false,
+  "outcomes": {
+    "GPT-6.1 Sol": {
+      "cases": 6,
+      "cases_detail": {
+        "commonkafkacommonkafkad787351nextRecord_manyRecords": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "assertion_review_required",
+          "validated": null
+        },
+        "elideelidecore5c39308testGetIdAnnotationsSubClass": {
+          "reproduced_status": "not_reproduced",
+          "route": null,
+          "terminal_reason": "no_target_failure",
+          "validated": null
+        },
+        "elideelidecore80439b6writeSingleIncluded": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "assertion_review_required",
+          "validated": null
+        },
+        "hutoolhutoolcore33121a4getAnnotationSyncAlias": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "assertion_review_required",
+          "validated": null
+        },
+        "hutoolhutoolcore8761c24getFieldNamesTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "assertion_review_required",
+          "validated": null
+        },
+        "jsonschemacore43fda7dtoStringTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "assertion_review_required",
+          "validated": null
+        }
+      },
+      "median_local_seconds": 408.9721,
+      "proposals": 6,
+      "reproduced": 5,
+      "terminal_reasons": {
+        "assertion_review_required": 5,
+        "no_target_failure": 1
+      },
+      "validated": 0
+    },
+    "Qwen 3B adapted": {
+      "cases": 6,
+      "cases_detail": {
+        "commonkafkacommonkafkad787351nextRecord_manyRecords": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        },
+        "elideelidecore5c39308testGetIdAnnotationsSubClass": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        },
+        "elideelidecore80439b6writeSingleIncluded": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        },
+        "hutoolhutoolcore33121a4getAnnotationSyncAlias": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        },
+        "hutoolhutoolcore8761c24getFieldNamesTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        },
+        "jsonschemacore43fda7dtoStringTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "policy_rejection",
+          "validated": false
+        }
+      },
+      "median_local_seconds": 175.64724999999999,
+      "proposals": 7,
+      "reproduced": 6,
+      "terminal_reasons": {
+        "policy_rejection": 6
+      },
+      "validated": 0
+    },
+    "Qwen 3B base": {
+      "cases": 6,
+      "cases_detail": {
+        "commonkafkacommonkafkad787351nextRecord_manyRecords": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "diff_not_applicable",
+          "validated": false
+        },
+        "elideelidecore5c39308testGetIdAnnotationsSubClass": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "malformed_diff",
+          "validated": false
+        },
+        "elideelidecore80439b6writeSingleIncluded": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "malformed_diff",
+          "validated": false
+        },
+        "hutoolhutoolcore33121a4getAnnotationSyncAlias": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "malformed_diff",
+          "validated": false
+        },
+        "hutoolhutoolcore8761c24getFieldNamesTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "malformed_diff",
+          "validated": false
+        },
+        "jsonschemacore43fda7dtoStringTest": {
+          "reproduced_status": "reproduced",
+          "route": "related_context",
+          "terminal_reason": "malformed_diff",
+          "validated": false
+        }
+      },
+      "median_local_seconds": 211.3607,
+      "proposals": 12,
+      "reproduced": 6,
+      "terminal_reasons": {
+        "diff_not_applicable": 1,
+        "malformed_diff": 5
+      },
+      "validated": 0
+    }
+  },
+  "qwen_ledger_sha256": "ff69d9453e7f83ba86f462046577dee7289ff6733cf2517eea1b160de0c69725",
+  "sol_ledger_sha256": "25c1a6441b5b7820f7027f188d422a64b50be54bddf052a3c69f14c3998160d5"
+}

@@ -1,12 +1,33 @@
 # Acquired data, generated analysis, and large archives
 /data/
 /tests/
-/outputs/
+/outputs/**
 *.part
 *.zip
 *.tar.gz
 *.csv.gz
 *.json.gz
+
+# Preserve model-pilot manifests, ledgers, and compact report evidence.
+!/outputs/workflow/
+!/outputs/workflow/training/
+!/outputs/workflow/training/export-evidence.json
+!/outputs/workflow/training/loss.csv
+!/outputs/workflow/training/loss.svg
+!/outputs/workflow/training/training-audit.json
+!/outputs/workflow/pilot-qwen-1024/
+!/outputs/workflow/pilot-qwen-1024/batch.json
+!/outputs/workflow/pilot-qwen-1024/runs.jsonl
+!/outputs/workflow/pilot-qwen-7b-1024/
+!/outputs/workflow/pilot-qwen-7b-1024/batch.json
+!/outputs/workflow/pilot-qwen-7b-1024/runs.jsonl
+!/outputs/workflow/pilot-gpt-6.1-sol/
+!/outputs/workflow/pilot-gpt-6.1-sol/batch.json
+!/outputs/workflow/pilot-gpt-6.1-sol/runs.jsonl
+!/outputs/workflow/paper/
+!/outputs/workflow/paper/model-pilot-inputs.json
+!/outputs/workflow/paper/model-pilot-comparison.json
+!/outputs/workflow/paper/model-pilot-comparison-7b.json
 
 # Python and Jupyter
 .venv/

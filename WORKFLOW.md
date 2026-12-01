@@ -112,8 +112,10 @@ This run does not pass off a fixture repair as a real-case patch: the single
 malformed replay response exercises the proposal and rejection stages. Only
 original source and dependencies are staged. The full ZIP, fixed source,
 reference patch, issue/PR contents, and historic test output are never mounted
-or sent to providers. The runner currently supports Maven/Surefire reruns and
-NonDex 2.1.1 with the published seed. Unsupported trigger recipes, absent
+or sent to providers. The runner supports Maven/Surefire reruns and NonDex with the published seed.
+It uses NonDex 2.1.1 except when a Java 17 archive contains the 2.1.7 plugin
+JAR and POM. Java 8, 11, and 17 benchmark cases default to Maven 3.8.8
+Temurin images; the fixture keeps its own Maven 3.9.11 image. Unsupported trigger recipes, absent
 images/dependencies, missing XML, and timeouts are recorded as funnel outcomes.
 Use `--image` to select a compatible image before freezing research settings.
 The smoke narrows the regression check to the target class. The default is
@@ -266,7 +268,11 @@ before recording any case results.
    generations in the pilot: the short `doctor` prompt does not exercise the
    full output budget. The Qwen client uses a five-minute request timeout;
    `--timeout` controls Maven only. Run all validation cases with all three
-   paired arms, then freeze the holdout:
+   paired arms. If a smaller completion budget is needed, pilot
+   `--qwen-max-tokens` (default 2,048) uniformly across the arms and use the
+   same cap in validation and test. Record token-limit finishes separately
+   from timeouts and from malformed diffs. The cap is recorded in the batch
+   settings and checked against the freeze. Then freeze the holdout:
 
    ```bash
    python -m src.workflow.prepare --split validation
@@ -304,3 +310,37 @@ Compare `workflow-adapted` against `workflow-base` for the effect of adaptation;
 compare `workflow-base` against `one-shot-base` for the combined effect of
 guidance and retry budget. Latency ends at a local result, not a published PR.
 A passing patch is evidence only for the test conditions actually exercised.
+
+### Run the capstone holdout from local Jupyter
+
+Open [`notebooks/evaluate_local.ipynb`](notebooks/evaluate_local.ipynb) in a
+native Apple Silicon kernel with the data, notebook, and workflow dependencies.
+Set the repository and Colab export paths in the first cell. Follow the phases
+in order: Docker and audit, endpoint identity, local source review, validation
+pilots, complete validation, freeze, holdout, and report. The notebook records
+local checks for publisher provenance, licenses and original-only inputs
+before enabling public-source transmission. It stops on flagged inputs
+rather than dropping cases. No separate review confirmation is needed.
+
+The deadline pilot uses the same six validation cases for the Qwen workflow
+arms and GPT-6.1 Sol as a tool-free patch generator. The Sol option is
+restricted to explicitly selected validation smoke cases and cannot run a
+frozen test batch. The workflow and Maven budgets match the Qwen pilot; the
+Copilot service manages its own output-token limit.
+
+The notebook can also compare the pinned Qwen 7B base and its deployed
+adapter on the same six cases. Configure the 7B endpoint and adapter in
+`.env`, then run the **Qwen 7B base and fine-tuned adapter** section.
+`doctor --qwen --qwen-checkpoint 7b` verifies both served identities; the
+7B pilot reuses the 3B workflow budgets and writes a separate manifest and
+ledger. This checks serving provenance, not 7B training provenance, and
+does not enable 7B for the frozen holdout.
+
+Type the frozen launch string in the holdout cell only when ready. An
+unattended run cannot launch the holdout. After interruption, the notebook can
+resume only at a complete-case boundary; preserve a partial case rather than
+mixing original baselines across its arms. The CLI remains unchanged. The
+evidence cell accepts only a complete frozen batch and writes the summary
+tables and evidence index under `outputs/workflow/paper/`. Sections 5 and 6
+are authored in notebook Markdown; the export cell copies the saved prose
+only when it is marked as reviewed against the completed test ledger.

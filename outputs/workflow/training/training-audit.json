@@ -1,0 +1,15 @@
+{
+  "adapted_validation_cross_entropy": 0.29247227509042373,
+  "adapter_sha256": "2b351caf2d0c6b61c83b60dc1fbcef7c6db426294102be397690cd2938612448",
+  "base": "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit",
+  "base_validation_cross_entropy": 0.4260311545070464,
+  "cohort": "budget-feasible distinct repair representatives",
+  "data_manifest_sha256": "310e17f1172463b962b16a6a30c105903663999c20fb4f161fbc7570a6f2adda",
+  "loss_curve_status": "available",
+  "loss_points": 81,
+  "matched_validation_examples": 28,
+  "revision": "84f4805873850233fe5b2b156d3e3435425b4098",
+  "sequence_sha256": "af9ef83f0323bf727fe693eec482bc48a8af0469261c3ced2077db6cac1ebf64",
+  "training_loss_points": 78,
+  "validation_loss_points": 3
+}

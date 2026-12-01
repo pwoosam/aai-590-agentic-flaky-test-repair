@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import re
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -11,6 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from agent_framework import Message
 from agent_framework.exceptions import AgentException
 from agent_framework.github import GitHubCopilotAgent
 from copilot import CopilotClient
@@ -20,9 +22,20 @@ from .prompting import coordinator_message
 
 BASE = "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit"
 REVISION = "84f4805873850233fe5b2b156d3e3435425b4098"
+QWEN_7B_BASE = "unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit"
+QWEN_7B_REVISION = "4858886f896bd05db823557fc5cbc4ac28342af7"
+QWEN_CHECKPOINTS = {"3b": (BASE, REVISION), "7b": (QWEN_7B_BASE, QWEN_7B_REVISION)}
 COORDINATOR = "gpt-6.1-sol"
 QWEN_TIMEOUT_SECONDS = 300
+QWEN_MAX_TOKENS = 2048
 _FINISH_REASONS = {"stop", "length", "content_filter", "tool_calls", "function_call"}
+SENSITIVE_TEXT = re.compile(
+    r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|"
+    r"\bgh[pousr]_[A-Za-z0-9]{20,}\b|\bAKIA[A-Z0-9]{16}\b|"
+    r"https?://[^/\s:]+:[^/\s@]+@|"
+    r"(?i:\b(?:password|access[_-]?token|api[_-]?key)\b)\s*[=:]\s*"
+    r"""["'][A-Za-z0-9_+/=-]{20,}["']"""
+)
 
 
 class ProviderFailure(Exception):
@@ -46,9 +59,10 @@ class Qwen:
     model: str
     adapter_sha256: str | None = None
     timeout: int = QWEN_TIMEOUT_SECONDS
-    max_tokens: int = 2048
+    max_tokens: int = QWEN_MAX_TOKENS
     mode: str = "live"
     api_key: str | None = field(default=None, repr=False)
+    checkpoint: str = "3b"
 
     def __post_init__(self):
         url = urlparse(self.endpoint)
@@ -88,6 +102,10 @@ class Qwen:
         return (await self.propose_with_metadata(messages)).text
 
     async def propose_with_metadata(self, messages) -> Proposal:
+        if self.checkpoint == "7b" and any(
+            SENSITIVE_TEXT.search(item["content"]) for item in messages
+        ):
+            raise ProviderFailure("provider_sensitive_input_blocked")
         body = await asyncio.to_thread(
             self._request,
             {
@@ -106,9 +124,10 @@ class Qwen:
                 raise ValueError("unexpected provider model")
             if self.mode == "live":
                 identity = body["reproflake_model"]
+                base, revision = QWEN_CHECKPOINTS[self.checkpoint]
                 if (
-                    identity["base"] != BASE
-                    or identity["revision"] != REVISION
+                    identity["base"] != base
+                    or identity["revision"] != revision
                     or identity["quantization"] != "bnb-4bit-nf4"
                     or identity["adapter_sha256"] != self.adapter_sha256
                     or identity["chat_template"] != "qwen2.5-instruct"
@@ -144,6 +163,54 @@ class Replay:
         return Proposal(await self.propose(messages))
 
 
+def copilot_options(root, model):
+    return {
+        "model": model,
+        "available_tools": [],
+        "mcp_servers": {},
+        "enable_config_discovery": False,
+        "skip_custom_instructions": True,
+        "enable_skills": False,
+        "working_directory": root,
+        "enable_session_store": False,
+        "enable_host_git_operations": False,
+    }
+
+
+@dataclass(frozen=True)
+class PilotCopilot:
+    model: str
+    mode: str = "copilot_live_smoke"
+
+    async def propose_with_metadata(self, messages) -> Proposal:
+        if any(SENSITIVE_TEXT.search(item["content"]) for item in messages):
+            raise ProviderFailure("provider_sensitive_input_blocked")
+        payload = [
+            Message(role=item["role"], contents=[item["content"]]) for item in messages
+        ]
+        with tempfile.TemporaryDirectory(prefix="reproflake-proposal-") as root:
+            try:
+                async with CopilotClient(
+                    working_directory=root, use_logged_in_user=True
+                ) as client:
+                    agent = GitHubCopilotAgent(
+                        client=client, default_options=copilot_options(root, self.model)
+                    )
+                    async with agent:
+                        result = await asyncio.wait_for(
+                            agent.run(payload), timeout=QWEN_TIMEOUT_SECONDS
+                        )
+                        if (result.additional_properties or {}).get(
+                            "model"
+                        ) != self.model or not result.text.strip():
+                            raise ProviderFailure("provider_model_or_response_mismatch")
+                        return Proposal(result.text)
+            except TimeoutError as exc:
+                raise ProviderFailure("provider_timeout") from exc
+            except (AgentException, OSError, RuntimeError) as exc:
+                raise ProviderFailure("provider_invalid_or_unreachable") from exc
+
+
 async def coordinate(allowed: tuple[str, ...], signal: str, model=COORDINATOR) -> str:
     # Only public recipe labels reach Copilot, not the project source or raw logs.
     with tempfile.TemporaryDirectory(prefix="reproflake-coordinator-") as root:
@@ -156,17 +223,7 @@ async def coordinate(allowed: tuple[str, ...], signal: str, model=COORDINATOR) -
                     raise ProviderFailure("coordinator_model_unavailable")
                 agent = GitHubCopilotAgent(
                     client=client,
-                    default_options={
-                        "model": model,
-                        "available_tools": [],
-                        "mcp_servers": {},
-                        "enable_config_discovery": False,
-                        "skip_custom_instructions": True,
-                        "enable_skills": False,
-                        "working_directory": root,
-                        "enable_session_store": False,
-                        "enable_host_git_operations": False,
-                    },
+                    default_options=copilot_options(root, model),
                 )
                 async with agent:
                     route_schema = create_model(
