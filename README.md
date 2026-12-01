@@ -151,7 +151,7 @@ or evidence of this project's agent performance.
 The [training notebook](./notebooks/train_colab.ipynb) is self-contained: the
 helpers, dependency list, and training script are included in its cells.
 It uses Qwen2.5-Coder-3B-Instruct with Unsloth NF4 QLoRA, FP16 compute, and a
-Colab T4. No code ZIP, Git checkout, or alternate model profile is required.
+Colab T4, L4, or A100. No code ZIP, Git checkout, or alternate model profile is required.
 
 Prepare the original-only repair inputs after running the acquisition notebook:
 
@@ -161,26 +161,53 @@ python -m src.training.prepare --output outputs/reproflake/repair_pairs
 ```
 
 After reviewing the project licenses and sensitive content, upload
-`repair_pairs.zip` to `MyDrive/reproflake/`. Run the notebook top to bottom.
-The default configuration trains for one epoch and compares the base and
-adapted model on validation. It uses a 32,768-token sequence budget with up to
-2,048 patch tokens. A longest-sequence memory preflight runs first; its recorded
-memory use must be checked rather than inferred from a smaller-budget run.
-The cap does not pad examples to 32K or guarantee that a Colab T4 can train on
-a full-length example.
-The T4 allocator guard remains in place. A positive training `max_steps` provides
-a shorter smoke run. Keep test evaluation reserved until model choices are frozen.
+`repair_pairs.zip` to `MyDrive/reproflake/`. Select a T4, L4, or A100, set a unique
+`RUN_ID`, leave `RUN_MODE = "new"`, and run the notebook top to bottom.
+The three-hour budget includes setup. Training uses a 16,384-token sequence cap
+to limit GPU memory use, with 2,048 tokens reserved for the patch and up to 14,336
+for the prompt and chat template. The notebook checks the longest eligible
+sequences under the detected GPU's memory guard and stops if preflight fails.
+Both preflight and training verify that decoder-layer gradient checkpointing
+is active before the first batch.
+T4 training remains capped at 12 GiB. L4
+training leaves 2 GiB of free VRAM as headroom; L4 comparison and A100 training
+and comparison leave 4 GiB. A passing preflight does not guarantee that Colab
+will stay connected or that three epochs will fit.
 
-The notebook displays token-budget and project coverage, training losses,
-matched token-weighted validation losses for both models, recorded CUDA memory,
-and generation latency/throughput. It reports raw and normalized patch matches,
-changed-line F1 with and without locations, and both full-cohort and
-budget-feasible summaries. Paired project-level bootstrap intervals and selected
-real output examples support interpretation without treating similarity as repair.
-Each run exports the trained adapter, tokenizer, checkpoints, configuration,
-and raw predictions to a new Drive directory. The adapter weights and pinned
-base checkpoint together reproduce the fine-tuned model. No historical scores
-are prefilled in notebook outputs.
+If preflight fails, check the subprocess traceback, not just its exit code.
+The notebook shows the last lines in the error and saves each attempt under
+`runs/<RUN_ID>/memory_preflight/attempt-*.log` on Drive. Primary and challenger
+attempt logs are saved beside their respective training artifacts. If the
+dependency install fails, the install cell shows pip's error directly instead
+of reporting a downstream preflight failure.
+
+Start with a new run ID rather than reusing an older 32K run. If switching
+within the same compute window, set `BUDGET_SECONDS` to the remaining allowance.
+
+The primary targets up to three epochs at learning rate `1e-4` and selects
+the lowest validation-loss checkpoint from a fixed validation cohort. The
+first-epoch score is a reference point from this run, not a replication of
+the old one-epoch schedule. A `5e-5` trial is optional and only runs after the
+primary adapter is saved and there is measured capacity to score the same
+optimizer step. `selection.json` reports the winner or why no challenger was
+compared. If no checkpoint could be scored, the latest recoverable primary
+adapter is exported as unscored. If a CUDA OOM or invalid validation loss
+occurs after a checkpoint commits, the notebook stops and exports a saved
+checkpoint without rerunning training.
+
+On disconnect, reopen the same notebook on the same GPU family and VRAM capacity,
+set `RUN_MODE = "resume"`, and reuse the exact `RUN_ID`. Start a new `RUN_ID` when
+switching GPUs. The run pins the notebook's code, so resume an interrupted run
+with the notebook version that started it. Do not use the same ID in two
+runtimes at once.
+Resume restores the newest verified full checkpoint in Drive (adapter,
+optimizer, scheduler, RNG, and Trainer progress); updates after that save can
+be lost. Reconnecting does not reset the deadline. After it expires, the
+notebook can still export an existing checkpoint, but will not continue
+training. Use the printed `train/adapter` path from the winning arm for serving.
+To check recovery without using the main run, use a separate run ID,
+interrupt after a `Drive checkpoint committed` message, restart, and confirm
+that training restores that step and advances rather than starting at zero.
 
 Project-disjoint assignments and checksums are validated before training.
 Prompts use only original source and allowlisted environment evidence.
@@ -188,6 +215,12 @@ One representative per distinct repair prevents shared fixes from dominating
 the training loss. Complete targets that exceed the budget are excluded from
 SFT and counted, but long-reference cases remain in generation evaluation.
 Prompt and padding tokens are masked from the loss.
+
+After selecting an adapter, the notebook compares it with the base model on
+validation. It records matched token-weighted loss, paired predictions, timing,
+static patch similarity, and project-level bootstrap intervals. Keep the test
+split untouched until model selection is frozen. A deadline-stopped run or
+matched-step challenger is recorded as such, not as a completed three-epoch run.
 
 Patch matching, textual diff parse rate, and changed-line F1 are static
 reference-similarity diagnostics, not validated repair rates. The pipeline does

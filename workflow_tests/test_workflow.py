@@ -725,6 +725,31 @@ class ExperimentTests(unittest.TestCase):
             self.assertFalse((root / "audit" / "loss.svg").exists())
             self.assertIn("2,eval_loss,0.9", (root / "audit" / "loss.csv").read_text())
 
+            selected = {
+                "step": 2,
+                "adapter_sha256": hashlib.sha256(weight).hexdigest(),
+            }
+            put(train / "adapter_selection.json", selected)
+            put(
+                train / "trainer_state.json",
+                {"global_step": 2, "epoch": 1.5, "log_history": history},
+            )
+            put(
+                train / "status.json",
+                {
+                    "status": "deadline",
+                    "selection": selected,
+                    "global_step": 2,
+                    "matched_step_target": None,
+                    "schedule_max_steps": 4,
+                },
+            )
+            audit(root, root / "audit")
+            report = json.loads((root / "audit" / "training-audit.json").read_text())
+            self.assertEqual(report["training_status"], "deadline")
+            self.assertEqual(report["epochs_reached"], 1.5)
+            self.assertFalse(report["completed_epoch_target"])
+
             (comparison / "validation_likelihood.json").unlink()
             warnings = StringIO()
             with (
@@ -737,7 +762,11 @@ class ExperimentTests(unittest.TestCase):
 
             put(
                 train / "trainer_state.json",
-                {"log_history": [{"step": 2, "eval_loss": 0.7}]},
+                {
+                    "global_step": 2,
+                    "epoch": 1.5,
+                    "log_history": [{"step": 2, "eval_loss": 0.7}],
+                },
             )
             with self.assertRaisesRegex(ValueError, "Training loss logs disagree"):
                 audit(root, root / "audit")

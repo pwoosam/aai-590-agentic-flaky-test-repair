@@ -40,9 +40,7 @@ def audit(run: Path, output: Path):
         or evaluated["split"] != "validation"
         or training["data_manifest_sha256"] != evaluated["data_manifest_sha256"]
     ):
-        raise ValueError(
-            "Training and validation do not have matching full-run provenance"
-        )
+        raise ValueError("Training and validation do not have matching run provenance")
     adapter = train / "adapter"
     if (
         not (adapter / "adapter_config.json").is_file()
@@ -54,7 +52,36 @@ def audit(run: Path, output: Path):
     if digest != evaluated["adapter_sha256"]:
         raise ValueError("Validation used a different adapter")
     logged = set(_losses(jsonl(train / "metrics.jsonl")))
-    state = _losses(_read(train / "trainer_state.json")["log_history"])
+    trainer_state = _read(train / "trainer_state.json")
+    state = _losses(trainer_state["log_history"])
+    outcome = {}
+    if (train / "status.json").is_file():
+        status = _read(train / "status.json")
+        selected = _read(train / "adapter_selection.json")
+        if (
+            status["status"]
+            not in {"deadline", "target_reached", "cuda_oom", "invalid_validation"}
+            or status["selection"] != selected
+            or status["global_step"] != trainer_state["global_step"]
+            or not 1 <= selected["step"] <= trainer_state["global_step"]
+            or selected["adapter_sha256"] != digest
+        ):
+            raise ValueError("Training outcome disagrees with Trainer state or adapter")
+        outcome = {
+            "training_status": status["status"],
+            "selected_checkpoint": selected,
+            "epochs_reached": trainer_state["epoch"],
+            "completed_epoch_target": (
+                status["status"] == "target_reached"
+                and status["matched_step_target"] is None
+                and status["global_step"] == status["schedule_max_steps"]
+                and math.isclose(
+                    trainer_state["epoch"],
+                    config["training"]["num_train_epochs"],
+                    abs_tol=1e-6,
+                )
+            ),
+        }
     # Colab evaluates again after saving trainer_state, possibly on the best checkpoint.
     loss = {(kind, step): value for kind, step, value in state}
     if not set(state) <= logged:
@@ -115,6 +142,7 @@ def audit(run: Path, output: Path):
             "training_loss_points": training_points,
             "validation_loss_points": validation_points,
             "loss_curve_status": "available" if has_curve else "insufficient_points",
+            **outcome,
         },
     )
 
