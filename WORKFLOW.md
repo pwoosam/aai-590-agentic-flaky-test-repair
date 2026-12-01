@@ -247,9 +247,10 @@ before recording any case results.
 1. Rerun the real validation case without `--replay`, using a fresh output
    directory and `--arm workflow-base --arm workflow-adapted --allow-public-source`.
    If the flake reproduces, this exercises both models on the same baseline.
-2. Before freezing the holdout, audit the exported Colab run. Use the run
-   directory containing `train/` and `comparison-validation/`, including
-   `comparison-validation/validation_likelihood.json`. The audit is not needed
+2. Before freezing the holdout, complete the paired validation comparison in
+   the training notebook. Audit the selected arm's directory, which contains `train/` and
+   `comparison-validation/validation_likelihood.json`. If the challenger won,
+   use the `challenger/` subdirectory of the Drive run. The audit is not needed
    to run validation. It records available loss points in `loss.csv`; too few
    points to plot a curve do not block the freeze.
 
