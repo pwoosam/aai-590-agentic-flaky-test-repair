@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem80TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem80TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem80TestCase.java\t2025-06-17 14:23:21.100000000 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem80TestCase.java\t2025-06-17 14:23:21.120000000 +0600\n@@ -30,6 +30,7 @@\n import org.junit.Test;\n \n /**\n+ * This is the barebone test example that tests subsystem\n  *\n  * @author <a href=\"mailto:tomaz.cerar@redhat.com\">Tomaz Cerar</a>\n  */\n@@ -50,6 +51,7 @@\n     public void testRuntime() throws Exception {\n         setProperty();\n         KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());\n+        builder.createLegacyKernelServicesBuilder(RUNTIME, getSubsystemXml());\n         KernelServices mainServices = builder.build();\n         testRuntime(mainServices, virtualHostName, flag);\n         testRuntimeOther(mainServices);\n"
+  }
+]

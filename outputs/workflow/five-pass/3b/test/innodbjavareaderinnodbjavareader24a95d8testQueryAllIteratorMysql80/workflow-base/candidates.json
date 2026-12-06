@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -91,7 +91,7 @@ public void testQueryAllIteratorMysql80() {\n     assertTestOf(this)\n         .withMysql80()\n         .withSql(sql)\n-        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true));\n+        .checkQueryAllIterator(testQueryBySk(allRowsPk(), false));\n \n     assertTestOf(this)\n         .withMysql80()\n@@ -99,7 +99,7 @@ public void testQueryAllIteratorMysql80() {\n         .withMysql80()\n         .withSql(sql)\n         .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false));\n-    }\n+}\n \n     //==========================================================================\n     // getRecordIteratorBySk test, single key: name"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -99,7 +99,7 @@ public void testQueryAllIteratorMysql80() {\n         .withMysql80()\n         .withSql(sql)\n         .checkQueryAllIterator(testQueryBySk(allRowsPk(), true));\n-    assertTestOf(this)\n+    assertTestOf(this)\n         .withMysql80()\n         .withSql(sql)\n         .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false));"
+  }
+]

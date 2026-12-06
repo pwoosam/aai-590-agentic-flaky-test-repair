@@ -148,7 +148,7 @@ or evidence of this project's agent performance.
 
 ## Train and compare on Colab
 
-The [training notebook](./notebooks/train_colab.ipynb) is self-contained: the
+The [3B training notebook](./notebooks/train_3B_colab.ipynb) is self-contained: the
 helpers, dependency list, and training script are included in its cells.
 It uses Qwen2.5-Coder-3B-Instruct with Unsloth NF4 QLoRA, FP16 compute, and a
 Colab T4, L4, or A100. No code ZIP, Git checkout, or alternate model profile is required.
@@ -229,7 +229,7 @@ Peak CUDA measurements describe PyTorch's allocator, not GPU-wide usage.
 
 ## Serve Qwen for the live MAF evaluation
 
-Open [the serving notebook](./notebooks/serve_colab.ipynb) in a fresh Colab GPU
+Open [the 3B serving notebook](./notebooks/serve_3B_colab.ipynb) in a fresh Colab GPU
 runtime and select the audited `train/adapter` directory from Drive. It serves
 both the pinned base and the fine-tuned model from one GPU. The optional
 ngrok tunnel takes an `NGROK_AUTHTOKEN` from Colab Secrets. No OpenAI key is
@@ -241,9 +241,8 @@ file (see [`.env.example`](./.env.example)) for the
 ## Validation
 
 ```bash
-python -m compileall -q reproflake_data.py src
-python -m black --check reproflake_data.py src dataset_acquisition_eda.ipynb notebooks/train_colab.ipynb
-python -m black --check notebooks/serve_colab.ipynb
+python -m compileall -q .
+python -m black --check .
 ```
 
 For headless execution with the existing dependencies:

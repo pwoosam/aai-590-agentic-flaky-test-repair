@@ -1,0 +1,12 @@
+--- a/elide-core/src/test/java/com/yahoo/elide/jsonapi/JsonApiTest.java
++++ b/elide-core/src/test/java/com/yahoo/elide/jsonapi/JsonApiTest.java
+@@ -236,7 +236,8 @@
+         String doc = mapper.writeJsonApiDocument(jsonApiDocument);
+         assertEquals(data, jsonApiDocument.getData());
+ 
+-        assertEquals(expected, doc);
++        assertEquals(new com.fasterxml.jackson.databind.ObjectMapper().readTree(expected),
++                new com.fasterxml.jackson.databind.ObjectMapper().readTree(doc));
+         checkEquality(jsonApiDocument);
+     }
+ 

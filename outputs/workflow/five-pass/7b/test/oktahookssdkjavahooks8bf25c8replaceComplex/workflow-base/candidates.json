@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n@@ -68,7 +68,7 @@ class SamlHooksTest implements HooksSupport {\n         assertThat builder.toString(), is(expectedToString)\n     }\n \n-    @Test\n+    @Test(retryAnalyzer = com.okta.hooks.sdk.RetryAnalyzer.class)\n     void replaceComplex() {\n \n         def builder = Hooks.builder()\ndiff --git a/hooks/pom.xml b/hooks/pom.xml\n--- a/hooks/pom.xml\n+++ b/hooks/pom.xml\n@@ -10,6 +10,7 @@\n   ~ Unless required by applicable law or agreed to in writing, software\n   -->\n \n+<dependency>\n+    <groupId>com.okta.hooks.sdk</groupId>\n+    <artifactId>retry-analyzer</artifactId>\n+    <version>1.0.0</version>\n+</dependency>"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n@@ -68,7 +68,7 @@ class SamlHooksTest implements HooksSupport {\n         assertThat builder.toString(), is(expectedToString)\n     }\n \n-    @Test\n+    @Test(retryAnalyzer = com.okta.hooks.sdk.RetryAnalyzer.class)\n     void replaceComplex() {\n \n         def builder = Hooks.builder()"
+  }
+]

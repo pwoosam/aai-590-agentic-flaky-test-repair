@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:21.221611000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:21.255611000 +0600\n@@ -151,7 +151,7 @@\n         def expectedToString = expected \"\"\"\n         {\"commands\": [\n             { \"type\": \"com.okta.access.patch\",\n-                \"value\": [\n+                \"value\": [\n                     { \"op\": \"remove\",\n                       \"path\": \"/claims/access1\"\n                     },\n"
+  }
+]

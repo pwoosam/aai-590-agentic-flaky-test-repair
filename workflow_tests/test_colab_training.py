@@ -13,8 +13,7 @@ from io import StringIO
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-
-NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "train_colab.ipynb"
+NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "train_3B_colab.ipynb"
 CELLS = {
     cell["id"]: "".join(cell["source"])
     for cell in json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]

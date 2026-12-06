@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java Fixed/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\n--- Flaky/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\t2025-06-17 14:21:21.120000000 +0600\n+++ Fixed/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\t2025-06-17 14:21:21.140000000 +0600\n@@ -2205,7 +2205,7 @@\n   @Test(timeout = 60000)\n   public void testBalancerWithSortTopNodes() throws Exception {\n     final Configuration conf = new HdfsConfiguration();\n-    initConf(conf);\n+    initConf(conf, true);\n     conf.setInt(DFS_HEARTBEAT_INTERVAL_KEY, 30000);\n \n     final long capacity = 1000L;\n@@ -2260,7 +2260,7 @@\n \n     final BalancerParameters p = Balancer.Cli.parse(new String[] {\n         \"-policy\", BalancingPolicy.Node.INSTANCE.getName(),\n-        \"-threshold\", \"1\",\n+        \"-threshold\", \"0\",\n         \"-sortTopNodes\"\n     });\n \n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n--- Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -32,6 +32,7 @@\n import java.util.HashMap;\n import org.junit.jupiter.api.DisplayName;\n import org.junit.jupiter.api.Tag;\n+import org.junit.jupiter.api.TestInfo;\n import org.junit.jupiter.api.Test;\n import org.snakeyaml.engine.v2.api.Dump;\n import org.snakeyaml.engine.v2.api.DumpSettings;\n@@ -40,6 +41,7 @@\n import org.snakeyaml.engine.v2.api.LoadSettings;\n \n @Tag(\"fast\")\n+@DisplayName(\"ReferencesTest\")\n public class ReferencesTest {\n \n   /**\n@@ -105,7 +107,7 @@\n     long time1 = System.currentTimeMillis();\n     LoadSettings settings =\n         LoadSettings.builder().setAllowRecursiveKeys(true).setMaxAliasesForCollections(40).build();\n-    Load load = new Load(settings);\n+    Load load = new Load(settings, testInfo);\n     try {\n       load.loadFromString(bigYAML);\n       fail();\n"
+  }
+]

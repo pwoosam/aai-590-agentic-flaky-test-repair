@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java Fixed/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n--- Flaky/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\t2025-06-16 14:22:22.211021000 +0600\n+++ Fixed/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\t2025-06-16 14:22:22.271021000 +0600\n@@ -129,7 +129,7 @@\n         Facet facet = facetConfig.apply(project);\n         facet.computeChoices(project, engine.getAllFilteredRows());\n \n-        TestUtils.isSerializedTo(facet, jsonFacet);\n+        TestUtils.isSerializedTo(facet, selectedEmptyChoiceFacet);\n     }\n \n     @Test\n"
+  }
+]

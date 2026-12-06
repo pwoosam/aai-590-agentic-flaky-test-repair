@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:99 (declared position).
+Staged source: '        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true));'
+Patch old line: '        .withMysql80()'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:99
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java: patch does not apply

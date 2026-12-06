@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/languagetool-language-modules/de/src/test/java/org/languagetool/rules/de/LineExpanderTest.java Fixed/languagetool-language-modules/de/src/test/java/org/languagetool/rules/de/LineExpanderTest.java\n--- Flaky/languagetool-language-modules/de/src/test/java/org/languagetool/rules/de/LineExpanderTest.java\t2025-06-17 14:21:21.100000000 +0600\n+++ Fixed/languagetool-language-modules/de/src/test/java/org/languagetool/rules/de/LineExpanderTest.java\t2025-06-17 14:21:21.120000000 +0600\n@@ -31,7 +31,7 @@\n \n   @Test\n   public void testExpansion() {\n-    assertThat(expand(\"\"), is(\"[]\"));\n+    assertThat(expand(\"\"), is(\"[ ]\"));\n     assertThat(expand(\"Das\"), is(\"[Das]\"));\n     assertThat(expand(\"Tisch/E\"), is(\"[Tisch, Tische]\"));\n     assertThat(expand(\"Tische/N\"), is(\"[Tische, Tischen]\"));\n"
+  }
+]

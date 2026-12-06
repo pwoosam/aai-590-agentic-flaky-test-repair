@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java b/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n--- a/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n+++ b/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n@@ -148,7 +148,7 @@ public class GuessTypesOfColumnCommandTests extends RefineTest {\n                 when(request.getParameter(\"service\")).thenReturn(url.toString());\n \n                 command.doPost(request, response);\n-                TestUtils.assertEqualsAsJson(guessedTypes, writer.toString());\n+                Assert.assertEquals(writer.toString(), guessedTypes);\n \n                 RecordedRequest request = server.takeRequest(5, TimeUnit.SECONDS);\n                 Assert.assertEquals(request.getBody().readUtf8(), expectedQuery);"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java b/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\nindex 1234567..89abcdef 100644\n--- a/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n+++ b/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n@@ -146,7 +146,7 @@ public void testGuessTypes() throws IOException, ServletException, InterruptedException {\n         when(request.getParameter(\"service\")).thenReturn(url.toString());\n \n         command.doPost(request, response);\n-        \n+\n         TestUtils.assertEqualsAsJson(guessedTypes, writer.toString());\n \n         RecordedRequest request = server.takeRequest(5, TimeUnit.SECONDS);"
+  }
+]

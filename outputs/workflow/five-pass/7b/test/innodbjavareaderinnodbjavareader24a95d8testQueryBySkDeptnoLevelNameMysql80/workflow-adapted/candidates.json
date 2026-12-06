@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 12:21:21.120000000 +0600\n+++ Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 12:21:21.140000000 +0600\n@@ -749,7 +749,7 @@\n     testQueryBySkDeptnoLevelName(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryBySkDeptnoLevelNameMysql80() {\n     testQueryBySkDeptnoLevelName(a -> a.withMysql80());\n   }\n"
+  }
+]

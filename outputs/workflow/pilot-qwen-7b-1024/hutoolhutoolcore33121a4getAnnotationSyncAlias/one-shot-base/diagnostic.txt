@@ -1,0 +1,1 @@
+cn.hutool.core.annotation.AnnotationUtilTest#getAnnotationSyncAlias (trigger): org.junit.ComparisonFailure expected:<[测试]> but was:<[repeat-annotation]>

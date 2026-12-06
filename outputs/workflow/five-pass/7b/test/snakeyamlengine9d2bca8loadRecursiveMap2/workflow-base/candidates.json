@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java b/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n--- a/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n@@ -46,7 +46,7 @@ class RecursiveMapTest {\n     Dump dump = new Dump(DumpSettings.builder().build());\n     String output1 = dump.dumpToString(map1);\n     assertEquals(\"&id001\\n\" + \"next:\\n\" + \"  next: *id001\\n\" + \"  name: second\\n\" + \"name: first\\n\",\n-        output1);\n+        output1.trim());\n \n     LoadSettings settings = LoadSettings.builder().build();\n     Load load = new Load(settings);\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java b/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n--- a/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n@@ -57,7 +57,7 @@ public class RecursiveMapTest {\n     assertEquals(\"&id001\\n\" + \"next:\\n\" + \"  next: *id001\\n\" + \"  name: second\\n\" + \"name: first\\n\",\n         output1);\n \n-    LoadSettings settings = LoadSettings.builder().build();\n+    LoadSettings settings = LoadSettings.builder().setAllowRecursiveKeys(true).build();\n     Load load = new Load(settings);\n     Map<String, Object> parsed1 = (Map<String, Object>) load.loadFromString(output1);\n     assertEquals(2, parsed1.size());"
+  }
+]

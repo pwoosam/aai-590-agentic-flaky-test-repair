@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -965,7 +965,7 @@ public class SimpleSkTableReaderTest extends AbstractTest {\n     @Test\n     public void testQueryBySkPutOrdinal80() {\n       testQueryBySkPutOrdinal(a -> a.withMysql80());\n-    }\n+    }\n \n     public void testQueryBySkPutOrdinal(Consumer<AssertThat> func) {\n       AssertThat assertThat = assertTestOf(this);\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -966,7 +966,7 @@ public class SimpleSkTableReaderTest extends AbstractTest {\n     testQueryBySkPutOrdinal(a -> a.withMysql80());\n   }\n \n-  public void testQueryBySkPutOrdinal(Consumer<AssertThat> func) {\n+  public void testQueryBySkPutOrdinal(Consumer<AssertThat> func) throws Exception {\n     AssertThat assertThat = assertTestOf(this);\n     func.accept(assertThat);\n   }"
+  }
+]

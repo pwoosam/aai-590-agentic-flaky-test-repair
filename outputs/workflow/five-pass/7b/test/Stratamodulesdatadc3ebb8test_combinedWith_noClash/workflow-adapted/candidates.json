@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.101000000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.130000000 +0600\n@@ -210,7 +210,7 @@\n     MarketData test = test1.combinedWith(test2);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n-    assertThat(test.getIds()).containsExactly(ID1, ID2);\n+    assertThat(test.getIds()).containsExactlyInAnyOrder(ID1, ID2);\n   }\n \n   @Test\n"
+  }
+]

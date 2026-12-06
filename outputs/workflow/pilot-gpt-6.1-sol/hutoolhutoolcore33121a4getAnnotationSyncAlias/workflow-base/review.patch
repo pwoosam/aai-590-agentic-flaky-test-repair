@@ -1,0 +1,18 @@
+--- a/hutool-core/src/test/java/cn/hutool/core/annotation/AnnotationUtilTest.java
++++ b/hutool-core/src/test/java/cn/hutool/core/annotation/AnnotationUtilTest.java
+@@ -48,10 +48,13 @@
+ 	@Test
+ 	public void getAnnotationSyncAlias() {
++		@AnnotationForTest("测试")
++		class AliasAnnotatedClass {}
++
+ 		// 直接获取
+-		Assert.assertEquals("", ClassWithAnnotation.class.getAnnotation(AnnotationForTest.class).retry());
++		Assert.assertEquals("", AliasAnnotatedClass.class.getAnnotation(AnnotationForTest.class).retry());
+ 
+ 		// 加别名适配
+-		final AnnotationForTest annotation = AnnotationUtil.getAnnotationAlias(ClassWithAnnotation.class, AnnotationForTest.class);
++		final AnnotationForTest annotation = AnnotationUtil.getAnnotationAlias(AliasAnnotatedClass.class, AnnotationForTest.class);
+ 		Assert.assertEquals("测试", annotation.retry());
+ 		Assert.assertTrue(AnnotationUtil.isSynthesizedAnnotation(annotation));
+ 	}

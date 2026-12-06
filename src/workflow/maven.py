@@ -35,6 +35,8 @@ STUDY_IMAGES = {
 MAVEN_COMPATIBILITY_POLICY = "java17_maven388_archived_nondex217_v1"
 CANDIDATE_FORMAT_POLICY = "source_whitespace_v5"
 REPRODUCTION_POLICY = "stop_after_pass_and_failure_v1"
+FIVE_PASS_PROTOCOL = "five-pass"
+POST_PATCH_TRIALS = 5
 MAX_PATCH_CHARS = 120_000
 PATCH_PREFIXES = ("diff --git ", "--- ")
 FENCED_PATCH = re.compile(
@@ -305,6 +307,7 @@ class Verdict:
     applied_patch: str | None = None
     maven_passed: bool = False
     validation_stage: str | None = None
+    target_trials: tuple[str, ...] = ()
 
 
 def _git_apply(root: Path, content: str, *args: str):
@@ -544,7 +547,73 @@ def _apply_diagnostic(original: Path, patch: str, stderr: bytes) -> str:
     return diagnostic
 
 
-def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict:
+def _validate_five_pass(runner, dest, case, recipe, patch):
+    results = []
+    for index in range(POST_PATCH_TRIALS):
+        progress(
+            case.case_id,
+            "Maven patched trigger trial %d/%d",
+            index + 1,
+            POST_PATCH_TRIALS,
+        )
+        trial = runner.trial(dest, case, recipe, "trigger")
+        status, reason, diagnostic, retryable = True, "", "", False
+        if trial.error:
+            status = False if trial.error == "compile_failure" else None
+            reason, diagnostic, retryable = (
+                trial.error,
+                trial.diagnostic,
+                status is False,
+            )
+        else:
+            outcomes = trial.target(case.test_name)
+            if not outcomes or any(kind == "skipped" for kind, _ in outcomes):
+                status, reason, diagnostic, retryable = (
+                    False,
+                    "policy_rejection",
+                    "Target disappeared or was skipped",
+                    True,
+                )
+            elif any(kind != "pass" for kind, _ in outcomes):
+                status, reason, diagnostic, retryable = (
+                    False,
+                    "target_still_fails",
+                    next(detail for kind, detail in outcomes if kind != "pass"),
+                    True,
+                )
+            elif any(
+                kind in {"error", "failure"}
+                for entries in trial.tests.values()
+                for kind, _ in entries
+            ):
+                status, reason, diagnostic, retryable = (
+                    False,
+                    "other_test_failed",
+                    "Another reported test failed",
+                    True,
+                )
+        results.append("pass" if status is True else reason)
+        if status is not True:
+            return Verdict(
+                status,
+                reason,
+                diagnostic,
+                retryable,
+                validation_stage="maven",
+                target_trials=tuple(results),
+            )
+    return Verdict(
+        True,
+        applied_patch=patch,
+        maven_passed=True,
+        validation_stage="maven",
+        target_trials=tuple(results),
+    )
+
+
+def validate(
+    runner, original, case, recipe, budget, baseline, patch, *, five_pass=False
+) -> Verdict:
     progress(case.case_id, "Screening unified diff")
     screened = screen(original, patch)
     if not screened.validated:
@@ -566,6 +635,8 @@ def validate(runner, original, case, recipe, budget, baseline, patch) -> Verdict
             return Verdict(
                 False, "diff_not_applicable", diagnostic, True, validation_stage="apply"
             )
+        if five_pass:
+            return _validate_five_pass(runner, dest, case, recipe, patch)
         paths = [
             file.path
             for file in PatchSet(patch.replace("\r\n", "\n"))

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n--- Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -10,6 +10,7 @@\n import static org.junit.jupiter.api.Assertions.assertTrue;\n import static org.junit.jupiter.api.Assertions.fail;\n \n+import java.util.LinkedHashMap;\n import java.util.HashMap;\n import org.junit.jupiter.api.DisplayName;\n import org.junit.jupiter.api.Tag;\n@@ -69,7 +70,7 @@\n     HashMap f = new HashMap();\n     f.put(f, \"a\");\n     f.put(\"g\", root);\n-    Dump dump = new Dump(DumpSettings.builder().build());\n+    Dump dump = new Dump(DumpSettings.builder().setMapOrder(LinkedHashMap.class).build());\n     String output = dump.dumpToString(f);\n     // TODO no replace should be needed\n     return output.replace(\"001: \", \"001 : \");\n"
+  }
+]

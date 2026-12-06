@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:1041 (declared position).
+Staged source: end of file
+Patch old line: '    testQueryBySkLevel(a -> a.withMysql57());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:1041
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java: patch does not apply

@@ -1,0 +1,1 @@
+cn.hutool.core.util.EnumUtilTest#getFieldNamesTest (trigger): java.lang.AssertionError expected:<[type, name, TEST1, TEST2, TEST3]> but was:<[name, type]>

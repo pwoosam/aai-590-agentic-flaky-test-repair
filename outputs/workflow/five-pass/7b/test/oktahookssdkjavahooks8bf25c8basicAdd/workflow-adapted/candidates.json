@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\t2025-06-17 14:21:21.121000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\t2025-06-17 14:21:21.140000000 +0600\n@@ -1,5 +1,5 @@\n /*\n- * Copyright 2018-Present Okta, Inc.\n+ * Copyright 2018-Present Okta, Inc. and contributors\n  *\n  * Licensed under the Apache License, Version 2.0 (the \"License\");\n  * you may not use this file except in compliance with the License.\n@@ -10,6 +10,7 @@\n  * See the License for the specific language governing permissions and\n  * limitations under the License.\n  */\n+import static com.okta.hooks.sdk.commands.SamlAssertionCommand.add\n package com.okta.hooks.sdk\n \n import com.okta.hooks.sdk.commands.SamlAssertionCommand\n@@ -72,7 +73,7 @@\n \n         def builder = Hooks.builder()\n             .samlAssertion(add(\"/claims/foo\", samlAttribute))\n- \n+\n         def expectedToString = expected \"\"\"\n         { \"commands\": [\n           { \"type\": \"com.okta.assertion.patch\",\n"
+  }
+]

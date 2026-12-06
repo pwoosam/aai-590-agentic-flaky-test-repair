@@ -1,0 +1,13 @@
+diff --git a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java
+index 1234567..89abcdef 100644
+--- a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java
++++ b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java
+@@ -58,7 +58,7 @@ public class UndertowSubsystem110TestCase extends AbstractUndertowSubsystemTestCase {
+         setProperty();
+         KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());
+         KernelServices mainServices = builder.build();
+-        testRuntime(mainServices, virtualHostName, flag);
++        testRuntime(mainServices, virtualHostName, flag + 1);
+         testRuntimeOther(mainServices);
+         testRuntimeLast(mainServices);
+     }

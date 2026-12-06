@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:122 (declared position).
+Staged source: '  public void testQueryBySkNameMysql80() {'
+Patch old line: '    testQueryBySkName(a -> a.withMysql80());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:122
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java: patch does not apply

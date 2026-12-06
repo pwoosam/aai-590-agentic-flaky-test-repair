@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\n--- Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-16 14:02:11.121611000 +0600\n+++ Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-16 14:02:11.155611000 +0600\n@@ -26,7 +26,7 @@\n  */\n public class ANYMatcherTest {\n \n-    private RouteMatcher routeMatcher;\n+    private RouteMatcher routeMatcher = new RouteMatcher();\n \n     @Before\n     public void before() {\n@@ -34,7 +34,7 @@\n \n     @Test\n     public void testRouteMatcher() throws Exception {\n-        routeMatcher.addRoute(\"/\", ctx -> ctx.text(\"Ok\"), HttpMethod.GET);\n+        routeMatcher.addRoute(\"/\", ctx -> ctx.text(\"Ok\"), HttpMethod.GET, HttpMethod.BEFORE);\n         routeMatcher.addRoute(\"/*\", ctx -> ctx.text(\"Ok\"), HttpMethod.BEFORE);\n \n         routeMatcher.register();\n"
+  }
+]

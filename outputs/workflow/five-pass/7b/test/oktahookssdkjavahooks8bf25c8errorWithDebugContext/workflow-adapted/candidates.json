@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 14:21:21.101210000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 14:21:21.131210000 +0600\n@@ -41,7 +41,7 @@\n \n         def builder = Hooks.builder()\n             .errorCause(\"test-error\")\n-            .debugContext([\"foo\": \"bar\", \"one\": \"two\"])\n+            .debugContext([\"one\": \"two\", \"foo\": \"bar\"])\n \n         def expectedToString = expected\"\"\"{\"error\": {\"errorCauses\": [{ \"errorSummary\": \"test-error\" }]}, \"debugContext\": {\"one\": \"two\", \"foo\": \"bar\"}}\"\"\"\n         assertThat builder.toString(), is(expectedToString)\n"
+  }
+]

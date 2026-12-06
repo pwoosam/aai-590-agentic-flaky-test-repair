@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 14:21:21.120000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 14:21:21.140000000 +0600\n@@ -53,7 +53,7 @@\n     void addClaim() {\n \n         def builder = Hooks.builder()\n-            .oauth2(\n+            .oauth2(addAccessTokenClaim(\"access1\", \"value1\"), addIdTokenClaim(\"id1\", \"value1\"))\n \n         def expectedToString = expected \"\"\"\n         {\"commands\": [\n"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-16 15:22:22.211621000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-16 15:22:22.271623000 +0600\n@@ -100,7 +100,7 @@\n 100|         .addValue(ID2, VAL2)\n 101|         .addTimeSeriesMap(ImmutableMap.of(ID4, TIME_SERIES))\n 102|         .build();\n-103|   }\n+103|   private static ImmutableMarketData baseData2() {\n 104| \n 105|   private static ImmutableMarketData baseData2() {\n"
+  },
+  {
+    "attempt": 2,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -100,7 +100,7 @@\n     return ImmutableMarketData.builder(VAL_DATE)\n         .addValue(ID1, VAL1)\n         .addValue(ID2, VAL2)\n-        .addTimeSeriesMap(ImmutableMap.of(ID4, TIME_SERIES))\n+        .addTimeSeriesMap(ImmutableMap.of(ID4, TIME_SERIES, ID3, TIME_SERIES))\n         .build();\n   }\n \n"
+  }
+]

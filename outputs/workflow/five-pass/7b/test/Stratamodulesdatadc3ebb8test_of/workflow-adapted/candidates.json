@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-18 11:27:21.011100000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java\t2025-06-18 11:27:21.041100000 +0600\n@@ -45,6 +45,7 @@\n import static org.assertj.core.api.Assertions.assertThatExceptionOfType;\n \n import java.time.LocalDate;\n+import java.util.Comparator;\n import java.util.Optional;\n \n import org.junit.jupiter.api.Test;\n@@ -100,6 +101,7 @@\n     assertThat(test.getScenarioCount()).isEqualTo(2);\n     assertThat(test.getUnderlying()).isEqualTo(BASE_DATA);\n     assertThat(test.getValuationDate()).isEqualTo(MarketDataBox.ofSingleValue(VAL_DATE));\n+    assertThat(test.getIds()).usingComparator(Comparator.comparing(MarketDataId::getMarketDataName)).containsExactly(ID1, ID2);\n     assertThat(test.containsValue(ID1)).isEqualTo(true);\n     assertThat(test.containsValue(ID2)).isEqualTo(true);\n     assertThat(test.containsValue(ID3)).isEqualTo(false);\n"
+  }
+]

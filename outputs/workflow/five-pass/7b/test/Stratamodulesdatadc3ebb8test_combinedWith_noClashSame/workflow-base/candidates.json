@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n@@ -227,7 +227,7 @@ public void test_combinedWith_noClashSame() {\n     MarketData test = test1.combinedWith(test2);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n-    assertThat(test.getIds()).containsExactly(ID1, ID2);\n+    assertThat(test.getIds()).contains(ID1, ID2);\n   }\n \n   @Test\n```"
+  }
+]

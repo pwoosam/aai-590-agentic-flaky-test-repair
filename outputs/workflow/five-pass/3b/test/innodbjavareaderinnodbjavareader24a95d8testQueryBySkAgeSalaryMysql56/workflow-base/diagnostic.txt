@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:667 (declared position).
+Staged source: '  public void testQueryBySkAgeSalaryMysql57() {'
+Patch old line: '    testQueryBySkAgeSalary(a -> a.withMysql57());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:667
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java: patch does not apply

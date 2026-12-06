@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n--- a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n@@ -57,7 +57,7 @@ public class BugsTest {\n     ObjectMapper mapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategy.SNAKE_CASE);\n     String json = mapper.writeValueAsString(ImmutableNamingStrategy.builder()\n         .abraCadabra(1)\n-        .focusPocus(true)\n+        .focusPocus(true).build()\n         .build());\n \n     NamingStrategy info = mapper.readValue(json, NamingStrategy.class);\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n--- a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n@@ -57,7 +57,7 @@\n     ObjectMapper mapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategy.SNAKE_CASE);\n     String json = mapper.writeValueAsString(ImmutableNamingStrategy.builder()\n         .abraCadabra(1)\n-        .focusPocus(true)\n+        .focusPocus(true).build()\n         .build());\n \n     NamingStrategy info = mapper.readValue(json, NamingStrategy.class);\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n     check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n   }\n }"
+  }
+]

@@ -1,0 +1,5 @@
+Old-side mismatch at sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java:62 (declared position).
+Staged source: '        assertResultSet(3, 2, "encryptValue", "assistedEncryptValue");'
+Patch old line: '    }'
+error: patch failed: sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java:62
+error: sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java: patch does not apply

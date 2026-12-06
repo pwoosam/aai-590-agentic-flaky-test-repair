@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-16 15:22:12.121521500 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-16 15:22:12.155521200 +0600\n@@ -46,7 +46,7 @@\n         def expectedToString = expected\"\"\"{\"error\": {\"errorCauses\": [{ \"errorSummary\": \"test-error\" }]}, \"debugContext\": {\"foo\": \"bar\", \"one\": \"two\"}}\"\"\"\n         assertThat builder.toString(), is(expectedToString)\n     }\n-    \n+\n     @Test\n     void complexError() {\n \n@@ -119,7 +119,7 @@\n         def expectedToString = expected \"\"\"\n         {\n            \"error\":{\n-               \"errorSummary\":\"Errors were found in the user profile\",\n+               \"errorSummary\":\"Errors were found in the user profile\",\n                \"errorCauses\":[\n                   { \"errorSummary\":\"You specified an invalid email domain\",\n                      \"reason\":\"INVALID_EMAIL_DOMAIN\",\n"
+  }
+]

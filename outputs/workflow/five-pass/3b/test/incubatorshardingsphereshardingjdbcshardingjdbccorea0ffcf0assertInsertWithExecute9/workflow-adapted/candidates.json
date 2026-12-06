@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\n--- Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -55,7 +55,7 @@\n     @Test\n     public void assertInsertWithBatchExecute() throws SQLException {\n         try (PreparedStatement statement = getEncryptConnection().prepareStatement(INSERT_SQL)) {\n-            statement.setObject(1, 2);\n+            statement.setObject(1, 1);\n             statement.setObject(2, 'b');\n             statement.addBatch();\n             statement.executeBatch();\n"
+  }
+]

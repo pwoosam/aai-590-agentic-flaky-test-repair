@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-16 15:22:22.221521565 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-16 15:22:22.255521565 +0600\n@@ -206,7 +206,7 @@\n   }\n \n   //-------------------------------------------------------------------------\n-  @Test\n+  @Test(timeout = 1000)\n   public void test_combinedWith_noClash() {\n     Map<MarketDataId<?>, Object> dataMap1 = ImmutableMap.of(ID1, VAL1);\n     MarketData test1 = MarketData.of(VAL_DATE, dataMap1);\n@@ -215,7 +215,7 @@\n     MarketData test = test1.combinedWith(test2);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n-    assertThat(test.getIds()).containsExactly(ID1, ID2);\n+    assertThat(test.getIds()).containsExactlyInAnyOrder(ID1, ID2);\n   }\n \n   @Test\n"
+  }
+]

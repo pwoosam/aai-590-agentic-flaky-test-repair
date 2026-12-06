@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\n--- a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\n+++ b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java\n@@ -2292,7 +2292,7 @@ public class TestBalancer {\n     long maxUsage = 0;\n     for (int i = 0; i < totalNumOfDn; i++) {\n       maxUsage = Math.max(maxUsage, datanodeReport[i].getDfsUsed());\n-    }\n+    }\n \n     assertEquals(200, balancerResult.bytesAlreadyMoved);\n     // 100% and 95% used nodes will be balanced, so top used will be 900\n```"
+  }
+]

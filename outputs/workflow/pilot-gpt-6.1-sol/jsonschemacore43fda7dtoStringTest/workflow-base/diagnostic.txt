@@ -1,0 +1,1 @@
+core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java (ObjectSchemaTest.toStringTest): Could not establish that the revised checks preserve the test's purpose

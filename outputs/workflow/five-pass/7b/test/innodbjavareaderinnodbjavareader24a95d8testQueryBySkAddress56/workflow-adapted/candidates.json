@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 13:21:27.100000000 +0600\n+++ Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 13:21:27.140000000 +0600\n@@ -811,7 +811,7 @@\n     // getRecordIteratorBySk test, single key: address, utf8_bin\n     //==========================================================================\n \n-    @Test\n+    @Test(timeout = 10000)\n     public void testQueryBySkAddress56() {\n       testQueryBySkAddress(a -> a.withMysql56());\n     }\n"
+  }
+]

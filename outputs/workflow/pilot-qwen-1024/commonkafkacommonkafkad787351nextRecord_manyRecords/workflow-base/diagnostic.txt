@@ -1,0 +1,5 @@
+Old-side mismatch at common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java:162 (declared position).
+Staged source: '        assertThat(partition.offsetPosition, is(3L));'
+Patch old line: '        assertThat(partition.offsetPosition, is(2L));'
+error: patch failed: common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java:161
+error: common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java: patch does not apply

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/ParserServiceImportXSDsBetweenNamespaceHandlersTest.java Fixed/blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/ParserServiceImportXSDsBetweenNamespaceHandlersTest.java\n--- Flaky/blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/ParserServiceImportXSDsBetweenNamespaceHandlersTest.java\t2025-06-16 14:22:22.221025555 +0600\n+++ Fixed/blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/ParserServiceImportXSDsBetweenNamespaceHandlersTest.java\t2025-06-16 14:22:22.255025655 +0600\n@@ -99,7 +99,7 @@\n         ComponentDefinitionRegistry cdr = parserService.parse(blueprintXML, context().getBundleByName(TEST_BUNDLE));\n         assertNotNull(cdr.getComponentDefinition(\"aries-1503\"));\n     }\n-    \n+\n     @Test\n     public void testXSDImports2() throws Exception {\n         ParserService parserService = context().getService(ParserService.class);\n"
+  }
+]

@@ -150,7 +150,7 @@ resuming a run.
 ## Connect deployed Qwen and freeze the comparison
 
 To run Qwen on Colab, upload or open
-[`notebooks/serve_colab.ipynb`](./notebooks/serve_colab.ipynb), select a GPU
+[`notebooks/serve_3B_colab.ipynb`](./notebooks/serve_3B_colab.ipynb), select a GPU
 runtime, and select the same Drive `train/adapter` export that you will audit.
 The notebook loads the pinned base and adapted model together. Add
 `NGROK_AUTHTOKEN` to Colab Secrets and grant the notebook access. Run the
@@ -313,6 +313,27 @@ A passing patch is evidence only for the test conditions actually exercised.
 
 ### Run the capstone holdout from local Jupyter
 
+For the final **five-pass evaluation**, start with the dedicated section in
+[`evaluate_local.ipynb`](notebooks/evaluate_local.ipynb). Freeze the full
+test split directly and run the paired holdout with the 3B deployment, then switch
+the Colab serving notebook and local `.env` to 7B and repeat. Sol is not a
+holdout arm. Both families use the same cohort, generation settings and
+offline Maven checks. The protocol keeps unsupported or blocked cases in
+the selected denominator. No validation runs are required or used to
+score these holdouts. It requires five consecutive patched target
+passes using the supported case recipe; it does not run the original,
+compare a regression baseline, or review assertion preservation. Report
+this as five-pass candidate yield, not proof of flake removal.
+Run each family's holdout cell after freezing that family; no confirmation
+string is needed. The cell still checks the frozen manifest and environment
+before execution.
+
+The notebook preserves candidate and passing-patch files locally under
+`outputs/workflow/five-pass/` alongside the run ledgers. The final Results
+and Conclusion are notebook Markdown cells; the analysis cell produces
+tables and an evidence index, not a separate prose export. The instructions
+below also describe the earlier reproduction-based pilot.
+
 Open [`notebooks/evaluate_local.ipynb`](notebooks/evaluate_local.ipynb) in a
 native Apple Silicon kernel with the data, notebook, and workflow dependencies.
 Set the repository and Colab export paths in the first cell. Follow the phases
@@ -336,8 +357,8 @@ adapter on the same six cases. Configure the 7B endpoint and adapter in
 ledger. This checks serving provenance, not 7B training provenance, and
 does not enable 7B for the frozen holdout.
 
-Type the frozen launch string in the holdout cell only when ready. An
-unattended run cannot launch the holdout. After interruption, the notebook can
+The historical reproduction-based holdout cell still requires its launch
+string. After interruption, that notebook path can
 resume only at a complete-case boundary; preserve a partial case rather than
 mixing original baselines across its arms. The CLI remains unchanged. The
 evidence cell accepts only a complete frozen batch and writes the summary

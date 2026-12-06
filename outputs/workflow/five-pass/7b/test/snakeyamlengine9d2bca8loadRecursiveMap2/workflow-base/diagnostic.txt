@@ -1,0 +1,11 @@
+org.opentest4j.AssertionFailedError expected: <&id001
+next:
+  next: *id001
+  name: second
+name: first
+> but was: <&id001
+name: first
+next:
+  next: *id001
+  name: second
+>

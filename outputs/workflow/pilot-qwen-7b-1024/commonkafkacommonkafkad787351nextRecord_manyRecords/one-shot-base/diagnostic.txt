@@ -1,0 +1,3 @@
+com.cerner.common.kafka.consumer.ProcessingPartitionTest#nextRecord_manyRecords (trigger): java.lang.AssertionError 
+Expected: iterable containing [<1L>, <2L>]
+     but: item 0: was <2L>

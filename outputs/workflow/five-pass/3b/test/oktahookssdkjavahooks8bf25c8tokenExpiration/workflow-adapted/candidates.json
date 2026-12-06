@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:21.121611000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:21.155611000 +0600\n@@ -256,7 +256,7 @@\n         def expectedToString = expected \"\"\"\n         {\"commands\": [\n             { \"type\": \"com.okta.access.patch\",\n-                \"value\": [\n+                \"value\": [\n                     { \"op\": \"replace\",\n                       \"path\": \"/token/lifetime/expiration\",\n                       \"value\": 4242\n@@ -264,7 +264,7 @@\n                     { \"op\": \"replace\",\n                       \"path\": \"/token/lifetime/expiration\",\n                       \"value\": 2424\n-                    }\n+                    }\n                 ]\n             },\n             { \"type\": \"com.okta.identity.patch\",\n"
+  }
+]

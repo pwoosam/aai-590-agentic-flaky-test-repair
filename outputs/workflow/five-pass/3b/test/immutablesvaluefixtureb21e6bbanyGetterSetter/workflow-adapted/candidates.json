@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/value-fixture/src/test/java/org/immutables/fixture/jackson/ObjectMappedTest.java Fixed/value-fixture/src/test/java/org/immutables/fixture/jackson/ObjectMappedTest.java\n--- Flaky/value-fixture/src/test/java/org/immutables/fixture/jackson/ObjectMappedTest.java\t2025-06-16 15:22:11.121021000 +0600\n+++ Fixed/value-fixture/src/test/java/org/immutables/fixture/jackson/ObjectMappedTest.java\t2025-06-16 15:22:11.155021000 +0600\n@@ -149,7 +149,7 @@\n     String json = \"{\\\"A\\\":1,\\\"B\\\":true}\";\n     AnyGetterSetter value = OBJECT_MAPPER.readValue(json, AnyGetterSetter.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n-  }\n+  }\n \n   @Test\n   public void anyGetterInBuilderSetter() throws Exception {\n"
+  }
+]

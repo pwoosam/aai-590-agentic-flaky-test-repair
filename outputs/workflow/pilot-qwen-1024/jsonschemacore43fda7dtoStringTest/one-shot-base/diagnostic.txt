@@ -1,0 +1,5 @@
+Old-side mismatch at core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java:404 (declared position).
+Staged source: '        JSONObject rawSchemaJson = loader.readObj("tostring/objectschema.json");'
+Patch old line: '    }'
+error: patch failed: core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java:404
+error: core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java: patch does not apply

@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:1117 (declared position).
+Staged source: end of file
+Patch old line: '    testQueryBySkAgeProjection(a -> a.withMysql57());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:1117
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java: patch does not apply

@@ -1,0 +1,2 @@
+org.h2.jdbc.JdbcSQLException Unique index or primary key violation: "PRIMARY KEY ON PUBLIC.""t_query_encrypt""(""id"")"; SQL statement:
+insert into t_query_encrypt(id, cipher_pwd, assist_pwd) values(?, ?, ?) [23505-196]

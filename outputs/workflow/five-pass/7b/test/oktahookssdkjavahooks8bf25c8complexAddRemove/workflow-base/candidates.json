@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n@@ -123,7 +123,7 @@ class SamlHooksTest implements HooksSupport {\n             .samlAssertion(replace(\"/authentication/sessionIndex\", \"definitelyARealSession\"))\n \n         def expectedToString = expected \"\"\"\n-        { \"commands\": [\n+        { \"commands\": [\n             { \"type\": \"com.okta.assertion.patch\",\n               \"value\": [{\n                 \"op\": \"replace\",\n@@ -132,7 +132,7 @@ class SamlHooksTest implements HooksSupport {\n                 \"path\": \"/authentication/sessionIndex\",\n                 \"value\": \"definitelyARealSession\"\n               }]\n-            }\n+            }\n           ]\n         }\n         \"\"\""
+  }
+]

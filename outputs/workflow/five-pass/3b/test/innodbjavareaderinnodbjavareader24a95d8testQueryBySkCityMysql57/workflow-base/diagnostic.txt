@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:439 (declared position).
+Staged source: '  public void testQueryBySkCityMysql57() {'
+Patch old line: '    testQueryBySkCity(a -> a.withMysql80());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:439
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java: patch does not apply

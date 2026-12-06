@@ -1,0 +1,8 @@
+org.snakeyaml.engine.v2.exceptions.ScannerException while scanning a simple key
+ in reader, line 149, column 1:
+    *id049: a
+    ^
+could not find expected ':'
+ in reader, line 150, column 1:
+    
+    ^

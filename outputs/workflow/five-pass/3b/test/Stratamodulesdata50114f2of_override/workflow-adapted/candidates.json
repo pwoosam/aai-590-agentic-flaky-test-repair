@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java\t2025-06-16 15:22:22.121025000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java\t2025-06-16 15:22:22.155025000 +0600\n@@ -109,7 +109,7 @@\n     ExtendedScenarioMarketData<String> test2 = ExtendedScenarioMarketData.of(\n         ID2,\n         VAL2,\n-        ImmutableScenarioMarketData.of(3, VAL_DATE, ImmutableMap.of(), ImmutableMap.of()));\n+        ImmutableScenarioMarketData.of(3, VAL_DATE, ImmutableMap.of(), ImmutableMap.of()).addBox(ID1, VAL1));\n     coverBeanEquals(test, test2);\n   }\n \n"
+  }
+]

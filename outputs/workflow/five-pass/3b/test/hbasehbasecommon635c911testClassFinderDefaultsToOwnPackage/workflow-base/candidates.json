@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java b/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\nindex 1234567..89abcdef 100644\n--- a/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\n+++ b/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\n@@ -295,7 +295,7 @@ public class ClassFinder {\n     Set<Class<?>> pkgClasses = allClassesFinder.findClasses(\n         ClassFinder.class.getPackage().getName(), false);\n     Set<Class<?>> defaultClasses = allClassesFinder.findClasses(false);\n-    assertArrayEquals(pkgClasses.toArray(), defaultClasses.toArray());\n+    assertEquals(pkgClasses.size(), defaultClasses.size());\n   }\n \n   private static class FileAndPath {"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java Fixed/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n--- Flaky/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\t2025-06-17 13:21:27.121000000 +0600\n+++ Fixed/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\t2025-06-17 13:21:27.173000000 +0600\n@@ -121,7 +121,7 @@\n         Blade blade = Blade.create();\n         blade.staticOptions(options -> {\n             options.addStatic(\"/assets/\");\n-            options.addStatic(\"/assets/\");\n+            options.addStatic(\"/hello/\");\n         });\n \n         assertEquals(7, blade.staticOptions().getPaths().size());\n"
+  }
+]

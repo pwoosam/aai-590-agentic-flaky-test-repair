@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.121000000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.141000000 +0600\n@@ -220,7 +220,7 @@\n     Map<MarketDataId<?>, Object> dataMap2 = ImmutableMap.of(ID1, VAL1, ID2, VAL2);\n     MarketData test2 = MarketData.of(VAL_DATE, dataMap2);\n \n-    MarketData test = test1.combinedWith(test2);\n+    MarketData test = test2.combinedWith(test1);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n     assertThat(test.getIds()).containsExactly(ID1, ID2);\n"
+  }
+]

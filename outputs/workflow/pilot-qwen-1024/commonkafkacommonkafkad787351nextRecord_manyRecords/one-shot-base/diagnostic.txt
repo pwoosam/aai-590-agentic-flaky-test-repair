@@ -1,0 +1,5 @@
+Old-side mismatch at common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java:152 (declared position).
+Staged source: '        assertThat(partition.hasNextRecord(), is(true));'
+Patch old line: '    }'
+error: patch failed: common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java:152
+error: common-kafka/src/test/java/com/cerner/common/kafka/consumer/ProcessingPartitionTest.java: patch does not apply

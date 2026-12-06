@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\n--- Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.221021000 +0600\n+++ Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.255021000 +0600\n@@ -91,7 +91,7 @@\n     }\n     \n     @Test\n-    public void assertDeleteWithExecute() throws SQLException {\n+    public void assertDeleteWithExecute() throws SQLException, ClassNotFoundException {\n         try (PreparedStatement statement = getEncryptConnection().prepareStatement(DELETE_SQL)) {\n             statement.setObject(1, 'a');\n             statement.setObject(2, 1);\n"
+  }
+]

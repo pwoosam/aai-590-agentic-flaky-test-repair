@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\n@@ -46,7 +46,7 @@ public class ExtendedMarketDataTest {\n     assertThat(test.getId()).isEqualTo(ID3);\n     assertThat(test.getValue()).isEqualTo(VAL3);\n     assertThat(test.getValuationDate()).isEqualTo(VAL_DATE);\n-    assertThat(test.containsValue(ID1)).isEqualTo(true);\n+    assertThat(test.containsValue(ID1)).isTrue();\n     assertThat(test.containsValue(ID2)).isEqualTo(true);\n     assertThat(test.containsValue(ID3)).isEqualTo(true);\n     assertThat(test.containsValue(ID4)).isEqualTo(false);\ndiff --git a/modules/data/pom.xml b/modules/data/pom.xml\n--- a/modules/data/pom.xml\n+++ b/modules/data/pom.xml\n@@ -30,6 +30,7 @@\n     <dependency>\n       <groupId>org.junit.jupiter</groupId>\n       <artifactId>junit-jupiter-params</artifactId>\n+      <scope>test</scope>\n     </dependency>\n     <dependency>\n       <groupId>org.junit.jupiter</groupId>"
+  }
+]

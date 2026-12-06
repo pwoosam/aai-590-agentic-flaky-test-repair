@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\t2025-06-16 15:22:21.221021000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\t2025-06-16 15:22:21.255021000 +0600\n@@ -6,6 +6,7 @@\n  *\n  * Please see distribution for license.\n  */\n+import static com.opengamma.strata.collect.TestHelper.assertThrows;\n import static com.opengamma.strata.collect.TestHelper.coverBeanEquals;\n import static com.opengamma.strata.collect.TestHelper.coverImmutableBean;\n import static com.opengamma.strata.collect.TestHelper.date;\n@@ -68,7 +69,7 @@\n     assertThat(test.getId()).isEqualTo(ID1);\n     assertThat(test.getValue()).isEqualTo(VAL3);\n     assertThat(test.getValuationDate()).isEqualTo(VAL_DATE);\n-    assertThat(test.containsValue(ID1)).isEqualTo(true);\n+    assertThrows(() -> test.containsValue(ID1));\n     assertThat(test.containsValue(ID2)).isEqualTo(true);\n     assertThat(test.containsValue(ID3)).isEqualTo(false);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL3);\n"
+  }
+]

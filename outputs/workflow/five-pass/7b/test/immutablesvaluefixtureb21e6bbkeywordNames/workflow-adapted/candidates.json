@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java Fixed/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n--- Flaky/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\t2025-06-17 11:21:21.100000000 +0600\n+++ Fixed/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\t2025-06-17 11:21:21.120000000 +0600\n@@ -172,7 +172,7 @@\n     KeywordNames value = OBJECT_MAPPER.readValue(json, KeywordNames.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n   }\n-  \n+\n   @Test\n   public void lazyAttribute() throws Exception {\n     String json = \"{\\\"long\\\":111,\\\"default\\\":true}\";\n"
+  }
+]

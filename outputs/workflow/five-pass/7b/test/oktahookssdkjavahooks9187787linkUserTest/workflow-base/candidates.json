@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\n@@ -72,7 +72,7 @@ class ImportHooksTest implements HooksSupport {\n \n         def builder = Hooks.builder()\n                 .userImport(linkUser(\"00garwpuyxHaWOkdV0g4\"))\n-        \n+\n         def expectedToString = expected \"\"\"\n         { \"commands\": [{\n             \"type\": \"com.okta.action.update\",\n@@ -89,7 +89,7 @@ class ImportHooksTest implements HooksSupport {\n \n         assertThat builder.toString(), is(expectedToString)\n     }\n-    \n+\n     @Test\n     void passwordImportVerifiedTest() {\n         def builder = Hooks.builder()"
+  }
+]

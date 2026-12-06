@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java b/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n--- a/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n+++ b/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n@@ -21,7 +21,7 @@ public class CaffeineCacheTest extends AbstractEmbeddedCacheTest {\n     @Test\n     public void test() throws Exception {\n         super.test(500, false);\n-        \n+\n         // Add explicit assertions to ensure the cache behaves as expected\n         cache.put(\"K1\", \"V1\");\n         cache.put(\"K2\", \"V2\");\n@@ -30,6 +30,10 @@ public class CaffeineCacheTest extends AbstractEmbeddedCacheTest {\n         assertEquals(\"V1\", cache.get(\"K1\"));\n         assertEquals(\"V2\", cache.get(\"K2\"));\n         assertEquals(\"V3\", cache.get(\"K3\"));\n+\n+        // Additional assertions to check cache expiration and eviction\n+        Thread.sleep(150); // Wait for expiration\n+        assertNull(cache.get(\"K1\"));\n     }\n }\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java b/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\nindex 1234567..89abcdef 100644\n--- a/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n+++ b/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n@@ -21,7 +21,7 @@ public class CaffeineCacheTest extends AbstractEmbeddedCacheTest {\n     @Test\n     public void test() throws Exception {\n         super.test(500, false);\n-        \n+        // Add a sleep to ensure the cache has time to expire entries\n+        Thread.sleep(1000);\n     }\n }"
+  }
+]

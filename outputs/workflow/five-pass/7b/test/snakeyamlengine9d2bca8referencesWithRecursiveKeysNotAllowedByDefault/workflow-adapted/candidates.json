@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n--- Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\t2025-06-17 14:21:21.100000000 +0600\n+++ Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\t2025-06-17 14:21:21.120000000 +0600\n@@ -75,7 +75,7 @@\n     String output = createDump(30);\n     // System.out.println(output);\n     long time1 = System.currentTimeMillis();\n-    // Load\n+    LoadSettings settings = LoadSettings.builder().setMaxAliasesForCollections(150).build();\n     Load load = new Load(settings);\n     try {\n       load.loadFromString(output);\n@@ -84,6 +84,7 @@\n       fail();\n     } catch (Exception e) {\n       assertEquals(\"Recursive key for mapping is detected but it is not configured to be allowed.\",\n+          e.getMessage());\n     }\n     long time2 = System.currentTimeMillis();\n     float duration = (time2 - time1) / 1000;\n"
+  }
+]

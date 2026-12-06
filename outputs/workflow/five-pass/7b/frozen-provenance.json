@@ -1,0 +1,52 @@
+{
+  "freeze_sha256": "67a9bd8c2f0231b99892620473e49033294a2b8f56e01c82306dbc2dc102b834",
+  "protocol": {
+    "commit": "c1a11e68080b00a36c123d2d438eb3d09b2e215e",
+    "files": {
+      "prompts/copilot.toml": "4d6f7ec87e064ad0031395f200beb6b56dde67bf12aa494c45557c3afb98bec5",
+      "prompts/qwen.toml": "f06e36d3f75b5b958a9cffc3aa052d961affdaf494d5a3f328e3535cc44d3e93",
+      "reproflake_data.py": "2c282fa198e72592c6443615f878e2fc47a46a30a6bf3fcb17560c4c3bbcf537",
+      "src/five_pass_local.py": "d7223f5f4843c9a231578e7c74045ed466a70f4bd2ab25546ce9a20cce813004",
+      "src/holdout_local.py": "e41a3e2742f65846e9459a672a761c1ad652bd27a2d46c037dccb1f08df78fcb",
+      "src/training/prepare.py": "30be8987abe96dbb8aa6568d024f8582f94c137b6ed138868e01ba64dda840e7",
+      "src/workflow/__init__.py": "548036139631a71262c93af29fea64ca05c16f74aa58f4c7fa2865cc1ec936d2",
+      "src/workflow/__main__.py": "6fb01f2f4673c96df4459cf0103b099660b1e16613afb3c94d3b9d748c3e0e20",
+      "src/workflow/assertions.py": "88372848698f14c1e6bce27f080cde97e1fbd290a10d7aac43ce8d77fef65fb0",
+      "src/workflow/cases.py": "da38827732d18b9af4376d2cb594938a00bc1712adb69032b4b861c2dcb5a581",
+      "src/workflow/diff_context.py": "4de9c9f91b87f99c66d4813bc2e8ac2c984df3919d0344162a5e48a6ac3d8229",
+      "src/workflow/experiment.py": "7df423e32e4b2088b6f02851503fd88a220b922a86eef6935c046531ac380d8f",
+      "src/workflow/graph.py": "bb10888619e76584452c732a4eeb49a61e986d2db7d5df724ecca2de0b04a8d0",
+      "src/workflow/maven.py": "99e8da01efda1ab7a83f8f6ebb92f60ffa16f71afdc171c4aaa221643cc52c68",
+      "src/workflow/prepare.py": "1d54791cec7cdc641471108094ab442a63dedf9d4a5d19fa48c88036dceb6ffe",
+      "src/workflow/progress.py": "ed6eb65da1d5addc5f9b4c0ec5fca5a40a69c53fde06593717e9d48c9bc813eb",
+      "src/workflow/prompting.py": "050fdd0404d483e40d0ae68515673f537408076a8c85ee78c696de51758f4a38",
+      "src/workflow/providers.py": "6c51ade0de41873d937563e6a3c11c3f20d98f7646d5fa3ce3019856363de007",
+      "src/workflow/training_audit.py": "2d2a614a42ab7ca1c6bd32a80af7730b00a8cad4e877250e0822f70fc3c18599"
+    },
+    "host": "Darwin/arm64",
+    "images": {
+      "maven:3.8.8-eclipse-temurin-11": {
+        "digests": [
+          "maven@sha256:a9023829d06570e9e4f99928b360aca6a6ebec642901fa15b69726221dd2eda4"
+        ],
+        "id": "sha256:7090234abfb163626a8e5c20de1bbaf7d9c061ddadafd75045b94307c7409157",
+        "platform": "linux/arm64"
+      },
+      "maven:3.8.8-eclipse-temurin-17": {
+        "digests": [
+          "maven@sha256:40fcff4c4043d6adc90286c2e38ec70950f34f6dd5784f7e524866c66520cc23"
+        ],
+        "id": "sha256:2b73988e220c8ae04d13f94fa27472e7e0a8a54418a809a4aa6cd48db0e0b5ea",
+        "platform": "linux/arm64"
+      },
+      "maven:3.8.8-eclipse-temurin-8": {
+        "digests": [
+          "maven@sha256:daa5d635ffdeb1a3c31d12079b6829115214701828e43d61e4e7f6a61640e62c"
+        ],
+        "id": "sha256:5af1dcaddd957fde22b5af7485462e328581c9da9f711e8a2eee2b61321b8c2f",
+        "platform": "linux/arm64"
+      }
+    },
+    "python": "3.12.2"
+  }
+}

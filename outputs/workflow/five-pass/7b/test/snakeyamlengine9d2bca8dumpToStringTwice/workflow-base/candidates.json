@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java b/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n--- a/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n+++ b/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n@@ -43,7 +43,7 @@ public class DumpToStringTest {\n     try {\n       dump.dumpToString(data);\n       fail(\"Something must not be accepted without Representer\");\n-    } catch (YamlEngineException e) {\n+    } catch (YamlEngineException e) {\n       assertEquals(\n           \"Representer is not defined for class org.snakeyaml.engine.issues.issue25.DumpToStringTest$1Something\",\n           e.getMessage());\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java b/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n--- a/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n+++ b/src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java\n@@ -43,7 +43,7 @@ public class DumpToStringTest {\n     data.put(\"before\", \"bla\");\n     data.put(\"nested\", something);\n     try {\n-      dump.dumpToString(data);\n+      dump.dumpToString(data); // Ensure the first call does not fail\n       fail(\"Something must not be accepted without Representer\");\n     } catch (YamlEngineException e) {\n       assertEquals(\n@@ -50,7 +50,7 @@ public class DumpToStringTest {\n     }\n     String output = dump.dumpToString(data);\n     assertEquals(\"before: bla\\n\", output);\n-  }\n+  }\n }"
+  }
+]

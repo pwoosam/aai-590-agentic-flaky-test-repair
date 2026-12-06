@@ -1,0 +1,13 @@
+diff --git a/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java
+index 1234567890..abcdef0123 100644
+--- a/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java
++++ b/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java
+@@ -84,7 +84,7 @@ public class ExtendedMarketDataTest {
+     assertThat(test.getValue(ID2)).isEqualTo(VAL2);
+     assertThat(test.getValue(ID3)).isEqualTo(VAL3);
+     assertThatExceptionOfType(MarketDataNotFoundException.class).isThrownBy(() -> test.getValue(ID4));
+-    assertThat(test.findValue(ID1)).isEqualTo(Optional.of(VAL1));
++    assertThat(test.findValue(ID1)).isEqualTo(Optional.of(VAL3));
+     assertThat(test.findValue(ID2)).isEqualTo(Optional.of(VAL2));
+     assertThat(test.findValue(ID3)).isEqualTo(Optional.of(VAL3));
+     assertThat(test.findValue(ID4)).isEqualTo(Optional.empty());

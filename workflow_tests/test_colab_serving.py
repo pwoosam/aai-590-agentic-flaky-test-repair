@@ -17,8 +17,7 @@ from urllib.error import HTTPError
 from src.workflow.__main__ import live_setup, verify_live_models
 from src.workflow.providers import ProviderFailure, Qwen
 
-
-NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "serve_colab.ipynb"
+NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "serve_3B_colab.ipynb"
 TOKEN = "loopback-test-only"
 DIGEST = "b" * 64
 
@@ -314,7 +313,10 @@ class ColabServing(unittest.TestCase):
         self.addCleanup(cleanup_notebook)
         with redirect_stdout(output):
             exec(self.cells["start-api"], self.ns)
-            self.exec_async_cell("start-tunnel")
+            tunnel_cell = self.cells["start-tunnel"].replace(
+                "OPEN_PUBLIC_TUNNEL = True", "OPEN_PUBLIC_TUNNEL = False"
+            )
+            self.exec_async_cell("start-tunnel", tunnel_cell)
             exec(self.cells["connection-url"], self.ns)
             self.assertTrue(self.ns["QWEN_ENDPOINT"].startswith("http://127.0.0.1:"))
             self.assertIn(
@@ -335,7 +337,7 @@ class ColabServing(unittest.TestCase):
             with patch.dict(sys.modules, modules):
                 self.exec_async_cell(
                     "start-tunnel",
-                    self.cells["start-tunnel"].replace(
+                    tunnel_cell.replace(
                         "OPEN_PUBLIC_TUNNEL = False", "OPEN_PUBLIC_TUNNEL = True"
                     ),
                 )

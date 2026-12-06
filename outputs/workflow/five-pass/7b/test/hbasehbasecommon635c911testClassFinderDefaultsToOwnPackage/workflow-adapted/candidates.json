@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java Fixed/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\n--- Flaky/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\t2025-06-17 14:21:21.121000000 +0600\n+++ Fixed/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java\t2025-06-17 14:21:21.141000000 +0600\n@@ -284,7 +284,7 @@\n     assertFalse(notAllClasses.contains(this.getClass()));\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testClassFinderDefaultsToOwnPackage() throws Exception {\n     // Correct handling of nested packages is tested elsewhere, so here we just assume\n     // pkgClasses is the correct answer that we don't have to check.\n"
+  }
+]

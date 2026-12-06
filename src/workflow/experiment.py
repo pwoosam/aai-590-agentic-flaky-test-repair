@@ -10,6 +10,7 @@ from statistics import median
 
 from .assertions import REVIEW
 from .graph import ARMS
+from .maven import FIVE_PASS_PROTOCOL
 
 
 def jsonl(path: Path):
@@ -57,7 +58,7 @@ def rate(numerator, denominator):
     return round(numerator / denominator, 6) if denominator else None
 
 
-def paired_results(records):
+def paired_results(records, *, include_discordance=False):
     pairs = defaultdict(dict)
     for row in records:
         pairs[row["case_id"]][row["arm"]] = row
@@ -97,6 +98,14 @@ def paired_results(records):
                 "difference": delta,
                 "lower_95": interval[0],
                 "upper_95": interval[1],
+                **(
+                    {
+                        "left_only": sum(v == 1 for group in groups for v in group),
+                        "right_only": sum(v == -1 for group in groups for v in group),
+                    }
+                    if include_discordance
+                    else {}
+                ),
             }
         )
     return results
@@ -105,6 +114,11 @@ def paired_results(records):
 def summarize(records, output: Path, *, manifest=None):
     if manifest:
         complete_rows(records, manifest["case_ids"], manifest["arms"])
+    five_pass = bool(
+        manifest
+        and manifest.get("settings", {}).get("evaluation_protocol")
+        == FIVE_PASS_PROTOCOL
+    )
     output.mkdir(parents=True, exist_ok=True)
     groups = []
     retries = []
@@ -150,6 +164,24 @@ def summarize(records, output: Path, *, manifest=None):
                 ),
             }
         )
+        if five_pass:
+            group = groups[-1]
+            for key in (
+                "reproduced",
+                "runnable",
+                "repair_rate_reproduced",
+                "needs_assertion_review",
+            ):
+                del group[key]
+            group["five_pass_count"] = group.pop("validated")
+            group["five_pass_rate_selected"] = group.pop("repair_rate_selected")
+            group["first_attempt_five_pass"] = group.pop("first_attempt_validated")
+            group["median_seconds_five_pass"] = group.pop("median_seconds_validated")
+            group["attempted"] = sum(bool(row["attempts"]) for row in rows)
+            group["returned_candidate"] = sum(row["attempt_count"] > 0 for row in rows)
+            group["five_pass_rate_with_candidate"] = rate(
+                validated, group["returned_candidate"]
+            )
         totals, successes = Counter(), Counter()
         for row in rows:
             for attempt in row["attempts"]:
@@ -177,7 +209,7 @@ def summarize(records, output: Path, *, manifest=None):
         )
     tables = {
         "funnel": groups,
-        "paired": paired_results(records),
+        "paired": paired_results(records, include_discordance=five_pass),
         "retries": retries,
         "reasons": reasons,
     }
@@ -188,6 +220,11 @@ def summarize(records, output: Path, *, manifest=None):
                 writer.writeheader()
                 writer.writerows(rows)
     lines = ["# Flaky-test repair experiment", ""]
+    if five_pass:
+        lines += [
+            "**Endpoint: five consecutive post-patch passes; local reproduction and assertion preservation were not checked.**",
+            "",
+        ]
     if not manifest or manifest.get("split") != "test":
         lines += ["**Not a held-out result.**", ""]
     for name, rows in tables.items():

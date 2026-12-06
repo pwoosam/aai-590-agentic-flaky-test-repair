@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\t2025-06-16 15:22:11.121611000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\t2025-06-16 15:22:11.155611000 +0600\n@@ -106,7 +106,7 @@\n         def expectedToString = expected \"\"\"\n         { \"commands\": [\n           { \"type\": \"com.okta.assertion.patch\",\n-            \"value\": [{\n+            \"value\": [{\n               \"op\": \"add\",\n               \"path\": \"/claims/foo\",\n               \"value\": {\n@@ -115,7 +115,7 @@\n                 \"attributeValues\": [{\n                   \"attributes\": {\n                     \"xsi:type\": \"xs:string\"\n-                  },\n+                  },\n                   \"value\": \"barer\"\n                 }]\n               }\n"
+  }
+]

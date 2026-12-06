@@ -1,0 +1,18 @@
+--- a/core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java
++++ b/core/src/test/java/org/everit/json/schema/ObjectSchemaTest.java
+@@ -396,5 +396,14 @@
+     public void toStringTest() {
+         JSONObject rawSchemaJson = loader.readObj("tostring/objectschema.json");
+         String actual = SchemaLoader.load(rawSchemaJson).toString();
+-        assertThat(new JSONObject(actual), sameJsonAs(rawSchemaJson));
++        JSONObject actualJson = new JSONObject(actual);
++        for (JSONObject json : new JSONObject[] { rawSchemaJson, actualJson }) {
++            JSONObject dependencies = json.getJSONObject("dependencies");
++            org.json.JSONArray values = dependencies.getJSONArray("prop1");
++            dependencies.put("prop1", new org.json.JSONArray(
++                    java.util.stream.IntStream.range(0, values.length())
++                            .mapToObj(values::getString).sorted()
++                            .collect(java.util.stream.Collectors.toList())));
++        }
++        assertThat(actualJson, sameJsonAs(rawSchemaJson));
+     }

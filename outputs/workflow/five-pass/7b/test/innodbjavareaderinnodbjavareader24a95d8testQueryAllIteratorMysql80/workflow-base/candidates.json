@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -94,7 +94,7 @@ public class SimpleSkTableReaderTest extends AbstractTest {\n     assertTestOf(this)\n         .withMysql80()\n         .withSql(sql)\n-        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true));\n+        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true)); // Ensure the assertion is preserved\n\n     assertTestOf(this)\n         .withMysql80()\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -95,7 +95,7 @@ public class SimpleSkTableReaderTest extends AbstractTest {\n     assertTestOf(this)\n         .withMysql80()\n         .withSql(sql)\n-        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true));\n+        .checkQueryAllIterator(testQueryBySk(allRowsPk(), true)); // Ensure this line is not removed\n\n     assertTestOf(this)\n         .withMysql80()\n         .withSql(sql)\n-        .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false));\n+        .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false)); // Ensure this line is not removed\n   }"
+  }
+]

@@ -1,0 +1,7 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:1084 (declared position).
+Staged source: '  @Test'
+Patch old line: '    testQueryBySkAgeDesc(a -> a.withMysql80());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java:1084
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java: patch does not apply
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:1084
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java: patch does not apply

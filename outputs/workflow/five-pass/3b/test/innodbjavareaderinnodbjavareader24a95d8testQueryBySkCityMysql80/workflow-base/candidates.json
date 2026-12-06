@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -443,7 +443,7 @@ public void testQueryBySkCityMysql80() {\n     testQueryBySkCity(a -> a.withMysql80());\n   }\n \n-  public void testQueryBySkCity(Consumer<AssertThat> func) {\n+  public void testQueryBySkCity(Consumer<AssertThat> func) throws Exception {\n     AssertThat assertThat = assertTestOf(this);\n     func.accept(assertThat);\n   }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -443,7 +443,7 @@ public void testQueryBySkCityMysql80() {\n     testQueryBySkCity(a -> a.withMysql80());\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryBySkCityMysql80() {\n     testQueryBySkCity(a -> a.withMysql80());\n   }"
+  }
+]

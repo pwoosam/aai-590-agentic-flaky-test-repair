@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -617,7 +617,7 @@ public class SimpleSkTableReaderTest {\n     testQueryBySkJoinDate(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test(retryAnalyzer = RetryAnalyzer.class)\n   public void testQueryBySkJoinDateMysql80() {\n     testQueryBySkJoinDate(a -> a.withMysql80());\n   }\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -617,7 +617,7 @@ public class SimpleSkTableReaderTest extends AbstractTest {\n     testQueryBySkJoinDate(a -> a.withMysql80());\n   }\n \n-  @Test\n+  @Test(retryAnalyzer = RetryAnalyzer.class)\n   public void testQueryBySkJoinDateMysql80() {\n     testQueryBySkJoinDate(a -> a.withMysql80());\n   }\ndiff --git a/innodb-java-reader/pom.xml b/innodb-java-reader/pom.xml\n--- a/innodb-java-reader/pom.xml\n+++ b/innodb-java-reader/pom.xml\n@@ -67,6 +67,7 @@\n     <dependency>\n       <groupId>org.junit</groupId>\n       <artifactId>junit</artifactId>\n+      <scope>test</scope>\n     </dependency>\n     <dependency>\n       <groupId>org.hamcrest</groupId>"
+  }
+]

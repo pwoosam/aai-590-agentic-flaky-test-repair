@@ -102,9 +102,7 @@ class Qwen:
         return (await self.propose_with_metadata(messages)).text
 
     async def propose_with_metadata(self, messages) -> Proposal:
-        if self.checkpoint == "7b" and any(
-            SENSITIVE_TEXT.search(item["content"]) for item in messages
-        ):
+        if any(SENSITIVE_TEXT.search(item["content"]) for item in messages):
             raise ProviderFailure("provider_sensitive_input_blocked")
         body = await asyncio.to_thread(
             self._request,

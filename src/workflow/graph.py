@@ -27,6 +27,10 @@ from .prompting import (
 from .providers import ProviderFailure, coordinate
 
 ARMS = ("one-shot-base", "workflow-base", "workflow-adapted")
+FIVE_PASS_ARMS = ("workflow-base", "workflow-adapted")
+DATASET_FLAKE_EVIDENCE = (
+    "ReproFlake records this case as flaky; the original was not run locally."
+)
 
 
 @dataclass
@@ -55,6 +59,7 @@ class Run:
     verdict: Verdict | None = None
     stopped_by: str = ""
     started: float = field(default_factory=perf_counter)
+    five_pass: bool = False
 
     @property
     def limit(self):
@@ -116,6 +121,8 @@ async def baseline_node(run: Run, ctx: WorkflowContext[Run]) -> None:
     else:
         if run.recipe == "unsupported":
             run.baseline = Baseline("unsupported", "unsupported_recipe")
+        elif run.five_pass:
+            run.baseline = Baseline("not_checked")
         else:
             start = perf_counter()
             run.baseline = await asyncio.to_thread(
@@ -163,7 +170,10 @@ async def propose_node(run: Run, ctx: WorkflowContext[Run]) -> None:
             for item in context["files"]
             if item["kind"] in {"failing test", "reported polluter"}
         ]
-    context["environment"]["Fresh original result"] = REPRODUCED_TARGET_EVIDENCE
+    if run.five_pass:
+        context["environment"]["Dataset evidence"] = DATASET_FLAKE_EVIDENCE
+    else:
+        context["environment"]["Fresh original result"] = REPRODUCED_TARGET_EVIDENCE
     if run.arm != "one-shot-base" and run.baseline.failure:
         context["environment"]["Original failure"] = run.baseline.failure[:350]
     attempt = {
@@ -244,6 +254,7 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
             run.budget,
             run.baseline,
             run.candidate,
+            **({"five_pass": True} if run.five_pass else {}),
         )
     verdict = run.verdict
     progress(
@@ -260,6 +271,8 @@ async def validate_node(run: Run, ctx: WorkflowContext[Run]) -> None:
         maven_passed=verdict.maven_passed,
         validation_stage=verdict.validation_stage,
     )
+    if run.five_pass:
+        run.attempts[-1]["target_trials"] = list(verdict.target_trials)
     if verdict.applied_patch is not None:
         run.candidate = verdict.applied_patch
     if not verdict.validated:
@@ -279,7 +292,10 @@ async def report_node(run: Run, ctx: WorkflowContext[None, Run]) -> None:
 
 
 def _can_propose(run):
-    return run.baseline.status == "reproduced" and not run.baseline.reason
+    return (
+        run.baseline.status == ("not_checked" if run.five_pass else "reproduced")
+        and not run.baseline.reason
+    )
 
 
 def _retry(run):

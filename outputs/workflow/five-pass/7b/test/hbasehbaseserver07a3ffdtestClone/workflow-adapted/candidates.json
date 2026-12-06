@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java Fixed/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n--- Flaky/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\t2025-06-17 14:21:21.121301000 +0600\n+++ Fixed/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\t2025-06-17 14:21:21.143301000 +0600\n@@ -231,7 +231,7 @@\n     monitor.abort(\"abort RPC\");\n     TestParam testParam = new TestParam(\"param1\");\n     monitor.setRPC(\"method1\", new Object[] { testParam }, 0);\n-    MonitoredRPCHandlerImpl clone = monitor.clone();\n+    MonitoredRPCHandlerImpl clone = monitor.clone().clone();\n     assertEquals(clone.getDescription(), monitor.getDescription());\n     assertEquals(clone.getState(), monitor.getState());\n     assertEquals(clone.getStatus(), monitor.getStatus());\n"
+  }
+]

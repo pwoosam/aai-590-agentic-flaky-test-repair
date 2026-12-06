@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n--- a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n+++ b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n@@ -67,7 +67,7 @@ public class UndertowSubsystem31TestCase extends AbstractUndertowSubsystemTestCase {\n     @Test\n     public void testRuntime() throws Exception {\n         setProperty();\n-        KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());\n+        KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml()).setSubsystemXsdPath(getSubsystemXsdPath());\n         KernelServices mainServices = builder.build();\n         testRuntime(mainServices, virtualHostName, flag);\n         testRuntimeOther(mainServices);"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n--- a/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n+++ b/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java\n@@ -70,7 +70,7 @@ public class UndertowSubsystem31TestCase extends AbstractUndertowSubsystemTestCase {\n         KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());\n         KernelServices mainServices = builder.build();\n         testRuntime(mainServices, virtualHostName, flag);\n-        testRuntimeOther(mainServices);\n+        testRuntimeOther(mainServices); // Ensure this method is defined and correct\n         testRuntimeLast(mainServices);\n     }\n }"
+  }
+]

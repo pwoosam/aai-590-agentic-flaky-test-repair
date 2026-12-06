@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n@@ -262,7 +262,7 @@ class TokenHooksTest {\n                 \"value\": 4242\n               ]\n             }\n-          },\n+          },\n           {\n             \"type\": \"com.okta.identity.patch\",\n             \"value\": [\n```"
+  }
+]

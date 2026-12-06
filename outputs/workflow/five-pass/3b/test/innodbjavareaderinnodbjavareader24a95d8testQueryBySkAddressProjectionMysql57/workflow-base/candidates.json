@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -1278,7 +1278,7 @@ public void testQueryBySkAddressProjectionMysql57() {\n     testQueryBySkAddressProjection(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryBySkAddressProjectionMysql80() {\n     testQueryBySkAddressProjection(a -> a.withMysql80());\n   }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -1278,7 +1278,7 @@ public void testQueryBySkAddressProjectionMysql57() {\n     testQueryBySkAddressProjection(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test(expected = NullPointerException.class)\n   public void testQueryBySkAddressProjectionMysql57() {\n     testQueryBySkAddressProjection(a -> a.withMysql57());\n   }"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n@@ -121,7 +121,7 @@ public void test_builder() {\n         .addValueUnsafe(ID2, \"124\")\n         .addValueMap(ImmutableMap.of(ID3, \"201\"))\n         .addTimeSeries(ID4, TIME_SERIES)\n-        .build();\n+        .build(); // Ensure the build method is called\n     assertThat(test.getValuationDate()).isEqualTo(VAL_DATE);\n     assertThat(test.getValues().get(ID1)).isEqualTo(\"123\");\n     assertThat(test.getValues().get(ID2)).isEqualTo(\"124\");\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n@@ -126,7 +126,7 @@ public void test_builder() {\n     assertThat(test.getValuationDate()).isEqualTo(VAL_DATE);\n     assertThat(test.getValues().get(ID1)).isEqualTo(\"123\");\n     assertThat(test.getValues().get(ID2)).isEqualTo(\"124\");\n-    assertThat(test.getIds()).containsExactly(ID1, ID2, ID3);\n+    assertThat(test.getIds()).containsExactly(ID1, ID2, ID3, ID4);\n     assertThat(test.getTimeSeries().get(ID4)).isEqualTo(TIME_SERIES);\n   }"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\t2025-06-16 15:22:21.221021000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java\t2025-06-16 15:22:21.255021000 +0600\n@@ -107,7 +107,7 @@\n     ExtendedMarketData<String> test2 = ExtendedMarketData.of(ID2, VAL2, ImmutableMarketData.of(VAL_DATE, ImmutableMap.of()));\n     coverBeanEquals(test, test2);\n   }\n- \n+\n   @Test\n   public void serialization() {\n     ExtendedMarketData<String> test = ExtendedMarketData.of(ID1, VAL3, BASE_DATA);\n@@ -115,7 +115,7 @@\n   }\n \n   private static ImmutableMarketData baseData() {\n-    Map<MarketDataId<?>, Object> dataMap = ImmutableMap.of(ID1, VAL1, ID2, VAL2);\n+    Map<MarketDataId<?>, Object> dataMap = ImmutableMap.of(ID1, VAL1, ID2, VAL2, ID3, VAL3);\n     Map<ObservableId, LocalDateDoubleTimeSeries> timeSeriesMap = ImmutableMap.of(ID4, TIME_SERIES);\n     return ImmutableMarketData.builder(VAL_DATE).values(dataMap).timeSeries(timeSeriesMap).build();\n   }\n"
+  }
+]

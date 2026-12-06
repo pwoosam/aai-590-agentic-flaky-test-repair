@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n--- Flaky/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\t2025-06-17 14:21:21.120000000 +0600\n+++ Fixed/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\t2025-06-17 14:21:21.140000000 +0600\n@@ -10,6 +10,7 @@\n import static org.junit.jupiter.api.Assertions.assertTrue;\n import static org.junit.jupiter.api.Assertions.fail;\n \n+import java.util.LinkedHashMap;\n import java.util.HashMap;\n import org.junit.jupiter.api.DisplayName;\n import org.junit.jupiter.api.Tag;\n@@ -37,7 +38,7 @@\n     HashMap root = new HashMap();\n     HashMap s1, s2, t1, t2;\n     s1 = root;\n-    s2 = new HashMap();\n+    s2 = new LinkedHashMap();\n     /*\n      * the time to parse grows very quickly SIZE -> time to parse in seconds 25 -> 1 26 -> 2 27 -> 3\n      * 28 -> 8 29 -> 13 30 -> 28 31 -> 52 32 -> 113 33 -> 245 34 -> 500\n"
+  }
+]

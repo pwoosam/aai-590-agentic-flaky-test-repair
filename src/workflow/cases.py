@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from src.training.prepare import OriginalSnapshot, safe_relative
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.=-]{0,299}")
+ARCHIVE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.=+-]{0,299}")
 TEST = re.compile(r"[\w$.]+#[\w$]+", re.ASCII)
 HIDDEN = {
     ".git",
@@ -38,7 +39,7 @@ class Case:
     polluter: str = ""
 
     def __post_init__(self):
-        if not ID.fullmatch(self.case_id) or not ID.fullmatch(self.archive_id):
+        if not ID.fullmatch(self.case_id) or not ARCHIVE_ID.fullmatch(self.archive_id):
             raise ValueError("Unsafe case or archive identifier")
         if (
             not safe_relative(self.module)

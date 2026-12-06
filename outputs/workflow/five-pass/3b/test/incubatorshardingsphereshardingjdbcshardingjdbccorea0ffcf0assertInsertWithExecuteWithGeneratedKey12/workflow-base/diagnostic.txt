@@ -1,0 +1,1 @@
+Hunk diff line expected: @@ -83,7 +83,7 @@ public void assertDeleteWithExecute() throws SQLException {

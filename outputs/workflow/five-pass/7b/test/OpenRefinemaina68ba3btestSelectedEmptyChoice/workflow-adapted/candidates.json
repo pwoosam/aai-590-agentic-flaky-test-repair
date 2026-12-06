@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java Fixed/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n--- Flaky/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\t2025-06-17 14:21:21.120000000 +0600\n+++ Fixed/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\t2025-06-17 14:21:21.140000000 +0600\n@@ -12,6 +12,7 @@\n import com.fasterxml.jackson.databind.JsonMappingException;\n import org.testng.annotations.Test;\n \n+import com.google.common.collect.ImmutableList;\n import com.google.refine.RefineTest;\n import com.google.refine.browsing.Engine;\n import com.google.refine.browsing.facets.ListFacet.ListFacetConfig;\n@@ -120,7 +121,7 @@\n         Facet facet = facetConfig.apply(project);\n         facet.computeChoices(project, engine.getAllFilteredRows());\n         TestUtils.isSerializedTo(facet, selectedEmptyChoiceFacet);\n-        assertEquals(facet.getChoices().get(3).getCount(), 0);\n+        assertEquals(facet.getChoices().get(3).getCount(), ImmutableList.of());\n     }\n \n }\n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem100TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem100TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem100TestCase.java\t2025-06-17 14:21:21.111000000 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem100TestCase.java\t2025-06-17 14:21:21.141000000 +0600\n@@ -33,6 +33,7 @@\n     private final String virtualHostName = \"some-server\";\n     private final int flag = 1;\n \n+    private final String virtualHostName2 = \"some-server2\";\n     @Override\n     protected String getSubsystemXml() throws IOException {\n         return readResource(\"undertow-10.0.xml\");\n@@ -61,7 +62,7 @@\n         testRuntime(mainServices, virtualHostName, flag);\n         testRuntimeOther(mainServices);\n         testRuntimeLast(mainServices);\n-        testRuntime(mainServices, virtualHostName, flag);\n+        testRuntime(mainServices, virtualHostName2, flag);\n     }\n \n     private void testRuntime(KernelServices mainServices, String virtualHostName, int flag) throws Exception {\n"
+  }
+]

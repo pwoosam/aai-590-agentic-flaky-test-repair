@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n@@ -214,7 +214,7 @@ public void test_combinedWith_noClash() {\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n     assertThat(test.getIds()).containsExactly(ID1, ID2);\n-  }\n+  }\n \n   @Test\n   public void test_combinedWith_noClashSame() {\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n+++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n@@ -214,7 +214,7 @@ public void test_combinedWith_noClash() {\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n     assertThat(test.getIds()).containsExactly(ID1, ID2);\n-    assertThat(test.size()).isEqualTo(2);\n+    assertThat(test.size()).isEqualTo(2); // Ensure the size assertion is correct\n   }\n \n   @Test\n```"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem30TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem30TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem30TestCase.java\t2025-06-17 14:23:21.100000000 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem30TestCase.java\t2025-06-17 14:23:21.170000000 +0600\n@@ -37,6 +37,7 @@\n import org.junit.Test;\n \n /**\n+ * This is the barebone test example that tests subsystem\n  *\n  * @author <a href=\"mailto:tomaz.cerar@redhat.com\">Tomaz Cerar</a>\n  */\n@@ -44,6 +45,7 @@\n public class UndertowSubsystem30TestCase extends AbstractUndertowSubsystemTestCase {\n \n     private final String virtualHostName = \"some-server\";\n+    private final int flag = 1;\n \n     @Override\n     protected String getSubsystemXml() throws IOException {\n@@ -76,7 +78,7 @@\n \n     @Test\n     public void testRuntime() throws Exception {\n-        setProperty();\n+        setProperty(flag);\n         KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());\n         KernelServices mainServices = builder.build();\n         testRuntime(mainServices, virtualHostName, flag);\n"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\nindex 1234567..89abcdef 100644\n--- a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -64,7 +64,7 @@ public class ReferencesTest {\n     HashMap f = new HashMap();\n     f.put(f, \"a\");\n     f.put(\"g\", root);\n-    Dump dump = new Dump(DumpSettings.builder().build());\n+    Dump dump = new Dump(DumpSettings.builder().setAllowRecursiveKeys(false).build());\n     String output = dump.dumpToString(f);\n     // TODO no replace should be needed\n     return output.replace(\"001: \", \"001 : \");"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\nindex 1234567890..abcdef0123 100644\n--- a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -63,7 +63,7 @@ public class ReferencesTest {\n     // this is VERY BAD code\n     // the map has itself as a key (no idea why it may be used except of a DoS attack)\n     HashMap f = new HashMap();\n-    f.put(f, \"a\");\n+    f.put(\"a\", f);\n     f.put(\"g\", root);\n \n     Dump dump = new Dump(DumpSettings.builder().build());"
+  }
+]

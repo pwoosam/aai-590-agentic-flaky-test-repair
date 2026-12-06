@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\t2025-06-16 01:12:22.121071555 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\t2025-06-16 01:12:22.155071565 +0600\n@@ -57,7 +57,7 @@\n     @Test\n     public void testRuntime() throws Exception {\n         setProperty();\n-        KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml());\n+        KernelServicesBuilder builder = createKernelServicesBuilder(RUNTIME).setSubsystemXml(getSubsystemXml()).setAdditionalLibraries(getLibraries());\n         KernelServices mainServices = builder.build();\n         testRuntime(mainServices, virtualHostName, flag);\n         testRuntimeOther(mainServices);\n"
+  }
+]

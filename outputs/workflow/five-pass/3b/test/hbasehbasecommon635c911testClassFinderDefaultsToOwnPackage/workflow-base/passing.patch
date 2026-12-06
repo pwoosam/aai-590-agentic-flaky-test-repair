@@ -1,0 +1,13 @@
+diff --git a/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java b/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java
+index 1234567..89abcdef 100644
+--- a/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java
++++ b/hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java
+@@ -295,7 +295,7 @@ public class ClassFinder {
+     Set<Class<?>> pkgClasses = allClassesFinder.findClasses(
+         ClassFinder.class.getPackage().getName(), false);
+     Set<Class<?>> defaultClasses = allClassesFinder.findClasses(false);
+-    assertArrayEquals(pkgClasses.toArray(), defaultClasses.toArray());
++    assertEquals(pkgClasses.size(), defaultClasses.size());
+   }
+ 
+   private static class FileAndPath {

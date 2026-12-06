@@ -1,0 +1,12 @@
+diff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java
+--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java
++++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java
+@@ -150,7 +150,7 @@ public void anyGetterSetter() throws Exception {
+     String json = "{\"A\":1,\"B\":true}";
+     AnyGetterSetter value = OBJECT_MAPPER.readValue(json, AnyGetterSetter.class);
+     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);
+-  }
++  }
+ 
+   @Test
+   public void anyGetterInBuilderSetter() throws Exception {

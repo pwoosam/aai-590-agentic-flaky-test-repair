@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\n--- Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -88,7 +88,7 @@\n         assertResultSet(3, 2, \"encryptValue\", \"assistedEncryptValue\");\n     }\n     \n-    @Test\n+    @Test(timeout = 5000)\n     public void assertDeleteWithExecute() throws SQLException {\n         try (PreparedStatement statement = getEncryptConnection().prepareStatement(DELETE_SQL)) {\n             statement.execute();\n"
+  }
+]

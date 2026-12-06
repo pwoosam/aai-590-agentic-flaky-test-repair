@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -746,7 +746,7 @@ public void testQueryBySkDeptnoLevelNameMysql57() {\n     testQueryBySkDeptnoLevelName(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryBySkDeptnoLevelNameMysql57() {\n     testQueryBySkDeptnoLevelName(a -> a.withMysql57());\n   }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\nindex 1234567890..abcdef0123 100644\n--- a/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n+++ b/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n@@ -746,7 +746,7 @@ public void testQueryBySkDeptnoLevelNameMysql57() {\n     testQueryBySkDeptnoLevelName(a -> a.withMysql57());\n   }\n \n-  @Test\n+  @Test\n   public void testQueryBySkDeptnoLevelNameMysql80() {\n     testQueryBySkDeptnoLevelName(a -> a.withMysql80());\n   }"
+  }
+]

@@ -24,11 +24,13 @@ from .experiment import (
     summarize,
     write_json,
 )
-from .graph import ARMS, Run, recipe_for, run_case
+from .graph import ARMS, FIVE_PASS_ARMS, Run, recipe_for, run_case
 from .maven import (
     CANDIDATE_FORMAT_POLICY,
+    FIVE_PASS_PROTOCOL,
     IMAGE,
     MAVEN_COMPATIBILITY_POLICY,
+    POST_PATCH_TRIALS,
     REPRODUCTION_POLICY,
     STUDY_IMAGES,
     Budget,
@@ -52,6 +54,7 @@ from .providers import (
     ProviderFailure,
     Qwen,
     Replay,
+    SENSITIVE_TEXT,
     coordinate,
 )
 from .training_audit import audit
@@ -82,14 +85,36 @@ def live_setup():
 def configure(args):
     generator = getattr(args, "copilot_generator", None)
     checkpoint = getattr(args, "qwen_checkpoint", "3b")
-    if checkpoint == "7b" and (
-        args.split != "validation"
+    five_pass = getattr(args, "protocol", None) == FIVE_PASS_PROTOCOL
+    if five_pass and (
+        args.split != "test"
         or args.profile != "benchmark"
         or args.replay
         or generator
         or args.jobs != 1
-        or not getattr(args, "case", None)
-        or getattr(args, "frozen", None)
+        or getattr(args, "case", None)
+        or getattr(args, "image", None)
+        or not getattr(args, "source_review", None)
+        or args.trigger_trials is not None
+        or args.control_trials is not None
+    ):
+        raise ValueError(
+            "Five-pass requires the complete frozen test split, a source review, live Qwen, and jobs 1; trial counts and images are fixed"
+        )
+    if not five_pass and getattr(args, "source_review", None):
+        raise ValueError("--source-review is only supported by the five-pass protocol")
+    if (
+        checkpoint == "7b"
+        and not five_pass
+        and (
+            args.split != "validation"
+            or args.profile != "benchmark"
+            or args.replay
+            or generator
+            or args.jobs != 1
+            or not getattr(args, "case", None)
+            or getattr(args, "frozen", None)
+        )
     ):
         raise ValueError(
             "Qwen 7B requires an explicit validation pilot cohort, benchmark profile, and jobs 1"
@@ -150,7 +175,11 @@ def configure(args):
     live = None if args.replay or generator else live_setup()
     return {
         "profile": args.profile,
-        "budget": asdict(budget),
+        "budget": (
+            {"attempts": budget.attempts, "timeout": budget.timeout}
+            if five_pass
+            else asdict(budget)
+        ),
         "coordinator": args.coordinator,
         "models": {key: live[key] for key in MODEL_SETTINGS} if live else None,
         **({"qwen_timeout_seconds": QWEN_TIMEOUT_SECONDS} if live else {}),
@@ -163,7 +192,7 @@ def configure(args):
                     "revision": QWEN_CHECKPOINTS[checkpoint][1],
                 }
             }
-            if checkpoint != "3b"
+            if checkpoint != "3b" or five_pass
             else {}
         ),
         **(
@@ -178,13 +207,21 @@ def configure(args):
         **({"save_candidates": True} if save_candidates else {}),
         "maven_images": args.image or "per_case_java_version",
         "maven_compatibility_policy": MAVEN_COMPATIBILITY_POLICY,
-        "regression_scope": args.regression_scope,
+        "regression_scope": "none" if five_pass else args.regression_scope,
         "patch_line_endings": "match_source",
         "candidate_format_policy": CANDIDATE_FORMAT_POLICY,
         "diff_prompt_policy": DIFF_PROMPT_POLICY,
         "user_prompt_char_limit": USER_PROMPT_CHAR_LIMIT,
-        "reproduction_policy": REPRODUCTION_POLICY,
-        "assertion_policy": "purpose_v1",
+        "reproduction_policy": "not_checked" if five_pass else REPRODUCTION_POLICY,
+        "assertion_policy": "not_checked" if five_pass else "purpose_v1",
+        **(
+            {
+                "evaluation_protocol": FIVE_PASS_PROTOCOL,
+                "post_patch_trials": POST_PATCH_TRIALS,
+            }
+            if five_pass
+            else {}
+        ),
         "jobs": args.jobs,
     }, live
 
@@ -270,15 +307,24 @@ def save_row(output, result):
 async def execute(args):
     settings, live = configure(args)
     checkpoint = settings.get("qwen_checkpoint", {}).get("family", "3b")
+    five_pass = settings.get("evaluation_protocol") == FIVE_PASS_PROTOCOL
     rows = case_rows(args)
-    arms = args.arm or (["workflow-base"] if args.profile == "smoke" else list(ARMS))
+    arms = (
+        list(FIVE_PASS_ARMS)
+        if five_pass
+        else (
+            args.arm or (["workflow-base"] if args.profile == "smoke" else list(ARMS))
+        )
+    )
     if args.split == "test":
         if args.case:
             raise ValueError("Held-out case IDs are determined by the frozen protocol")
         frozen = json.loads(args.frozen.read_text(encoding="utf-8"))
         if (
             frozen["settings"] != settings
-            or frozen["experiment_version"] != 1
+            or frozen["experiment_version"] != (2 if five_pass else 1)
+            or (five_pass and frozen.get("arms") != arms)
+            or (five_pass and frozen.get("cohort_source") != "full_test_split")
             or frozen["case_manifest"] != fingerprint(load_cases(args.cases))
         ):
             raise ValueError(
@@ -291,6 +337,37 @@ async def execute(args):
         )
         if len(rows) != len(order):
             raise ValueError("Frozen cohort is not fully available")
+        if five_pass and set(order) != {
+            row["case_id"] for row in load_cases(args.cases) if row["split"] == "test"
+        }:
+            raise ValueError("Five-pass requires all test cases")
+    blocked = {}
+    if five_pass:
+        from src.holdout_local import Study
+
+        review_path = args.source_review.resolve()
+        if review_path.parent.name != "review" or review_path.suffix != ".json":
+            raise ValueError("Expected a notebook source-review packet under review/")
+        study = Study(
+            ROOT, ROOT, review_path.parent.parent, live["QWEN_ADAPTER_SHA256"]
+        )
+        if (
+            args.cases.resolve() != study.cases
+            or args.archives.resolve() != study.archives
+        ):
+            raise ValueError(
+                "Five-pass uses the reviewed repository-local case and archive paths"
+            )
+        reviewed_ids = [row["case_id"] for row in rows]
+        review_sha = study.require_review(
+            review_path.stem, reviewed_ids, five_pass=True
+        )
+        packet = json.loads(review_path.read_text(encoding="utf-8"))
+        blocked = {
+            entry["case_id"]: entry.get("flags") or [entry["unavailable"]]
+            for entry in packet["cases"]
+            if entry.get("flags") or entry.get("unavailable")
+        }
     if live and args.profile == "benchmark":
         await verify_live_models(live, checkpoint=checkpoint)
     manifest = {
@@ -306,7 +383,9 @@ async def execute(args):
     }
     if args.split != "fixture":
         manifest["case_manifest"] = fingerprint(load_cases(args.cases))
-    args.output.mkdir(parents=True, exist_ok=True)
+    if five_pass:
+        manifest["source_review_sha256"] = review_sha
+    args.output.mkdir(parents=True, exist_ok=True, mode=0o700 if five_pass else 0o777)
     manifest_path = args.output / "batch.json"
     runs_path = args.output / "runs.jsonl"
     if manifest_path.exists():
@@ -324,6 +403,30 @@ async def execute(args):
         completed = {(row["case_id"], row["arm"]) for row in prior}
         if len(completed) != len(prior):
             raise ValueError("Existing batch has duplicate records")
+        if five_pass:
+            expected = [(row["case_id"], arm) for row in rows for arm in arms]
+            actual = [(row["case_id"], row["arm"]) for row in prior]
+            projects = {row["case_id"]: row["project"] for row in rows}
+            valid_rows = all(
+                row["split"] == args.split
+                and row["provider_mode"] == "live"
+                and row["project_id"] == projects.get(row["case_id"])
+                for row in prior
+            )
+            if (
+                actual != expected[: len(actual)]
+                or len(actual) % len(arms)
+                or not valid_rows
+            ):
+                raise ValueError(
+                    "Cannot resume five-pass: ledger must be a complete-case prefix"
+                )
+    if five_pass and any(
+        (directory.parent.name, directory.name) not in completed
+        for directory in args.output.glob("*/*")
+        if directory.is_dir()
+    ):
+        raise ValueError("Cannot resume five-pass: unrecorded case artifacts")
     budget = Budget(**settings["budget"])
     progress(
         "batch",
@@ -338,6 +441,31 @@ async def execute(args):
         case_id = row["case_id"]
         if all((row["case_id"], arm) in completed for arm in arms):
             progress(case_id, "Skipping already recorded arms")
+            return
+        if case_id in blocked:
+            for arm in arms:
+                save_row(
+                    args.output,
+                    {
+                        "case_id": case_id,
+                        "project_id": row["project"],
+                        "category": row.get("category"),
+                        "split": args.split,
+                        "arm": arm,
+                        "provider_mode": "live",
+                        "reproduced_status": "not_checked",
+                        "attempt_count": 0,
+                        "retry_count": 0,
+                        "retry_counts_by_category": {},
+                        "rejection_reason": "source_review_blocked",
+                        "stop_reason": "source_review_blocked",
+                        "source_review_flags": blocked[case_id],
+                        "validated": None,
+                        "maven_passed": False,
+                        "wall_clock_seconds": 0,
+                        "attempts": [],
+                    },
+                )
             return
         progress(case_id, "Staging original source and Maven dependencies")
         with tempfile.TemporaryDirectory(prefix="reproflake-study-") as workdir:
@@ -369,7 +497,9 @@ async def execute(args):
                                 "split": args.split,
                                 "arm": arm,
                                 "provider_mode": manifest["provider_mode"],
-                                "reproduced_status": "inconclusive",
+                                "reproduced_status": (
+                                    "not_checked" if five_pass else "inconclusive"
+                                ),
                                 "attempt_count": 0,
                                 "retry_count": 0,
                                 "retry_counts_by_category": {},
@@ -431,7 +561,10 @@ async def execute(args):
                     route=route if arm != "one-shot-base" else "",
                     staging_seconds=staging_seconds
                     + (route_seconds if arm != "one-shot-base" else 0),
-                    candidate_history=() if settings.get("save_candidates") else None,
+                    candidate_history=(
+                        () if five_pass or settings.get("save_candidates") else None
+                    ),
+                    five_pass=five_pass,
                 )
                 if baseline is not None:
                     run.use_prior_baseline, run.baseline, run.baseline_seconds = (
@@ -449,15 +582,24 @@ async def execute(args):
                     write_json(
                         artifact / "candidates.json",
                         [
-                            {"attempt": index, "text": text}
+                            (
+                                {"attempt": index, "withheld": "sensitive_text"}
+                                if five_pass and SENSITIVE_TEXT.search(text)
+                                else {"attempt": index, "text": text}
+                            )
                             for index, text in run.candidate_history
                         ],
                     )
                 if run.verdict and run.verdict.validated:
                     artifact.mkdir(parents=True, exist_ok=True)
-                    (artifact / "repair.patch").write_bytes(
-                        run.candidate.encode("utf-8")
-                    )
+                    if not five_pass or not SENSITIVE_TEXT.search(run.candidate):
+                        patch_name = "passing.patch" if five_pass else "repair.patch"
+                        (artifact / patch_name).write_bytes(
+                            run.candidate.encode("utf-8")
+                        )
+                    if five_pass:
+                        save_row(args.output, run.record())
+                        continue
                     (artifact / "pr.md").write_text(
                         f"# Repair {case.test_name}\n\n"
                         f"Run mode: {run.provider.mode}. Recipe: {run.recipe}. "
@@ -469,6 +611,10 @@ async def execute(args):
                     diagnostic = (
                         run.verdict.diagnostic if run.verdict else run.baseline.failure
                     )
+                    if five_pass and SENSITIVE_TEXT.search(diagnostic):
+                        diagnostic = (
+                            "Diagnostic withheld because it may contain sensitive text."
+                        )
                     (artifact / "diagnostic.txt").write_text(
                         diagnostic, encoding="utf-8"
                     )
@@ -490,6 +636,56 @@ async def execute(args):
 
 
 def freeze(args):
+    if getattr(args, "protocol", None) == FIVE_PASS_PROTOCOL:
+        if (
+            args.validation is not None
+            or args.training_audit is not None
+            or args.limit is not None
+        ):
+            raise ValueError(
+                "Five-pass freezes the full test split without validation or a subset"
+            )
+        if args.output.exists():
+            raise ValueError("Refusing to overwrite an existing protocol")
+        settings, _ = configure(
+            argparse.Namespace(
+                **vars(args),
+                split="test",
+                profile="benchmark",
+                replay=None,
+                arm=None,
+                case=None,
+                jobs=1,
+                allow_public_source=True,
+                coordinator=COORDINATOR,
+                trigger_trials=None,
+                control_trials=None,
+                regression_scope="module",
+                image=None,
+                frozen=args.output,
+                source_review=args.output.parent / "review/test.json",
+            )
+        )
+        rows = load_cases(args.cases)
+        test = [row for row in rows if row["split"] == "test"]
+        if not test:
+            raise ValueError("No test cases to freeze")
+        write_json(
+            args.output,
+            {
+                "experiment_version": 2,
+                "settings": settings,
+                "seed": args.seed,
+                "case_manifest": fingerprint(rows),
+                "case_ids": select_cohort(test, len(test), args.seed),
+                "population_size": len(test),
+                "arms": list(FIVE_PASS_ARMS),
+                "cohort_source": "full_test_split",
+            },
+        )
+        return
+    if args.validation is None:
+        raise ValueError("--validation is required for the reproduction-based protocol")
     val = json.loads((args.validation / "batch.json").read_text(encoding="utf-8"))
     if (
         val["split"] != "validation"
@@ -501,10 +697,15 @@ def freeze(args):
     if val.get("case_manifest") != fingerprint(rows):
         raise ValueError("Validation batch used a different case manifest")
     expected = {row["case_id"] for row in rows if row["split"] == "validation"}
-    if set(val["case_ids"]) != expected or set(val["arms"]) != set(ARMS):
+    arms = ARMS
+    if (
+        len(val["case_ids"]) != len(expected)
+        or set(val["case_ids"]) != expected
+        or val["arms"] != list(arms)
+    ):
         raise ValueError("Freeze requires all validation cases and all arms")
     records = jsonl(args.validation / "runs.jsonl")
-    complete_rows(records, val["case_ids"], ARMS)
+    complete_rows(records, val["case_ids"], arms)
     if any(
         record["split"] != "validation" or record["provider_mode"] != "live"
         for record in records
@@ -512,9 +713,13 @@ def freeze(args):
         raise ValueError("Validation records include the wrong split or provider mode")
     if not all(
         any(row["arm"] == arm and row["attempt_count"] for row in records)
-        for arm in ARMS
+        for arm in arms
     ):
         raise ValueError("Require observed model proposals from all arms before freeze")
+    if args.training_audit is None:
+        raise ValueError(
+            "--training-audit is required for the reproduction-based protocol"
+        )
     audit = json.loads(args.training_audit.read_text(encoding="utf-8"))
     if (
         val["settings"].get("qwen_checkpoint") is not None
@@ -566,6 +771,16 @@ def main():
     )
     run.add_argument("--profile", choices=("smoke", "benchmark"), default="smoke")
     run.add_argument(
+        "--protocol",
+        choices=(FIVE_PASS_PROTOCOL,),
+        help="Opt in to the paired five-pass protocol",
+    )
+    run.add_argument(
+        "--source-review",
+        type=Path,
+        help="Local original-source review packet for five-pass",
+    )
+    run.add_argument(
         "--cases", type=Path, default=Path("data/reproflake/workflow_cases.csv")
     )
     run.add_argument("--archives", type=Path, default=Path("data/reproflake/archives"))
@@ -614,8 +829,13 @@ def main():
     )
     frozen = commands.add_parser("freeze")
     frozen.add_argument("--cases", type=Path, required=True)
-    frozen.add_argument("--validation", type=Path, required=True)
-    frozen.add_argument("--training-audit", type=Path, required=True)
+    frozen.add_argument("--validation", type=Path)
+    frozen.add_argument("--training-audit", type=Path)
+    frozen.add_argument("--protocol", choices=(FIVE_PASS_PROTOCOL,))
+    frozen.add_argument("--qwen-checkpoint", choices=QWEN_CHECKPOINTS, default="3b")
+    frozen.add_argument("--attempts", type=int)
+    frozen.add_argument("--timeout", type=int)
+    frozen.add_argument("--qwen-max-tokens", type=int, default=QWEN_MAX_TOKENS)
     frozen.add_argument("--limit", type=int)
     frozen.add_argument("--seed", type=int, default=590)
     frozen.add_argument("--output", type=Path, required=True)

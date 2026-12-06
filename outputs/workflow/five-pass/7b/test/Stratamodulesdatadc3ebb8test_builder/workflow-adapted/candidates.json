@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.120000000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-17 14:21:21.140000000 +0600\n@@ -120,7 +120,7 @@\n         .addValueUnsafe(ID2, \"124\")\n         .addValueMap(ImmutableMap.of(ID3, \"201\"))\n         .addTimeSeries(ID4, TIME_SERIES)\n-        .build();\n+        .build().toBuilder().build();\n     assertThat(test.getValuationDate()).isEqualTo(VAL_DATE);\n     assertThat(test.getValues().get(ID1)).isEqualTo(\"123\");\n     assertThat(test.getValues().get(ID2)).isEqualTo(\"124\");\n"
+  }
+]

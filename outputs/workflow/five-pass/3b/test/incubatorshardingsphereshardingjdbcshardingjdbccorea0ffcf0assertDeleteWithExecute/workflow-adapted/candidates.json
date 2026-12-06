@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java\n--- Flaky/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java\t2025-06-16 14:02:02.211611000 +0600\n+++ Fixed/sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java\t2025-06-16 14:02:02.271611000 +0600\n@@ -84,7 +84,7 @@\n         try (Statement statement = getEncryptConnection().createStatement()) {\n             statement.execute(DELETE_SQL);\n         }\n-        assertResultSet(1, 5, \"encryptValue\", \"b\");\n+        assertResultSet(1, 4, \"encryptValue\", \"b\");\n     }\n     \n     @Test\n"
+  }
+]

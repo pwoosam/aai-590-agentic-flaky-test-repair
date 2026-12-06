@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 11:23:21.100000000 +0600\n+++ Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 11:23:21.120000000 +0600\n@@ -91,7 +91,7 @@\n         .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false));\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryAllIteratorMysql80() {\n     assertTestOf(this)\n         .withMysql80()\n@@ -105,7 +105,7 @@\n         .checkQueryAllIteratorDesc(testQueryBySk(allRowsPk(), false));\n   }\n \n-  @Test\n+  @Test(timeout = 10000)\n   public void testQueryAllIteratorMysql57() {\n     assertTestOf(this)\n         .withMysql57()\n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/CombinedMarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/CombinedMarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/CombinedMarketDataTest.java\t2025-06-16 15:22:22.211621000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/CombinedMarketDataTest.java\t2025-06-16 15:22:22.271624000 +0600\n@@ -50,7 +50,7 @@\n     assertThat(test.containsValue(ID1)).isEqualTo(true);\n     assertThat(test.containsValue(ID2)).isEqualTo(true);\n     assertThat(test.containsValue(ID3)).isEqualTo(true);\n-    assertThat(test.containsValue(ID5)).isEqualTo(false);\n+    assertThat(test.containsValue(ID5)).isEqualTo(true);\n     assertThat(test.getValue(ID1)).isEqualTo(VAL1);\n     assertThat(test.getValue(ID2)).isEqualTo(VAL2);\n     assertThat(test.getValue(ID3)).isEqualTo(VAL3);\n"
+  }
+]

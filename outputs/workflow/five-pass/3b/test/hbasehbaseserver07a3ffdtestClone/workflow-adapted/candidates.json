@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java Fixed/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n--- Flaky/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -260,7 +260,7 @@\n     assertNotEquals(clone.toString(), monitor.toString());\n     assertNotEquals(clone.getRPCQueueTime(), monitor.getRPCQueueTime());\n     assertNotEquals(clone.toMap(), monitor.toMap());\n-    assertNotEquals(clone.toJSON(), monitor.toJSON());\n+    assertEquals(clone.toJSON(), monitor.toJSON());\n   }\n \n   private class TestParam {\n"
+  }
+]

@@ -1,0 +1,3379 @@
+{
+  "archives": {
+    "ARIES-1580": "f07e9699fa60824536d63f76c840f01e35dea1e3072ade06e810c95575b4de57",
+    "FluentJPA=.=4faabd6": "bd6fcdd2e4b13d4c24726b56ad82e26ab5899f12d1380472f2a4055774c532ae",
+    "HADOOP-10394": "243318972e96bfd606015e76b9a8089e161f910f6a16e8560f03c478c9485277",
+    "HADOOP-12181": "b41fc074d2bb410443825006893330ab2cdabcd43e21affa3a734c84d0c62c00",
+    "HADOOP-12588": "4ba90091855c8d9257fdd1c19dc6e544360fcda589f8cd773ce793255bab2e33",
+    "HBASE-27051": "42bb5a19f017e9afd73fd5053f7986fd5fd6dc6d5eca0a9291df26737d4cef40",
+    "HBASE-27193": "78cb43c124ecd9462c93f3f58aee727c844507d6f15e7f15b2fbe57d7dc23208",
+    "HDFS-10281": "1b6c7c6c6af28b340ae46a76f4a5ddf73c6fe29e198f7f1f169b9c3a35bb63b7",
+    "HDFS-11682": "eed629eb999643c580cfac14729b68a469e531fa29381a9f3893bcdfc77fef96",
+    "HDFS-15702": "0bb85188d8dad3a332184118e53bc0332a642b84ab1cb09dc3aff2244804583b",
+    "HDFS-15904": "b0d4875799cadb450baa1f618c7cd0a3fb642442b77c8fdcd7e23f65c3c35d9d",
+    "OOZIE-3683": "5f653f6d278cdd8581dbca774fdaea4de8e6e95a447bd436e5993a1f8eb6c7a3",
+    "OOZIE-3685": "1f2df56902bdad7000e04c62456044c70f05fb7fa76c4774972ccdd328171e73",
+    "OOZIE-3686": "c04f9ab6033da43117ab877667de9b265b753dd55e0b2e064e86f7e71c6df5a5",
+    "OpenRefine=main=a195e4e": "811b1f20c993e293e909edf5fe0958fb05c0fafb29465d15a156a2e0744813d6",
+    "OpenRefine=main=a68ba3b": "d3659b3b33ebe47b33e8287b5b741840bb363ac72293130e72738c9083aac4d9",
+    "Strata=modules+data=50114f2": "83f06ec87fe24e01916b56a04a62067925a76d3f5978e1f6d77a4473b6c8d5fb",
+    "Strata=modules+data=dc3ebb8": "f8b6e94b75d3a007be046196b2a65ce1d2be1d8946608fd25593a95d4433e132",
+    "YARN-1268": "b204852a89682a0ae87825151b2e999f6339ead4c50508e04edd9ce5d8c65da2",
+    "YARN-9405": "4e63e1db97201f3450a1cd00670974916877eb6a00d92b2df3f51ef9b7aec4c6",
+    "YARN-9551": "6bb662477e909d7cd79996bd7d2bfd46211d6cb675cbb66c4084a5a76473069f",
+    "YARN-9768": "03d422de4d4214b07a0347adb221aac4359b25961dcb8c369fce501b45d0a4e5",
+    "blade=blade-core=aa32ce9": "588a46408ff61d96266fabf58b50a3d7462eb7ecaed90cd6e826e6891bfe8049",
+    "blade=blade-core=e925dea": "d62644c9229b1d10d82c2f989fa6a499beb4a7e13d618dbb57ab18504e49666c",
+    "fury=fury-core=68ca4bf": "7cb85d30d72ae273b3da1fd2663d427bd51c8cb8c29613e918e978341d94b9e4",
+    "hadoop=hadoop-mapreduce-project+hadoop-mapreduce-client+hadoop-mapreduce-client-core=5b215f2": "a97dbf83350a50b83a4220bbccdd6252b3111c121291534eae2b7894a292e81f",
+    "hadoopbb6": "380794126aac3f8f5955cf6b2563e189a01d89a4d7c097fe4aef9462a6e41c3a",
+    "hbase=hbase-common=635c911": "08f9172f8986cf15bb3c819eb83b0d727919034f0b0e4219bab2ea4143d59eb4",
+    "hbase=hbase-server=07a3ffd": "cb203acb0fd3d9b264bb709aa474d34ff5cacfc5c69ebc8c117ebb44aa94f590",
+    "immutables=value-fixture=b21e6bb": "227c4a3eeae8d38908b72ca16a4abc610b050b3911b01ad7ef9b975851c5e7dc",
+    "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0": "792cc3bfa4c5e0b608a4f05ebc44a83b1210fe970fca49a8089f5ce32fc525cc",
+    "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=d517e5e": "2d01d7e93c6eb14d40ed51c9617e66d72f933bbd0dc43367ef72ea43c29fd836",
+    "incubator-shardingsphere=sharding-orchestration+sharding-orchestration-core=fcd7940": "c2e9214e08286af4ce500303dad8c3f6e14441234faec5abf4dd578776b23821",
+    "innodb-java-reader=innodb-java-reader=24a95d8": "d7eeea2e98389a778190bf2e3602ed2a920660ba90b472b6ed5d3b1025183a37",
+    "jackson-dataformats-binary=protobuf=0eeb08c": "6b0cc9e121901242adcc9f9633c3ed4bb80d92b70b595b793549aeda3631b0f9",
+    "jetcache=jetcache-test=953f622": "71f1f325fedd1108e76fe13428538532130a61c7e6d6928c1a49d818c83e6279",
+    "jetcache=jetcache-test=995e70a": "6b78943e81c336a129347a34fc52e4605d485baeb15aa8f0419f8a0d826feff8",
+    "jmeter-maven-plugin=.=cd921de": "a67bce0d394d4e0d5f4081d4c56afc92e980f8e679416207663782d51a1524ad",
+    "languagetool=languagetool-language-modules+de=ebfcdc2": "65de663d78e3184fe5b444061ad08ee0b1dba6d2ef1f3fe177598067ddff9d03",
+    "okta-hooks-sdk-java=hooks=8bf25c8": "5f234e848462a484230e4396c83ae9ebc92337e6a8c5647b81404200895d9f13",
+    "okta-hooks-sdk-java=hooks=9187787": "f457604bb99499e966815aa0ab001833815d703272f725dd5f7fe81804bd8bf6",
+    "snakeyaml-engine=.=9d2bca8": "50d0f3746745761a4de6be3a810442749419ac888ece406490a11b83684fca2e",
+    "tribuo=tests=b409ba0": "89f7d1228420e1d3f100760d01671d64b4b7c92d56c3f43359c50b4f27780659",
+    "wikidatatoolkitwdtkutil10f9711": "62403d75ca19656744641e5ccc244d67ac34db86df0d0460c7a5f2caa34034c9",
+    "wildfly=undertow=d2ec064": "d62ed12b8a881b9fc43487245a5c2a86f5448b52c620b33a78c80449c4724cc4",
+    "wildflynaming3a83b7b": "09b736ad0b4310faefcd45b6cef41d033f4e9e60213b0c6c8d8d3c474d55e0ee"
+  },
+  "case_ids": [
+    "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForShardingRuleWithAuthenticationAndIsOverwrite",
+    "HADOOP-10394_testDoFilterAuthenticationWithDomainPath",
+    "jmetermavenplugincd921decreateConfigFromResourceFile",
+    "wikidatatoolkitwdtkutil10f9712",
+    "wildflynaming3a83b7b3",
+    "furyfurycore68ca4bftestTraverseExpression",
+    "immutablesvaluefixtureb21e6bbanyGetterSetter",
+    "FluentJPA4faabd6test1",
+    "OOZIE-3686",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleBinary",
+    "ARIES-1580",
+    "hbasehbasecommon635c911testClassFinderDefaultsToOwnPackage",
+    "Stratamodulesdatadc3ebb8test_combinedWith_noClashSame",
+    "languagetoollanguagetoollanguagemodulesdeebfcdc2testExpansion",
+    "tribuotestsb409ba0loaderCanReconstructSavedMultiLabel",
+    "oktahookssdkjavahooks9187787linkUserTest",
+    "bladebladecoreaa32ce9testAddRoute",
+    "OpenRefinemaina68ba3btestSelectedEmptyChoice",
+    "snakeyamlengine9d2bca8parseManyAliasesForCollections",
+    "jetcachejetcachetest953f622test13",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql56",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecute11",
+    "YARN-9551",
+    "wikidatatoolkitwdtkutil10f9711",
+    "wildflynaming3a83b7b19",
+    "immutablesvaluefixtureb21e6bbroundtrip353",
+    "OOZIE-3683",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestReadPointInt",
+    "HBASE-27193",
+    "Stratamodulesdata50114f2of_override",
+    "tribuotestsb409ba0savesMultipleRegression",
+    "oktahookssdkjavahooks9187787updateUserProfile",
+    "bladebladecoreaa32ce9testRouteMatcher",
+    "OpenRefinemaina195e4etestGuessTypes",
+    "snakeyamlengine9d2bca8loadRecursiveMap2",
+    "jetcachejetcachetest953f622test14",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql57",
+    "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForShardingRuleWithAuthenticationAndIsNotOverwriteAndConfigurationIsNotExisted",
+    "HADOOP-10394_testDoFilterAuthenticationWithInvalidToken",
+    "wildflynaming3a83b7b7",
+    "immutablesvaluefixtureb21e6bbmodifiableImmutableCollections",
+    "OOZIE-3685",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestPointArrayPacked",
+    "hbasehbaseserver07a3ffdtestClone",
+    "Stratamodulesdatadc3ebb8of_addition",
+    "tribuotestsb409ba0loaderCanReconstructSavedMultipleRegression",
+    "oktahookssdkjavahooks8bf25c8tokenExpiration",
+    "bladebladecoreaa32ce9testAddMultiParameter",
+    "OpenRefinemaina195e4ereconTest",
+    "snakeyamlengine9d2bca8referencesWithRecursiveKeysNotAllowedByDefault",
+    "jetcachejetcachetest995e70atest",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress80",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertDeleteWithExecute1",
+    "HDFS-15904",
+    "wildflynaming3a83b7b10",
+    "immutablesvaluefixtureb21e6bbkeywordNames",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestWritePointInt",
+    "HBASE-27051",
+    "Stratamodulesdatadc3ebb8test_builder",
+    "tribuotestsb409ba0savesMultiLabel",
+    "oktahookssdkjavahooks8bf25c8updateProfile",
+    "bladebladecoree925deatestAddStatics",
+    "OpenRefinemaina68ba3bserializeListFacet",
+    "snakeyamlengine9d2bca8dumpToStringTwice",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel56",
+    "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForMasterSlaveRuleWithAuthenticationAndIsOverwrite",
+    "HADOOP-10394_testDoFilterAuthentication",
+    "wildflynaming3a83b7b17",
+    "immutablesvaluefixtureb21e6bbjacksonMetaAnnotated",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleShort",
+    "Stratamodulesdata50114f2of_addition",
+    "oktahookssdkjavahooks8bf25c8complexAddRemove",
+    "bladebladecoreaa32ce9testCreateRouteBuilder",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql57",
+    "incubatorshardingsphereshardingjdbcshardingjdbccored517e5eassertGetDatabaseProductName",
+    "YARN-9405",
+    "wildflyundertowd2ec064testRuntime9",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestStringArrayWithName",
+    "Stratamodulesdatadc3ebb8test_combination",
+    "oktahookssdkjavahooks8bf25c8replaceComplex",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql57",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecuteWithGeneratedKey10",
+    "HADOOP-12181",
+    "wildflynaming3a83b7b14",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongTwoByteUTF8",
+    "Stratamodulesdatadc3ebb8test_combinedWith_noClash",
+    "oktahookssdkjavahooks8bf25c8removeClaims",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql80",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertDeleteWithExecute",
+    "HDFS-15702",
+    "wildflyundertowd2ec064testRuntime7",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongAscii",
+    "Stratamodulesdatadc3ebb8of_override",
+    "oktahookssdkjavahooks8bf25c8errorWithDebugContext",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql80",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecuteWithGeneratedKey12",
+    "HDFS-10281",
+    "wildflynaming3a83b7b16",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongThreeByteUTF8",
+    "Stratamodulesdatadc3ebb8test_of",
+    "oktahookssdkjavahooks8bf25c8allow",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql57",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithBatchExecute",
+    "YARN-1268",
+    "wildflynaming3a83b7b4",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestPointArraySparse",
+    "oktahookssdkjavahooks9187787passwordImportVerifiedTest",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql56",
+    "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForMasterSlaveRuleWithAuthenticationAndIsNotOverwriteAndConfigurationIsNotExisted",
+    "hadoophadoopmapreduceprojecthadoopmapreduceclienthadoopmapreduceclientcore5b215f2testHumanPrinterAll",
+    "wildflyundertowd2ec064testRuntime4",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestReadPointLong",
+    "oktahookssdkjavahooks8bf25c8basicAdd",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql56",
+    "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecute9",
+    "HADOOP-12588",
+    "wildflynaming3a83b7b5",
+    "jacksondataformatsbinaryprotobuf0eeb08ctestWriteCoord",
+    "oktahookssdkjavahooks9187787passwordImportUnverifiedTest",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql80",
+    "HDFS-11682",
+    "wildflynaming3a83b7b18",
+    "oktahookssdkjavahooks8bf25c8replaceBasic",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql56",
+    "hadoopbb6",
+    "wildflyundertowd2ec064testRuntime8",
+    "oktahookssdkjavahooks8bf25c8addClaim",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql56",
+    "YARN-9768",
+    "wildflynaming3a83b7b9",
+    "oktahookssdkjavahooks8bf25c8complexError",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql56",
+    "wildflynaming3a83b7b1",
+    "oktahookssdkjavahooks9187787createUserTest",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql57",
+    "wildflyundertowd2ec064testRuntime1",
+    "oktahookssdkjavahooks8bf25c8replaceClaims",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql80",
+    "wildflynaming3a83b7b12",
+    "oktahookssdkjavahooks8bf25c8addClaims",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql56",
+    "wildflyundertowd2ec064testRuntime5",
+    "oktahookssdkjavahooks8bf25c8deny",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql80",
+    "wildflynaming3a83b7b6",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql57",
+    "wildflynaming3a83b7b2",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal57",
+    "wildflyundertowd2ec064testRuntime3",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal56",
+    "wildflynaming3a83b7b13",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql57",
+    "wildflyundertowd2ec064testRuntime10",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql80",
+    "wildflynaming3a83b7b20",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql80",
+    "wildflynaming3a83b7b15",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql80",
+    "wildflyundertowd2ec064testRuntime6",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal80",
+    "wildflyundertowd2ec064testRuntime2",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress56",
+    "wildflynaming3a83b7b8",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel80",
+    "wildflynaming3a83b7b21",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql80",
+    "wildflynaming3a83b7b11",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql56",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql56",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql80",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql80",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql56",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql56",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql57",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql80",
+    "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql56"
+  ],
+  "case_manifest": "78d94ab1cbd354af21032aa5be440f21a0917db18b596fb118227ad8bf7db803",
+  "cases": [
+    {
+      "archive_id": "hadoop=hadoop-mapreduce-project+hadoop-mapreduce-client+hadoop-mapreduce-client-core=5b215f2",
+      "case_id": "hadoophadoopmapreduceprojecthadoopmapreduceclienthadoopmapreduceclientcore5b215f2testHumanPrinterAll",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "a83a2968a981c99f7fffa5d29ed7c61afcdb4f1c2ef795872a0ad4657d8af065",
+      "recipe": "nondex",
+      "related_paths": [
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapreduce/jobhistory/TestHistoryViewerPrinter.java",
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/pom.xml",
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapred/TaskAttemptID.java",
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapred/TaskID.java",
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapred/TaskStatus.java"
+      ]
+    },
+    {
+      "archive_id": "blade=blade-core=e925dea",
+      "case_id": "bladebladecoree925deatestAddStatics",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "lets-blade/blade",
+      "prompt_sha256": "a2474f7d8c000602ec2f4bc1b2f4d4f33618ca8c6319b3fdcd6b4c8c47671afa",
+      "recipe": "nondex",
+      "related_paths": [
+        "blade-core/src/test/java/com/hellokaton/blade/BladeTest.java",
+        "blade-core/pom.xml",
+        "blade-core/src/main/java/com/hellokaton/blade/event/EventListener.java",
+        "blade-core/src/main/java/com/hellokaton/blade/event/EventType.java",
+        "blade-kit/src/main/java/com/hellokaton/blade/kit/StringKit.java"
+      ]
+    },
+    {
+      "archive_id": "blade=blade-core=aa32ce9",
+      "case_id": "bladebladecoreaa32ce9testCreateRouteBuilder",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "lets-blade/blade",
+      "prompt_sha256": "7740ec60a19e2684446bc927e6a7878d0c1f208baf0054c78d043d7235294417",
+      "recipe": "nondex",
+      "related_paths": [
+        "blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYBuilderTest.java",
+        "blade-core/pom.xml",
+        "blade-core/src/main/java/com/hellokaton/blade/annotation/route/GET.java",
+        "blade-core/src/main/java/com/hellokaton/blade/annotation/Path.java",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/hook/WebHook.java"
+      ]
+    },
+    {
+      "archive_id": "blade=blade-core=aa32ce9",
+      "case_id": "bladebladecoreaa32ce9testAddMultiParameter",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "lets-blade/blade",
+      "prompt_sha256": "3b152caafdfe2a268e9d4fbaaebee8f0c87a720905de7a2a9e7fdfc6e4ec9e79",
+      "recipe": "nondex",
+      "related_paths": [
+        "blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java",
+        "blade-core/pom.xml",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/handler/RouteHandler.java",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/http/HttpMethod.java"
+      ]
+    },
+    {
+      "archive_id": "blade=blade-core=aa32ce9",
+      "case_id": "bladebladecoreaa32ce9testAddRoute",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "lets-blade/blade",
+      "prompt_sha256": "b7ed9b9c7c4d2a074288e8039c85dde0a7fe4c57c78ea5671e8af2bad7a7e453",
+      "recipe": "nondex",
+      "related_paths": [
+        "blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java",
+        "blade-core/pom.xml",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/handler/RouteHandler.java",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/http/HttpMethod.java"
+      ]
+    },
+    {
+      "archive_id": "blade=blade-core=aa32ce9",
+      "case_id": "bladebladecoreaa32ce9testRouteMatcher",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "lets-blade/blade",
+      "prompt_sha256": "683b2b5ae11be3f366696f0eb4edf05eddf46118fc7ab2f43f8579fe1a12dff7",
+      "recipe": "nondex",
+      "related_paths": [
+        "blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java",
+        "blade-core/pom.xml",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/handler/RouteHandler.java",
+        "blade-core/src/main/java/com/hellokaton/blade/mvc/http/HttpMethod.java"
+      ]
+    },
+    {
+      "archive_id": "fury=fury-core=68ca4bf",
+      "case_id": "furyfurycore68ca4bftestTraverseExpression",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "apache/fury",
+      "prompt_sha256": "e419b09e4ecc4437c28bd21c11773dd6e70b1c16b9a8ea3e12cc2f7b58d351a5",
+      "recipe": "nondex",
+      "related_paths": [
+        "fury-core/src/test/java/org/apache/fury/codegen/ExpressionVisitorTest.java",
+        "fury-core/pom.xml",
+        "fury-core/src/main/java/org/apache/fury/reflect/ReflectionUtils.java",
+        "fury-core/src/main/java/org/apache/fury/reflect/TypeRef.java",
+        "fury-core/src/main/java/org/apache/fury/util/Preconditions.java"
+      ]
+    },
+    {
+      "archive_id": "hbase=hbase-server=07a3ffd",
+      "case_id": "hbasehbaseserver07a3ffdtestClone",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hbase",
+      "prompt_sha256": "f658e516d42df4343fba25fc90362fc7a81263c0bc7b233912104798997efee0",
+      "recipe": "nondex",
+      "related_paths": [
+        "hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java",
+        "hbase-server/pom.xml",
+        "hbase-common/src/test/java/org/apache/hadoop/hbase/HBaseClassTestRule.java",
+        "hbase-client/src/main/java/org/apache/hadoop/hbase/client/Mutation.java",
+        "hbase-client/src/main/java/org/apache/hadoop/hbase/client/Put.java"
+      ]
+    },
+    {
+      "archive_id": "hbase=hbase-common=635c911",
+      "case_id": "hbasehbasecommon635c911testClassFinderDefaultsToOwnPackage",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hbase",
+      "prompt_sha256": "35f05cf46006f6f4bdd06a544be8bdc26e7f9bf86ad9ff6a74a8a192c0564e02",
+      "recipe": "nondex",
+      "related_paths": [
+        "hbase-common/src/test/java/org/apache/hadoop/hbase/TestClassFinder.java",
+        "hbase-common/pom.xml",
+        "hbase-annotations/src/test/java/org/apache/hadoop/hbase/testclassification/MiscTests.java",
+        "hbase-annotations/src/test/java/org/apache/hadoop/hbase/testclassification/SmallTests.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=d517e5e",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccored517e5eassertGetDatabaseProductName",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "c2055af2de69d815a15bd6aa720a9ce48bcef433697cf3529034ea054f252d16",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/datasource/MasterSlaveDataSourceTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/LoadBalanceStrategyConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/MasterSlaveRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/hint/HintManager.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "25be6dd1b2edf771081b702869750c83fe6972d559f54ce383257e49c25c20a1",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "034bee68139e9707e7d06864433fbfc966e15618f6fb04c97c13e18214fa1c13",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryAllIteratorMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "a64b6ffc9d6eb692bae4046bb14d4024e28f7dddf26a007120e33ae5e6088b6a",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "e96f77a60da62406891c77ea19ca6d0ba5ec28a7df9f52dfb3623a5d3693588a",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "3be6b9bb39d76dbd2f0725813eb10d0fea8bfda8f6c148f886f3d7f91006a7e8",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddress80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "f0705dbb47da9c3eb655b2831a56485868ca22a7ec913abf64d6b14f6a69682a",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "d9ff2190bf366a68208469310a01d9bcc43da6f258067b0c8a688f5f000c9684",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "d472d1c520934e93703df26a11d725ec5007703d92b7791a0d4c606319947541",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAddressProjectionMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "2d4be0033607ddedd25ff081d5af59e21ad434017d62524ed532459651c35f1f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "c19b173a8e5782de0378fc772bd67dca3ded5a26f5b3f69009454047893fc17e",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "fe6a3b3a5dd280b0299f87d0c09b1d00ba18feedb69c736b9c471133608f073c",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeDescMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "544cbae1cfe3e451070cb05241ce59e98a58be8aa1e0991f342732e110b2e151",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "ce7c0784eef55696928722985888383271abf8b003daebddefa9888bb106bb7f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "4f070776c77e62b9051db249d1be04a92afe824d1de25d32c175f0f9b23d50be",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "168508893406c370ac610ddbd552570236b88a19105af107a28515fe5c7b76f9",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "0b632a714ee5564ec51d495a0adbf6aa207173d3daa71ebff241757a8fba58e4",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "b9b795e716a573dbd3a1cdd3b530ad209ea3a04b7f40522728f5492a7304bec1",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionDescMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "b498967459154dabc846f7a6d4080d7f634c526666ccf133b1491426eace64fa",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "0148082901ebc599ebcbf0bf529b463ddc0864fbeece6ff5f2148dddddfd1c6f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "886aa410fee806d2b355b67220bc422cf633d3c7f6e8f3d085c228e6804e5fe2",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeProjectionMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "eba674ce4d0feee6900bf37cb392e6fff3ac9902e2c40ab67ad0b82677b8a332",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "323a9681b97689483ce6f9bf12749cea7c79dcaba73174d5a800b5e24d1a1124",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "a092e3bfeb80fb959173b89dfb0a23cd740c9a804e07956b7ea322e42c644a17",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkAgeSalaryMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "edfa984271dd444b11f96f66f30825ebd7bd4d0730db9af0652e8f789e267f02",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "f8baba8311488f0ce1034fcad41108bad924120ceac5de63ea1a374da8b17231",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "46a4bfad124e3ea8e0ffd721472bc5fe916682d7ce977d7500294fe068207272",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkCityMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "6c7f6272796774e27f4c5e50d233011082962f89dc7ac0ae6983c8a11a2ff4a4",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "db539ed1637d58231eda120e558e1875b02227685f69f24fb78133e27de61b7d",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "608b7acd319745a4c2454c78b02e4bc0a6334e276304f3c3663a9dc985a062f4",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkDeptnoLevelNameMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "ad5c9abb1975de9f667babfc273d3bf82fbe40cc2a7c0a8a81cfa36feec836af",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "575348194240a083e91d1f8b056efb2621fe0a4915731d8f5feb07d88291f3b6",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "9856bd9fe558a790c6b3a3d7e4796a79ecc42fc372a311418af63d90ce2ce97d",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkEmailProjectionMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "1292c6c54b7cf0f4a9c6212baa55b74de30e479d4084a45447bd8677b3ba1c93",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "e744916828a5449d181871671024a1d00cc5f26980e123cf25169e2ecbc6db16",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "6e5a1792f92dc167d4837bc2581f6ffa6ec1a61f4d6e11fd04685a9cfd52e91f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkJoinDateMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "12f6ae935450651cef6117af2c90be50bcfe1e4b6e7faabf477ce11044ee431d",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "011542b016b07382b23bbcab5f8bd0419ca29fd4d6381882d38eb1ba9c155ab5",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "324a0a9d4d08c145996bffdc7a5197ff9e501bbc58b586ac8e1a41742f6fd95f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkLevel80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "b786d2b8db601f2fd17e85d9bb9de794482901bca2ea4e68b07fe677cbd5c71c",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "62ffc952c2939e77287de0c066ccc889df9285f667dba887a49e93b673f707ce",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "465e9c538023681a738e164a938cae00d994470c23ebd1a5e975bc5a713737be",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkNameMysql80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "3c23489c4f95c9d99f980cedd35314fa9c62b167d4221f984c212485370e688b",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal56",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "974fbc8a37c50b762db36b19bf9a9f69cd9f86e849078117eed5c61583460506",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal57",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "79c1632f907cefa422779b7a270adbb3d662a8550930446fb7f83cda27e35ac3",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "innodb-java-reader=innodb-java-reader=24a95d8",
+      "case_id": "innodbjavareaderinnodbjavareader24a95d8testQueryBySkPutOrdinal80",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/innodb-java-reader",
+      "prompt_sha256": "f11b292770da224b29bbca501a177670dc22d9c9c314594e769c18ef0d3b8f9f",
+      "recipe": "nondex",
+      "related_paths": [
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java",
+        "innodb-java-reader/pom.xml",
+        "innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/comparator/ComparisonOperator.java",
+        "innodb-java-reader/src/main/java/com/alibaba/innodb/java/reader/exception/ReaderException.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestReadPointInt",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "24ee1432c607e297a77f1f835d906faac7441f66ff6667db37fe243a1ea6b27b",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/ReadSimpleTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestReadPointLong",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "fa6648234ec9ac9a6d170fbae0e13f3e3bb5d162e839fdfd9ce7cfcfc437cf1b",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/ReadSimpleTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestStringArrayWithName",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "98dec0d79831651a251dddc3e919f28fbeef7ee4e780c8fb354c01187484e05b",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/ReadSimpleTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestPointArrayPacked",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "80802010c382d119d6266a453201d813ad326b9f8412ac6c301d2f1495b755b5",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteArrayTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestPointArraySparse",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "e2de6e3271afd9562ee58c0d3bbf9b3e99ad16188f3f79658a218f5329bbed08",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteArrayTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleBinary",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "93e630e6d76c51658a853f7475605492bab32d85051bdd80c404dd18bca4b3af",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteBinaryTest.java",
+        "protobuf/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestWriteCoord",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "3faabf3e248236ced20b97745b64117987a5a89714b750db562809165d4f2893",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteSimpleTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestWritePointInt",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "153229a6cbbc8e4667ca5ba211b21a3b6441da61d1527c5e682445fd404a52c8",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteSimpleTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongAscii",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "8c377a610654a2f260862a493de29751b2668e2c7f568fb43d7c6a619b34a1b8",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteStringsTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongThreeByteUTF8",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "f4764817d53f3635123f615836ba0fb56c87821c2cee7edf320724c49e7050b8",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteStringsTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleLongTwoByteUTF8",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "ad135af8e045d2960fd7d96e5d5780c95d09e2ebb9ec961d93ef6ecbfcc1d09b",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteStringsTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "jackson-dataformats-binary=protobuf=0eeb08c",
+      "case_id": "jacksondataformatsbinaryprotobuf0eeb08ctestSimpleShort",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "fasterxml/jackson-dataformats-binary",
+      "prompt_sha256": "9fbc2f90e9133cd944f1eb03030e5cc4bf153ce178e65129a2446e24e1eb4f5d",
+      "recipe": "nondex",
+      "related_paths": [
+        "protobuf/src/test/java/com/fasterxml/jackson/dataformat/protobuf/WriteStringsTest.java",
+        "protobuf/pom.xml",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchema.java",
+        "protobuf/src/main/java/com/fasterxml/jackson/dataformat/protobuf/schema/ProtobufSchemaLoader.java"
+      ]
+    },
+    {
+      "archive_id": "immutables=value-fixture=b21e6bb",
+      "case_id": "immutablesvaluefixtureb21e6bbroundtrip353",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "immutables/immutables",
+      "prompt_sha256": "29475a3d15b7118f86b4b87c171565afc64c762edf36389b888ffb1fe24aeee4",
+      "recipe": "nondex",
+      "related_paths": [
+        "value-fixture/test/org/immutables/fixture/jackson/BugsTest.java",
+        "value-fixture/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "immutables=value-fixture=b21e6bb",
+      "case_id": "immutablesvaluefixtureb21e6bbanyGetterSetter",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "immutables/immutables",
+      "prompt_sha256": "9acb42355ec54b55eea456c9b8df7765336b0e243b7c5abb06e9a5e48dea0187",
+      "recipe": "nondex",
+      "related_paths": [
+        "value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java",
+        "value-fixture/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "immutables=value-fixture=b21e6bb",
+      "case_id": "immutablesvaluefixtureb21e6bbjacksonMetaAnnotated",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "immutables/immutables",
+      "prompt_sha256": "6fbef9a5401cce9501e84e2964f690b5ebcbb5416370b2d05f4f28ad26cc3505",
+      "recipe": "nondex",
+      "related_paths": [
+        "value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java",
+        "value-fixture/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "immutables=value-fixture=b21e6bb",
+      "case_id": "immutablesvaluefixtureb21e6bbkeywordNames",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "immutables/immutables",
+      "prompt_sha256": "22a6615b5af1abfc4e6daf940d8e833790ef178ed36a6feda50b6bd6986888b8",
+      "recipe": "nondex",
+      "related_paths": [
+        "value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java",
+        "value-fixture/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "immutables=value-fixture=b21e6bb",
+      "case_id": "immutablesvaluefixtureb21e6bbmodifiableImmutableCollections",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "immutables/immutables",
+      "prompt_sha256": "99fd684889e30b8c134aa238fa3aabc8af4ce7be1f25272bf94b5977ad3bdb96",
+      "recipe": "nondex",
+      "related_paths": [
+        "value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java",
+        "value-fixture/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-orchestration+sharding-orchestration-core=fcd7940",
+      "case_id": "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForMasterSlaveRuleWithAuthenticationAndIsNotOverwriteAndConfigurationIsNotExisted",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "32a1629cc76d843e5c1ef48e07d3779fee54ac5bbff7782462a7932d02bfd705",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java",
+        "sharding-orchestration/sharding-orchestration-core/pom.xml",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptorRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/MasterSlaveRuleConfiguration.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-orchestration+sharding-orchestration-core=fcd7940",
+      "case_id": "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForMasterSlaveRuleWithAuthenticationAndIsOverwrite",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "0c6d462aa2f3a7b0020150fd6190dfb929b729b85c90267cc7d0fdb9d74db08c",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java",
+        "sharding-orchestration/sharding-orchestration-core/pom.xml",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptorRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/MasterSlaveRuleConfiguration.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-orchestration+sharding-orchestration-core=fcd7940",
+      "case_id": "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForShardingRuleWithAuthenticationAndIsNotOverwriteAndConfigurationIsNotExisted",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "2c6cdfca778ea36d6d1a6cd5c52a3fd37e19c424b7b65e36830219bded7062ec",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java",
+        "sharding-orchestration/sharding-orchestration-core/pom.xml",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptorRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/MasterSlaveRuleConfiguration.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-orchestration+sharding-orchestration-core=fcd7940",
+      "case_id": "incubatorshardingsphereshardingorchestrationshardingorchestrationcorefcd7940assertPersistConfigurationForShardingRuleWithAuthenticationAndIsOverwrite",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "9f791a45fb147196e9e2d7246ed22cf6ddee67942a8373460818de1312e1513f",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java",
+        "sharding-orchestration/sharding-orchestration-core/pom.xml",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/encrypt/EncryptorRuleConfiguration.java",
+        "sharding-core/sharding-core-api/src/main/java/org/apache/shardingsphere/api/config/masterslave/MasterSlaveRuleConfiguration.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithBatchExecute",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "0a425987472d9685c3e3ef6562f5c2e6a4265f43c64645157642c4ac26301662",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertDeleteWithExecute",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "24deace94aa12f7f860c03cfb2a9d393e5cb60c5c5ab311016bfe7b74d505e7a",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertDeleteWithExecute1",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "d05ce46085c5aa9f2ec5dc7f7e2a6c0cc470b6e0d2ee15062cba63b62e8be861",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecute9",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "3a892c2988cdd3ac8ebca4e965bbf8c79a764ff4bd5275cedca6eba57f4d0e91",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecuteWithGeneratedKey10",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "87e76fa326430558404b413a192cd640add53a2bc83c20d1b84feeb57c546e8f",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptPreparedStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecute11",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "8746e407e7fe9a2ff61a2fb6d7fd833547e5a2bd0cf863c07d54036036e2adde",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "incubator-shardingsphere=sharding-jdbc+sharding-jdbc-core=a0ffcf0",
+      "case_id": "incubatorshardingsphereshardingjdbcshardingjdbccorea0ffcf0assertInsertWithExecuteWithGeneratedKey12",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/incubator-shardingsphere",
+      "prompt_sha256": "803ac9391ed1db19be736108f9a9278fd0fed61442bee6be010d619912453707",
+      "recipe": "nondex",
+      "related_paths": [
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/jdbc/core/statement/EncryptStatementTest.java",
+        "sharding-jdbc/sharding-jdbc-core/pom.xml",
+        "sharding-core/sharding-core-common/src/main/java/org/apache/shardingsphere/core/constant/properties/ShardingPropertiesConstant.java",
+        "sharding-jdbc/sharding-jdbc-core/src/test/java/org/apache/shardingsphere/shardingjdbc/common/base/AbstractEncryptJDBCDatabaseAndTableTest.java"
+      ]
+    },
+    {
+      "archive_id": "FluentJPA=.=4faabd6",
+      "case_id": "FluentJPA4faabd6test1",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "streamx-co/fluentjpa",
+      "prompt_sha256": "3b5252f593753bb751e0e4a95595b8e990574e1fadae790fe61ee775db29aefc",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/co/streamx/fluent/JPA/FamilyTest.java",
+        "pom.xml",
+        "src/test/java/co/streamx/fluent/JPA/repository/ChildRepository.java",
+        "src/test/java/co/streamx/fluent/JPA/repository/ParentRepository.java",
+        "src/test/java/co/streamx/fluent/JPA/repository/entities/Child.java"
+      ]
+    },
+    {
+      "archive_id": "tribuo=tests=b409ba0",
+      "case_id": "tribuotestsb409ba0loaderCanReconstructSavedMultiLabel",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "oracle/tribuo",
+      "prompt_sha256": "2a9f765e11048ce26c18484142fcddefe2117bbf217cba0b115485a30a17a958",
+      "recipe": "nondex",
+      "related_paths": [
+        "tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java",
+        "tests/pom.xml",
+        "Core/src/main/java/org/tribuo/Dataset.java",
+        "Core/src/main/java/org/tribuo/Feature.java",
+        "Core/src/main/java/org/tribuo/MutableDataset.java"
+      ]
+    },
+    {
+      "archive_id": "tribuo=tests=b409ba0",
+      "case_id": "tribuotestsb409ba0loaderCanReconstructSavedMultipleRegression",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "oracle/tribuo",
+      "prompt_sha256": "5ac979f38f97090ca08f3d328774744439d07ffe72ff2aee5d82ddeecf64fe2f",
+      "recipe": "nondex",
+      "related_paths": [
+        "tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java",
+        "tests/pom.xml",
+        "Core/src/main/java/org/tribuo/Dataset.java",
+        "Core/src/main/java/org/tribuo/Feature.java",
+        "Core/src/main/java/org/tribuo/MutableDataset.java"
+      ]
+    },
+    {
+      "archive_id": "tribuo=tests=b409ba0",
+      "case_id": "tribuotestsb409ba0savesMultiLabel",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "oracle/tribuo",
+      "prompt_sha256": "05337e28ba97998bcfbe6752aef0aed18da504c77e2b33f5f2583f2e27235b8a",
+      "recipe": "nondex",
+      "related_paths": [
+        "tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java",
+        "tests/pom.xml",
+        "Core/src/main/java/org/tribuo/Dataset.java",
+        "Core/src/main/java/org/tribuo/Feature.java",
+        "Core/src/main/java/org/tribuo/MutableDataset.java"
+      ]
+    },
+    {
+      "archive_id": "tribuo=tests=b409ba0",
+      "case_id": "tribuotestsb409ba0savesMultipleRegression",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "oracle/tribuo",
+      "prompt_sha256": "b91fa075afdb18a973f39fcf5ef22a070fe6b2c0be0cbc6464e6600aa7b6ae71",
+      "recipe": "nondex",
+      "related_paths": [
+        "tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java",
+        "tests/pom.xml",
+        "Core/src/main/java/org/tribuo/Dataset.java",
+        "Core/src/main/java/org/tribuo/Feature.java",
+        "Core/src/main/java/org/tribuo/MutableDataset.java"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime1",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "c62525647d4b755f59379006decd611c383ccb52aa69daaa224c6bc8ee520501",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem100TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime3",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "f218744fdd7a5a28ea0754162358b3faa2b8e3e00f9b4f3e38b01bff98eb9cff",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem30TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime4",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "64fad066c03a3df516b7f3858a4e8de3279133570d6db69c7cd2c5e63778d681",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime5",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "3d44f2937ca28487a73c2701f6bf0ccd96767be508267572df8ed0568cda4b29",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem40TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime6",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "f6d96e69d71c2f3133626cf1a3150c7adb95e0897cf494605e02fdf64faef5d0",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem50TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime7",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "e3cd50f9b86169fc7f17aeaf0e0ca86d1126a8cbaecf1b87651f910ebb19cf59",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem60TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime8",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "742ebdcdbfecee90c5b5f90a5f6df4161b67938d55dd807f23c7375ee6b27622",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem70TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime9",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "3d1b2f54637987b648d7b02d18b9b1bd963553c639099b0e65c21969fcd813cb",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem80TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime10",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "8d7803a849661ed9dcd320b27dc3126a8141a5ac68f5a08cf7f744dd3159dcf2",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem90TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildfly=undertow=d2ec064",
+      "case_id": "wildflyundertowd2ec064testRuntime2",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "226d1390b503351b39e3bf00deb14a92864995e6cc25ee3b238a868c032e1f2f",
+      "recipe": "nondex",
+      "related_paths": [
+        "undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java",
+        "undertow/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8test_combination",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "9ee448f00dc005afc91939eceb2bfc6ea0f6f55a2f856c4ece0f56ba1a45fe3d",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/CombinedMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8of_addition",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "05c0846e0996d032b091f080b49ccb1c895e95aad6056f549cfb3c100aab9698",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8of_override",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "1aafd0092f7d44225c80914407d1d9b505a001df91603a22c54b96ba668fed21",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/ExtendedMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8test_builder",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "df3b59824945fa7bd009f52e2ded17ce68cefe63e38f8b67cee8997b5c148395",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8test_combinedWith_noClash",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "2df9aa1920e3a20cc1a804dac2298443fbbb72ddb5963281b3800983a59d251c",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8test_combinedWith_noClashSame",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "7f4e1e3385710e78700a0a4c836ab55c3f5f9d4588a145fd59b5447fb7e6ab89",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=50114f2",
+      "case_id": "Stratamodulesdata50114f2of_addition",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "fc0e63534e2c64f70f636833da2301b5eb8d3ecf87181d37eeefa2b217722905",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/MarketDataNotFoundException.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/ObservableId.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=50114f2",
+      "case_id": "Stratamodulesdata50114f2of_override",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "3612e5b7a115ce70dbeb00efc289be6d5d3468c451dc60e2779bcd29004003b0",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/MarketDataNotFoundException.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/ObservableId.java"
+      ]
+    },
+    {
+      "archive_id": "Strata=modules+data=dc3ebb8",
+      "case_id": "Stratamodulesdatadc3ebb8test_of",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "opengamma/strata",
+      "prompt_sha256": "51819a634f37feee5e90a286df4f1f9ded5997cd7de64b680a396f6324bfa70a",
+      "recipe": "nondex",
+      "related_paths": [
+        "modules/data/src/test/java/com/opengamma/strata/data/scenario/RepeatedScenarioMarketDataTest.java",
+        "modules/data/pom.xml",
+        "modules/collect/src/main/java/com/opengamma/strata/collect/timeseries/LocalDateDoubleTimeSeries.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/ImmutableMarketData.java",
+        "modules/data/src/main/java/com/opengamma/strata/data/MarketDataNotFoundException.java"
+      ]
+    },
+    {
+      "archive_id": "snakeyaml-engine=.=9d2bca8",
+      "case_id": "snakeyamlengine9d2bca8dumpToStringTwice",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "snakeyaml/snakeyaml-engine",
+      "prompt_sha256": "77a3bf54dc8d2a4117db89ca3d096ca70a88b89b1a80c2163d12a63b11c8ec29",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/org/snakeyaml/engine/issues/issue25/DumpToStringTest.java",
+        "pom.xml",
+        "src/main/java/org/snakeyaml/engine/v2/api/Dump.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/DumpSettings.java",
+        "src/main/java/org/snakeyaml/engine/v2/common/FlowStyle.java"
+      ]
+    },
+    {
+      "archive_id": "snakeyaml-engine=.=9d2bca8",
+      "case_id": "snakeyamlengine9d2bca8loadRecursiveMap2",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "snakeyaml/snakeyaml-engine",
+      "prompt_sha256": "fb630f622f77784e4c8f7f52cad314bbb457b5bada89887a42c0c92c0c295f8f",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java",
+        "pom.xml",
+        "src/main/java/org/snakeyaml/engine/v2/api/Dump.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/DumpSettings.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/Load.java"
+      ]
+    },
+    {
+      "archive_id": "snakeyaml-engine=.=9d2bca8",
+      "case_id": "snakeyamlengine9d2bca8parseManyAliasesForCollections",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "snakeyaml/snakeyaml-engine",
+      "prompt_sha256": "ea1a38677344136a35348e13cccc9c753918fab4fa5c59fdb0fbf0d429f324af",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java",
+        "pom.xml",
+        "src/main/java/org/snakeyaml/engine/v2/api/Dump.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/DumpSettings.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/Load.java"
+      ]
+    },
+    {
+      "archive_id": "snakeyaml-engine=.=9d2bca8",
+      "case_id": "snakeyamlengine9d2bca8referencesWithRecursiveKeysNotAllowedByDefault",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "snakeyaml/snakeyaml-engine",
+      "prompt_sha256": "4e7cc608e00b75c4946b7d7d1401dbd9e07cc31c8dde20d9022fb6df2af1d8f1",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java",
+        "pom.xml",
+        "src/main/java/org/snakeyaml/engine/v2/api/Dump.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/DumpSettings.java",
+        "src/main/java/org/snakeyaml/engine/v2/api/Load.java"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=9187787",
+      "case_id": "oktahookssdkjavahooks9187787createUserTest",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "a98618b9c473687c979e1dd0d78293cedbb0850ae084f84142effab263327e5d",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=9187787",
+      "case_id": "oktahookssdkjavahooks9187787linkUserTest",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "2514a4ef66278890f6b3e5774214a288c3a004b1c8935edfb8a3c83b385c9de4",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=9187787",
+      "case_id": "oktahookssdkjavahooks9187787passwordImportUnverifiedTest",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "f2c564c891f85db8cbf7470b12e8d722e45ac816a15815e3beb6bafc3135f2fd",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=9187787",
+      "case_id": "oktahookssdkjavahooks9187787passwordImportVerifiedTest",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "aed573fd200929509f9760b6037af21f04f93ff6ea10ed0b3408150747a8102f",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=9187787",
+      "case_id": "oktahookssdkjavahooks9187787updateUserProfile",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "d0e767f0310d7a54fd7d3cdce479a463bc7c2c540e39858cfef7a1824d25328b",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8basicAdd",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "d0d944782e2bfbbdeaa82ee989ba93cfaf76b51bb1ea65e92e09a45740ccf8c6",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8complexAddRemove",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "fda0e84b4d56554da1b7823baff6718a8a17406ac8911159c49f7b5e0b8e57b2",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8replaceBasic",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "bbf7fe307c658c0ebba91071bf663d6140fce763f419303298f4a872cbab5ba3",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8replaceComplex",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "b0d2daabe90bb59af1f8b38bd9fc7d10576ec9788345abb70b471f4c040c2939",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8addClaim",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "d03c8d519e9c328898e57948f9362622711c6625deb069ffc853d5f9e274472c",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8addClaims",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "560b75383379070ed9fa616ee77f3fe3b50d90867b1cc1e6206defe3544daf97",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8removeClaims",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "03380afc38ab8cbe6c11a9c78ed9431b21e999e78cb69983a75d0fe7de605310",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8replaceClaims",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "c3c578e352daa42e5cb1e6e6949cfe60e6d733bfcb1b6f577f412e46c84750c8",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8tokenExpiration",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "8ab2acbeca74130b59138330a1f468be40557d4f9a8772638ec97dc884b73a44",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8allow",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "9df76d196b194650aa315f3754eb0281f22eb3d604d45af32444bd8f623e9bf6",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8complexError",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "13a8fd5aee4876024c45097d9fd5eb553bb39b61e96d78adae69e922df2a0f8b",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8deny",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "cab107200a52d07dee091c5b7d1925fd5b63f7921102067aef4e37f7c6d9603a",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8errorWithDebugContext",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "cab2b1783e92b6b2e288d8c2f139a3c174b1f50b5a670c12214868bb4b44cf79",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "okta-hooks-sdk-java=hooks=8bf25c8",
+      "case_id": "oktahookssdkjavahooks8bf25c8updateProfile",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "okta/okta-hooks-sdk-java",
+      "prompt_sha256": "8aed9fe94c8e54803d2ad2a24271759c124a737ae278b28be6c2f811cc11fcfb",
+      "recipe": "nondex",
+      "related_paths": [
+        "hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy",
+        "hooks/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "OpenRefine=main=a68ba3b",
+      "case_id": "OpenRefinemaina68ba3bserializeListFacet",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "openrefine/openrefine",
+      "prompt_sha256": "fd859bd1208eff2c869d36c3453ea78ec7b24cba6e28ebd3bbd928ac7fead722",
+      "recipe": "nondex",
+      "related_paths": [
+        "main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java",
+        "main/pom.xml",
+        "main/tests/server/src/com/google/refine/RefineTest.java",
+        "main/src/com/google/refine/browsing/Engine.java",
+        "main/src/com/google/refine/model/Project.java"
+      ]
+    },
+    {
+      "archive_id": "OpenRefine=main=a68ba3b",
+      "case_id": "OpenRefinemaina68ba3btestSelectedEmptyChoice",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "openrefine/openrefine",
+      "prompt_sha256": "216028315d9ed5097cd597359552f1caa2c37d45fa3833354aa6e7e494c027f4",
+      "recipe": "nondex",
+      "related_paths": [
+        "main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java",
+        "main/pom.xml",
+        "main/tests/server/src/com/google/refine/RefineTest.java",
+        "main/src/com/google/refine/browsing/Engine.java",
+        "main/src/com/google/refine/model/Project.java"
+      ]
+    },
+    {
+      "archive_id": "OpenRefine=main=a195e4e",
+      "case_id": "OpenRefinemaina195e4etestGuessTypes",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "openrefine/openrefine",
+      "prompt_sha256": "78e8be4466ef08082b44be2ffeaa9fbb2b4ccd7fd67bbead34edb75a15d1ff19",
+      "recipe": "nondex",
+      "related_paths": [
+        "main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java",
+        "main/pom.xml",
+        "main/tests/server/src/com/google/refine/RefineTest.java",
+        "main/src/com/google/refine/commands/Command.java",
+        "main/src/com/google/refine/model/Project.java"
+      ]
+    },
+    {
+      "archive_id": "OpenRefine=main=a195e4e",
+      "case_id": "OpenRefinemaina195e4ereconTest",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "openrefine/openrefine",
+      "prompt_sha256": "0731057990da5a6574e35c65eec4a2d0b5238b20f1a23d11f73a34bee8431fd2",
+      "recipe": "nondex",
+      "related_paths": [
+        "main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java",
+        "main/pom.xml",
+        "main/src/com/google/refine/model/changes/CellChange.java",
+        "main/tests/server/src/com/google/refine/RefineTest.java",
+        "main/src/com/google/refine/browsing/EngineConfig.java"
+      ]
+    },
+    {
+      "archive_id": "languagetool=languagetool-language-modules+de=ebfcdc2",
+      "case_id": "languagetoollanguagetoollanguagemodulesdeebfcdc2testExpansion",
+      "flags": [],
+      "license_files": [
+        "COPYING.txt"
+      ],
+      "project": "languagetool-org/languagetool",
+      "prompt_sha256": "013556ad09f50ddc72d2f992b81285f94a3fa08e79bc7a4d10bc2e0e361fa8b6",
+      "recipe": "nondex",
+      "related_paths": [
+        "languagetool-language-modules/de/src/test/java/org/languagetool/rules/de/LineExpanderTest.java",
+        "languagetool-language-modules/de/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "jetcache=jetcache-test=953f622",
+      "case_id": "jetcachejetcachetest953f622test13",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/jetcache",
+      "prompt_sha256": "13e3fc89baa4bcd40576042d8afe59045b3e09cc0279b6238d1cf123ba4ff28a",
+      "recipe": "nondex",
+      "related_paths": [
+        "jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java",
+        "jetcache-test/pom.xml",
+        "jetcache-anno/src/main/java/com/alicp/jetcache/anno/config/EnableCreateCacheAnnotation.java",
+        "jetcache-anno/src/main/java/com/alicp/jetcache/anno/config/EnableMethodCache.java",
+        "jetcache-anno/src/main/java/com/alicp/jetcache/anno/support/ConfigProvider.java"
+      ]
+    },
+    {
+      "archive_id": "jetcache=jetcache-test=953f622",
+      "case_id": "jetcachejetcachetest953f622test14",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/jetcache",
+      "prompt_sha256": "b7acb22ff621620f4efbf5ca4cdb98ec96889647a372c5271cac48d9124e4cd2",
+      "recipe": "nondex",
+      "related_paths": [
+        "jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java",
+        "jetcache-test/pom.xml",
+        "jetcache-core/src/main/java/com/alicp/jetcache/Cache.java",
+        "jetcache-core/src/main/java/com/alicp/jetcache/CacheConfig.java"
+      ]
+    },
+    {
+      "archive_id": "jmeter-maven-plugin=.=cd921de",
+      "case_id": "jmetermavenplugincd921decreateConfigFromResourceFile",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "jmeter-maven-plugin/jmeter-maven-plugin",
+      "prompt_sha256": "314a49615bc53b719811bd2c9d15b8049745ac448c21e8040c3395a29a3d4798",
+      "recipe": "nondex",
+      "related_paths": [
+        "src/test/java/com/lazerycode/jmeter/json/TestConfigTest.java",
+        "pom.xml"
+      ]
+    },
+    {
+      "archive_id": "jetcache=jetcache-test=995e70a",
+      "case_id": "jetcachejetcachetest995e70atest",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "alibaba/jetcache",
+      "prompt_sha256": "44ffdd44e6f5104820b8ff02ff80ceaece4d1c363c16173c8cc76944355e5b9f",
+      "recipe": "nondex",
+      "related_paths": [
+        "jetcache-test/src/test/java/com/alicp/jetcache/anno/support/ConfigProvider_CacheMessagePublisher_Test.java",
+        "jetcache-test/pom.xml",
+        "jetcache-core/src/main/java/com/alicp/jetcache/Cache.java",
+        "jetcache-anno-api/src/main/java/com/alicp/jetcache/anno/CreateCache.java",
+        "jetcache-anno/src/main/java/com/alicp/jetcache/anno/config/EnableCreateCacheAnnotation.java"
+      ]
+    },
+    {
+      "archive_id": "wikidatatoolkitwdtkutil10f9711",
+      "case_id": "wikidatatoolkitwdtkutil10f9711",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wikidata/wikidata-toolkit",
+      "prompt_sha256": "cdcfc28ab5ef3678f69203cfa60eb4f9087f2765f505821c5da446412330815d",
+      "recipe": "unsupported",
+      "related_paths": [
+        "wdtk-util/src/test/java/org/wikidata/wdtk/util/DirectoryManagerFactoryTest.java",
+        "wdtk-util/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wikidatatoolkitwdtkutil10f9711",
+      "case_id": "wikidatatoolkitwdtkutil10f9712",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wikidata/wikidata-toolkit",
+      "prompt_sha256": "c2806d8c62adf8fcef1f4e17d476e2335f6482a950773d0b91457a80dfa5a180",
+      "recipe": "unsupported",
+      "related_paths": [
+        "wdtk-util/src/test/java/org/wikidata/wdtk/util/DirectoryManagerFactoryTest.java",
+        "wdtk-util/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b1",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "fe2a7246bde8c6f1b5d8379cf616564b70ab7655684fef672e881f234c63bb72",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/InitialContextFactoryTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b2",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "a1d73025818c2b00b833ad28c3ac8ca533b48efaf3e0e7f386331ab3b2832d78",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/InitialContextFactoryTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b3",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "dc1b10571df3943ec8c22dec95274cf701c0dcf805140ecd89467de15c0c8b42",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/InitialContextTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b4",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "ec61fbf15b2d86d7ee18ddd7d49d82c79c4785595da5cc09782d2144a1ae5b33",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/NamingEventCoordinatorTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b5",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "ee4f22e02857011f178a5c751950a19bd5595dbbca7186a9c06e8adf29485191",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/NamingEventCoordinatorTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b6",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "9ab1fd7d24e38fb4b37a21f70d17074af5d399c4cfc0b3781588c75b0fe97610",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/NamingEventCoordinatorTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b7",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "0f09db79fbc06206f3b9f6614eb9478276d5330b2acc701701def92983cb1b47",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/NamingEventCoordinatorTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b8",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "7fa93dc34adc70147d61dee5efe1a024f31d2c3f75ed6e64672bcf91e9022c7d",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/NamingEventCoordinatorTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b9",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "9949df9b70a5496c78a9449737d336018de9404d7b2ed572f81bbb55d5926883",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b10",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "882a272dd63c7cf3db15c2ec29521361ef60e511a3698a7c90010e6a8c3886c7",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b11",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "84189255522ca8d26910e4401d0bc1a00c9ed12b1237665bb8b827e0ccd995b9",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b12",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "d873264d1671482237a328b9e6404e74185e313d136dfc8f8076e8ccf3941ee2",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b13",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "5832fd686211f91ecaf6849c06accea3725e458f4534223be8520dc1bcdd4292",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b14",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "174e20c6e01e75b2424aeac1f6c6db59b79b4401938701a925ceaa8715bfa322",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b15",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "f199cbc3f7ea7cad9a06a794363beecef8f72f017e90be61e99fc5729ca37131",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b16",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "ab6d9fe442b9cf2f55e51009b9856ea1becf6d386d6a02fb01371a39008fb065",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b17",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "eb25fbf74ab38264ec0a55114c4ac3a40d28a17b7d77bf4535d0093590eaab3c",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b18",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "94ca6b466b3ec3b8d46341fd7825a718e9d3cb497daee9801816fa8ea43e3c79",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/subsystem/NamingSubsystemTestCase.java",
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b19",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "1ed42619b4e8a5228e2f49e3c95cb5a72ada7d0c44f055e3ff3b89e68194fa04",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml",
+        "naming/src/main/java/org/wildfly/naming/java/permission/JndiPermission.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/JndiNamingDependencyProcessor.java"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b20",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "b1167de1741a6c3878be0aef27794f6129f3a46d1873660663090678421073dc",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml",
+        "naming/src/main/java/org/wildfly/naming/java/permission/JndiPermission.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/JndiNamingDependencyProcessor.java"
+      ]
+    },
+    {
+      "archive_id": "wildflynaming3a83b7b",
+      "case_id": "wildflynaming3a83b7b21",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "wildfly/wildfly",
+      "prompt_sha256": "e2f1991dafe2adce13f47845f80b70d617553bfb6a616059885f3c144d62129d",
+      "recipe": "unsupported",
+      "related_paths": [
+        "naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java",
+        "naming/pom.xml",
+        "naming/src/main/java/org/wildfly/naming/java/permission/JndiPermission.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java",
+        "naming/src/main/java/org/jboss/as/naming/deployment/JndiNamingDependencyProcessor.java"
+      ]
+    },
+    {
+      "archive_id": "hadoopbb6",
+      "case_id": "hadoopbb6",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "202c8c838bbbc32be955e92c8ad104537a5a90700a9b8eb4de9525ca9d9e724a",
+      "recipe": "rerun",
+      "related_paths": [
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java",
+        "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FSDataOutputStream.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FileSystem.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FileUtil.java"
+      ]
+    },
+    {
+      "archive_id": "YARN-9405",
+      "case_id": "YARN-9405",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "b439f985a7f1a69eeeac8dad3bae60854c8bdc59322f7b056928a5f37673ef27",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-applications/hadoop-yarn-services/hadoop-yarn-services-core/src/test/java/org/apache/hadoop/yarn/service/TestYarnNativeServices.java",
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-applications/hadoop-yarn-services/hadoop-yarn-services-core/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/Path.java",
+        "hadoop-common-project/hadoop-registry/src/main/java/org/apache/hadoop/registry/client/binding/RegistryPathUtils.java",
+        "hadoop-common-project/hadoop-registry/src/main/java/org/apache/hadoop/registry/client/binding/RegistryUtils.java"
+      ]
+    },
+    {
+      "archive_id": "HDFS-10281",
+      "case_id": "HDFS-10281",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "8d8f6ee41225a718a9ce0a8c78dc36a3434e9876e36bb6acd8bfcde2df7a0ee1",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/ha/TestPendingCorruptDnMessages.java",
+        "hadoop-hdfs-project/hadoop-hdfs/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FileSystem.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/Path.java",
+        "hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/DFSConfigKeys.java"
+      ]
+    },
+    {
+      "archive_id": "OOZIE-3683",
+      "case_id": "OOZIE-3683",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/oozie",
+      "prompt_sha256": "b184b12bcfb20c168cfc4c36a608333c7c9896d14ac937eabb3a336e70e7a860",
+      "recipe": "unsupported",
+      "related_paths": [
+        "core/src/test/java/org/apache/oozie/sla/TestSLACalculatorMemory.java",
+        "core/pom.xml",
+        "client/src/main/java/org/apache/oozie/AppType.java",
+        "core/src/main/java/org/apache/oozie/CoordinatorActionBean.java",
+        "core/src/main/java/org/apache/oozie/WorkflowActionBean.java"
+      ]
+    },
+    {
+      "archive_id": "OOZIE-3685",
+      "case_id": "OOZIE-3685",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/oozie",
+      "prompt_sha256": "7ea43096728c320da248b58d5709a147dddb13a894ceb81d49e8e8e917cc19ad",
+      "recipe": "unsupported",
+      "related_paths": [
+        "core/src/test/java/org/apache/oozie/command/coord/TestCoordActionInputCheckXCommand.java",
+        "core/pom.xml",
+        "core/src/main/java/org/apache/oozie/CoordinatorActionBean.java",
+        "core/src/main/java/org/apache/oozie/CoordinatorJobBean.java",
+        "client/src/main/java/org/apache/oozie/client/CoordinatorAction.java"
+      ]
+    },
+    {
+      "archive_id": "OOZIE-3686",
+      "case_id": "OOZIE-3686",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/oozie",
+      "prompt_sha256": "a3d5c71e99b8379432badbe2dce4e79f737432b468e61152ddc38201f0a4c74c",
+      "recipe": "unsupported",
+      "related_paths": [
+        "core/src/test/java/org/apache/oozie/command/wf/TestWorkflowActionRetryInfoXCommand.java",
+        "core/pom.xml",
+        "core/src/test/java/org/apache/oozie/ForTestingActionExecutor.java",
+        "core/src/main/java/org/apache/oozie/WorkflowActionBean.java",
+        "client/src/main/java/org/apache/oozie/client/OozieClient.java"
+      ]
+    },
+    {
+      "archive_id": "HDFS-15702",
+      "case_id": "HDFS-15702",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "def41d77902ef931991d607354e921bd16703a0572a8a36dd525d1a59a2dc94b",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/TestDecommission.java",
+        "hadoop-hdfs-project/hadoop-hdfs/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/BlockLocation.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/CommonConfigurationKeys.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FSDataOutputStream.java"
+      ]
+    },
+    {
+      "archive_id": "HDFS-11682",
+      "case_id": "HDFS-11682",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "3f15bda1d09d41848df47aaa2ed3afa96e16060b6e3566e89a0b9c98797377b0",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java",
+        "hadoop-hdfs-project/hadoop-hdfs/pom.xml",
+        "hadoop-hdfs-project/hadoop-hdfs-client/src/main/java/org/apache/hadoop/hdfs/protocol/ErasureCodingPolicy.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/HadoopIllegalArgumentException.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/conf/Configuration.java"
+      ]
+    },
+    {
+      "archive_id": "HADOOP-10394",
+      "case_id": "HADOOP-10394_testDoFilterAuthentication",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "apache/hadoop",
+      "prompt_sha256": "a0074e9371ac2a74a82d1406f684f72fe4027b58c801f9c158d18692e8408edf",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-common-project/hadoop-auth/src/test/java/org/apache/hadoop/security/authentication/server/TestAuthenticationFilter.java",
+        "hadoop-common-project/hadoop-auth/pom.xml",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticatedURL.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticationException.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/util/Signer.java"
+      ]
+    },
+    {
+      "archive_id": "HADOOP-10394",
+      "case_id": "HADOOP-10394_testDoFilterAuthenticationWithDomainPath",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "apache/hadoop",
+      "prompt_sha256": "0a84d5bad96a4fcd61b598fccde14cb0761b627e7249dc3dce505573675c815c",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-common-project/hadoop-auth/src/test/java/org/apache/hadoop/security/authentication/server/TestAuthenticationFilter.java",
+        "hadoop-common-project/hadoop-auth/pom.xml",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticatedURL.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticationException.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/util/Signer.java"
+      ]
+    },
+    {
+      "archive_id": "HADOOP-10394",
+      "case_id": "HADOOP-10394_testDoFilterAuthenticationWithInvalidToken",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "apache/hadoop",
+      "prompt_sha256": "fc915572a6e6d674550b1bcb3b326b179a3e2a7c12c497b61ec883c2b1a465cd",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-common-project/hadoop-auth/src/test/java/org/apache/hadoop/security/authentication/server/TestAuthenticationFilter.java",
+        "hadoop-common-project/hadoop-auth/pom.xml",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticatedURL.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/client/AuthenticationException.java",
+        "hadoop-common-project/hadoop-auth/src/main/java/org/apache/hadoop/security/authentication/util/Signer.java"
+      ]
+    },
+    {
+      "archive_id": "HADOOP-12181",
+      "case_id": "HADOOP-12181",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "88c517291b5518af2f2f7faf52c08ab333d8539ed93ae7df20776a3013177b55",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-common-project/hadoop-auth/src/test/java/org/apache/hadoop/security/authentication/util/TestZKSignerSecretProvider.java",
+        "hadoop-common-project/hadoop-auth/pom.xml"
+      ]
+    },
+    {
+      "archive_id": "HADOOP-12588",
+      "case_id": "HADOOP-12588",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "c325d5e07848e8364224c71e259b6c93650924c9e4e7506759dbb218c2b38eb7",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-common-project/hadoop-common/src/test/java/org/apache/hadoop/metrics2/impl/TestGangliaMetrics.java",
+        "hadoop-common-project/hadoop-common/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/metrics2/AbstractMetric.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/metrics2/MetricsRecord.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/metrics2/MetricsTag.java"
+      ]
+    },
+    {
+      "archive_id": "YARN-9551",
+      "case_id": "YARN-9551",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "006b230c02ff758b3b31aabe03a5d653559f33dacc86648e4742f5c0ec5747ca",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/test/java/org/apache/hadoop/yarn/client/api/impl/TestTimelineClientV2Impl.java",
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/io/Text.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/security/UserGroupInformation.java",
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-api/src/main/java/org/apache/hadoop/yarn/api/records/ApplicationId.java"
+      ]
+    },
+    {
+      "archive_id": "HBASE-27051",
+      "case_id": "HBASE-27051",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hbase",
+      "prompt_sha256": "61fc7920f73f5fc3eeb068615757bab4be3d878ac856879ccca749f4e1273ba4",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hbase-server/src/test/java/org/apache/hadoop/hbase/replication/regionserver/TestReplicationSource.java",
+        "hbase-server/pom.xml",
+        "hbase-common/src/main/java/org/apache/hadoop/hbase/Cell.java",
+        "hbase-common/src/main/java/org/apache/hadoop/hbase/CellBuilderFactory.java",
+        "hbase-common/src/main/java/org/apache/hadoop/hbase/CellBuilderType.java"
+      ]
+    },
+    {
+      "archive_id": "HDFS-15904",
+      "case_id": "HDFS-15904",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "e1d0822ebe165a151d6aba3630ea49e7623d0518e34493c6aa997238c63721c6",
+      "recipe": "rerun",
+      "related_paths": [
+        "hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java",
+        "hadoop-hdfs-project/hadoop-hdfs/pom.xml",
+        "hadoop-hdfs-project/hadoop-hdfs-client/src/main/java/org/apache/hadoop/hdfs/protocol/ErasureCodingPolicy.java",
+        "hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/datanode/DataNodeTestUtils.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/HadoopIllegalArgumentException.java"
+      ]
+    },
+    {
+      "archive_id": "YARN-9768",
+      "case_id": "YARN-9768",
+      "flags": [],
+      "license_files": [
+        "LICENSE-binary",
+        "LICENSE.txt"
+      ],
+      "project": "apache/hadoop",
+      "prompt_sha256": "c193fd7bbcbd965d33c4960c82102badfb0b3132a817ed27fbd25f2945b6231e",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-server/hadoop-yarn-server-resourcemanager/src/test/java/org/apache/hadoop/yarn/server/resourcemanager/security/TestDelegationTokenRenewer.java",
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-server/hadoop-yarn-server-resourcemanager/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/conf/Configuration.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/CommonConfigurationKeysPublic.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/FileSystem.java"
+      ]
+    },
+    {
+      "archive_id": "YARN-1268",
+      "case_id": "YARN-1268",
+      "flags": [
+        "license_not_verified"
+      ],
+      "license_files": [],
+      "project": "apache/hadoop",
+      "prompt_sha256": "0b0e3b732e9161fcab00c88ca4d3cbe2cd25276b0d06414a50f75933511cb7d2",
+      "recipe": "unsupported",
+      "related_paths": [
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-server/hadoop-yarn-server-resourcemanager/src/test/java/org/apache/hadoop/yarn/server/resourcemanager/scheduler/fair/TestFairScheduler.java",
+        "hadoop-yarn-project/hadoop-yarn/hadoop-yarn-server/hadoop-yarn-server-resourcemanager/pom.xml",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/conf/Configuration.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/metrics2/lib/DefaultMetricsSystem.java",
+        "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/security/UserGroupInformation.java"
+      ]
+    },
+    {
+      "archive_id": "ARIES-1580",
+      "case_id": "ARIES-1580",
+      "flags": [],
+      "license_files": [
+        "LICENSE"
+      ],
+      "project": "apache/aries",
+      "prompt_sha256": "44ce14efd727e30231ef8e871bd50461e2f5cd641cfaa8dcf567dee577e06511",
+      "recipe": "rerun",
+      "related_paths": [
+        "blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/ParserServiceImportXSDsBetweenNamespaceHandlersTest.java",
+        "blueprint/blueprint-itests/pom.xml",
+        "blueprint/blueprint-parser/src/main/java/org/apache/aries/blueprint/ComponentDefinitionRegistry.java",
+        "blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/cm/handler/Aries1503aNamespaceHandler.java",
+        "blueprint/blueprint-itests/src/test/java/org/apache/aries/blueprint/itests/cm/handler/Aries1503bNamespaceHandler.java"
+      ]
+    },
+    {
+      "archive_id": "HBASE-27193",
+      "case_id": "HBASE-27193",
+      "flags": [],
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "project": "apache/hbase",
+      "prompt_sha256": "561acb68cdebe0c64840996b3ca07e24fdfed96b1107a2d1dc2d10049dd1610c",
+      "recipe": "rerun",
+      "related_paths": [
+        "hbase-server/src/test/java/org/apache/hadoop/hbase/TestZooKeeper.java",
+        "hbase-server/pom.xml",
+        "hbase-client/src/main/java/org/apache/hadoop/hbase/client/Admin.java",
+        "hbase-client/src/main/java/org/apache/hadoop/hbase/client/ColumnFamilyDescriptorBuilder.java",
+        "hbase-client/src/main/java/org/apache/hadoop/hbase/client/Put.java"
+      ]
+    }
+  ],
+  "five_pass": true,
+  "protocol": {
+    "commit": "c1a11e68080b00a36c123d2d438eb3d09b2e215e",
+    "files": {
+      "prompts/copilot.toml": "4d6f7ec87e064ad0031395f200beb6b56dde67bf12aa494c45557c3afb98bec5",
+      "prompts/qwen.toml": "f06e36d3f75b5b958a9cffc3aa052d961affdaf494d5a3f328e3535cc44d3e93",
+      "reproflake_data.py": "2c282fa198e72592c6443615f878e2fc47a46a30a6bf3fcb17560c4c3bbcf537",
+      "src/five_pass_local.py": "d7223f5f4843c9a231578e7c74045ed466a70f4bd2ab25546ce9a20cce813004",
+      "src/holdout_local.py": "e41a3e2742f65846e9459a672a761c1ad652bd27a2d46c037dccb1f08df78fcb",
+      "src/training/prepare.py": "30be8987abe96dbb8aa6568d024f8582f94c137b6ed138868e01ba64dda840e7",
+      "src/workflow/__init__.py": "548036139631a71262c93af29fea64ca05c16f74aa58f4c7fa2865cc1ec936d2",
+      "src/workflow/__main__.py": "6fb01f2f4673c96df4459cf0103b099660b1e16613afb3c94d3b9d748c3e0e20",
+      "src/workflow/assertions.py": "88372848698f14c1e6bce27f080cde97e1fbd290a10d7aac43ce8d77fef65fb0",
+      "src/workflow/cases.py": "da38827732d18b9af4376d2cb594938a00bc1712adb69032b4b861c2dcb5a581",
+      "src/workflow/diff_context.py": "4de9c9f91b87f99c66d4813bc2e8ac2c984df3919d0344162a5e48a6ac3d8229",
+      "src/workflow/experiment.py": "7df423e32e4b2088b6f02851503fd88a220b922a86eef6935c046531ac380d8f",
+      "src/workflow/graph.py": "bb10888619e76584452c732a4eeb49a61e986d2db7d5df724ecca2de0b04a8d0",
+      "src/workflow/maven.py": "99e8da01efda1ab7a83f8f6ebb92f60ffa16f71afdc171c4aaa221643cc52c68",
+      "src/workflow/prepare.py": "1d54791cec7cdc641471108094ab442a63dedf9d4a5d19fa48c88036dceb6ffe",
+      "src/workflow/progress.py": "ed6eb65da1d5addc5f9b4c0ec5fca5a40a69c53fde06593717e9d48c9bc813eb",
+      "src/workflow/prompting.py": "050fdd0404d483e40d0ae68515673f537408076a8c85ee78c696de51758f4a38",
+      "src/workflow/providers.py": "6c51ade0de41873d937563e6a3c11c3f20d98f7646d5fa3ce3019856363de007",
+      "src/workflow/training_audit.py": "2d2a614a42ab7ca1c6bd32a80af7730b00a8cad4e877250e0822f70fc3c18599"
+    },
+    "host": "Darwin/arm64",
+    "images": {
+      "maven:3.8.8-eclipse-temurin-11": {
+        "digests": [
+          "maven@sha256:a9023829d06570e9e4f99928b360aca6a6ebec642901fa15b69726221dd2eda4"
+        ],
+        "id": "sha256:7090234abfb163626a8e5c20de1bbaf7d9c061ddadafd75045b94307c7409157",
+        "platform": "linux/arm64"
+      },
+      "maven:3.8.8-eclipse-temurin-17": {
+        "digests": [
+          "maven@sha256:40fcff4c4043d6adc90286c2e38ec70950f34f6dd5784f7e524866c66520cc23"
+        ],
+        "id": "sha256:2b73988e220c8ae04d13f94fa27472e7e0a8a54418a809a4aa6cd48db0e0b5ea",
+        "platform": "linux/arm64"
+      },
+      "maven:3.8.8-eclipse-temurin-8": {
+        "digests": [
+          "maven@sha256:daa5d635ffdeb1a3c31d12079b6829115214701828e43d61e4e7f6a61640e62c"
+        ],
+        "id": "sha256:5af1dcaddd957fde22b5af7485462e328581c9da9f711e8a2eee2b61321b8c2f",
+        "platform": "linux/arm64"
+      }
+    },
+    "python": "3.12.2"
+  },
+  "scope": "Verified publisher bytes, original-only prompt inputs, local license and common secret checks. No locally reproduced failure is sent; retries use bounded patch feedback."
+}

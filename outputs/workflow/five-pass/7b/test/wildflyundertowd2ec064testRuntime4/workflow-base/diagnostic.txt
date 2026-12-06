@@ -1,0 +1,5 @@
+Old-side mismatch at undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java:76 (declared position).
+Staged source: ''
+Patch old line: '}'
+error: patch failed: undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java:70
+error: undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem31TestCase.java: patch does not apply

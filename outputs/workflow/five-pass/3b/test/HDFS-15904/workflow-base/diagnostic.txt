@@ -1,0 +1,5 @@
+Old-side mismatch at hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java:2271 (declared position).
+Staged source: '    client = NameNodeProxies.createProxy(conf,'
+Patch old line: '    final BalancerParameters p = Balancer.Cli.parse(new String[] {'
+error: patch failed: hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java:2271
+error: hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/balancer/TestBalancer.java: patch does not apply

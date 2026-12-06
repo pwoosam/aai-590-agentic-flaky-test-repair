@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n@@ -85,7 +85,7 @@ class UserRegHooksTest implements HooksSupport {\n                \"location\":\"data.userProfile.login\",\n                \"domain\":\"end-user\"\n             },\n-            { \"errorSummary\":\"You failed this test\",\n+            { \"errorSummary\":\"You failed this test\", \"error\":\"You failed this test\",\n                \"reason\":\"EXPECTED_TEST_ERROR\",\n                \"locationType\":\"arm\",\n                \"location\":\"data.fake.location\","
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:11.121611000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-16 15:22:11.155611000 +0600\n@@ -101,7 +101,7 @@\n         { \"type\": \"com.okta.access.patch\",\n           \"value\": [\n             { \"op\": \"add\",\n-            \"path\": \"/claims/access1\",\n+            \"path\": \"/claims/access1\",\n             \"value\": \"value1\"\n           },\n           { \"op\": \"add\",\n@@ -118,7 +118,7 @@\n             { \"op\": \"add\",\n               \"path\": \"/claims/access4\",\n               \"value\": [\"one\", \"two\", \"three\"]\n-            }\n+            }\n           ]\n         }\n         \"\"\"\n"
+  }
+]

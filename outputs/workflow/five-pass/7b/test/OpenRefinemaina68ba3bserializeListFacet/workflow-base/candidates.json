@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n--- a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n+++ b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n@@ -106,7 +106,7 @@ public class ListFacetTests extends RefineTest {\n         facet.computeChoices(project, engine.getAllFilteredRows());\n \n         TestUtils.isSerializedTo(facet, jsonFacet);\n-    }\n+    }\n \n     @Test\n     public void serializeListFacetWithError() throws JsonParseException, JsonMappingException, IOException {\ndiff --git a/main/pom.xml b/main/pom.xml\n--- a/main/pom.xml\n+++ b/main/pom.xml\n@@ -10,7 +10,7 @@\n     <modelVersion>4.0.0</modelVersion>\n \n     <artifactId>main</artifactId>\n-    <packaging>jar</packaging>\n+    <packaging>jar</packaging>\n \n     <name>OpenRefine - main</name>\n     <description>OpenRefine is a free, open source power tool for working with messy data and improving it</description>"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\n--- Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-18 13:21:21.100000000 +0600\n+++ Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-18 13:21:21.130000000 +0600\n@@ -33,7 +33,7 @@\n         Route route = routeMatcher.lookupRoute(\"GET\", \"/\");\n         Assert.assertEquals(\"GET\\t/\\t/\", route.toString());\n \n-        List<Route> routes = routeMatcher.getBefore(\"/\");\n+        List<Route> routes = routeMatcher.getBefore(\"/\").stream().sorted().collect(Collectors.toList());\n         Assert.assertEquals(1, routes.size());\n \n \n"
+  }
+]

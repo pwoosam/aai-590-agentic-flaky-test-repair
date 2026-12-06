@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\nindex 16a5b7c..b0a5b7c 100644\n--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n@@ -165,7 +165,7 @@ public void jacksonMetaAnnotated() throws Exception {\n     String json = \"{\\\"X\\\":1,\\\"A\\\":1,\\\"B\\\":true}\";\n     ImmutableJacksonUsingMeta value = OBJECT_MAPPER.readValue(json, ImmutableJacksonUsingMeta.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n-  }\n+  }\n \n   @Test\n   public void keywordNames() throws Exception {"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\nindex 16a5b7c..b0a5b7c 100644\n--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n@@ -165,7 +165,7 @@ public void jacksonMetaAnnotated() throws Exception {\n     String json = \"{\\\"X\\\":1,\\\"A\\\":1,\\\"B\\\":true}\";\n     ImmutableJacksonUsingMeta value = OBJECT_MAPPER.readValue(json, ImmutableJacksonUsingMeta.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n-  }\n+  }\n \n   @Test\n   public void keywordNames() throws Exception {"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\t2025-06-17 13:27:27.121000000 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem110TestCase.java\t2025-06-17 13:27:27.141000000 +0600\n@@ -30,6 +30,7 @@\n import org.junit.Test;\n \n public class UndertowSubsystem110TestCase extends AbstractUndertowSubsystemTestCase {\n+    private final String virtualHostName = \"default-virtual-host\";\n \n     private final String virtualHostName = \"some-server\";\n     private final int flag = 1;\n"
+  }
+]

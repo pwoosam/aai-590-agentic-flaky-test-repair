@@ -1,0 +1,5 @@
+Old-side mismatch at tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java:69 (declared position).
+Staged source: ''
+Patch old line: '    public void savesMultiLabel() throws IOException {'
+error: patch failed: tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java:69
+error: tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java: patch does not apply

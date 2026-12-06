@@ -1,0 +1,7 @@
+Old-side mismatch at blade-core/src/main/java/com/hellokaton/blade/annotation/route/GET.java:13 (declared position).
+Staged source: ''
+Patch old line: '    String[] value() default "/";'
+error: patch failed: blade-core/src/main/java/com/hellokaton/blade/annotation/route/GET.java:13
+error: blade-core/src/main/java/com/hellokaton/blade/annotation/route/GET.java: patch does not apply
+error: patch failed: blade-core/src/main/java/com/hellokaton/blade/annotation/Path.java:23
+error: blade-core/src/main/java/com/hellokaton/blade/annotation/Path.java: patch does not apply

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/SamlHooksTest.groovy\n@@ -31,7 +31,7 @@ class SamlHooksTest implements HooksSupport {\n \n         def expectedToString = expected \"\"\"\n         { \"commands\": [\n-          { \"type\": \"com.okta.assertion.patch\",\n+          { \"type\": \"com.okta.assertion.patch\",\n             \"value\": [{\n               \"op\": \"replace\",\n               \"path\": \"/claims/array/attributeValues/1/value\",\ndiff --git a/hooks/pom.xml b/hooks/pom.xml\n--- a/hooks/pom.xml\n+++ b/hooks/pom.xml\n@@ -10,7 +10,7 @@\n   ~ Unless required by applicable law or agreed to in writing, software\n   ~ distributed under the License is distributed on an \"AS IS\" BASIS,\n   ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n-  ~ See the License for the specific language governing permissions and\n+  ~ See the License for the specific language governing permissions and\n   ~ limitations under the License.\n   -->\n   <project xmlns=\"http://maven.apache.org/POM/4.0.0\""
+  }
+]

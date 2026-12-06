@@ -1,0 +1,5 @@
+Old-side mismatch at tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java:64 (declared position).
+Staged source: '        // TODO use this to compare literal saver outputs'
+Patch old line: '        saver.save(tmp, before, responseNames);'
+error: patch failed: tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java:64
+error: tests/src/test/java/org/tribuo/tests/csv/CSVSaverWithMultiOutputsTest.java: patch does not apply

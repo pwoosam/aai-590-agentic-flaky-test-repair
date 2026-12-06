@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem70TestCase.java Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem70TestCase.java\n--- Flaky/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem70TestCase.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/undertow/src/test/java/org/wildfly/extension/undertow/UndertowSubsystem70TestCase.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -59,7 +59,7 @@\n \n     protected KernelServices standardSubsystemTest(String configId, boolean compareXml) throws Exception {\n         return super.standardSubsystemTest(configId, false);\n-    }\n+    }\n \n     @Test\n     public void testRuntime() throws Exception {\n"
+  }
+]

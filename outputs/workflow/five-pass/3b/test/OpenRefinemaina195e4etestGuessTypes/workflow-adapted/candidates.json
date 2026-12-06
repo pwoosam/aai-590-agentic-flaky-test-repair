@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java Fixed/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\n--- Flaky/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\t2025-06-16 17:02:02.121021000 +0600\n+++ Fixed/main/tests/server/src/com/google/refine/commands/recon/GuessTypesOfColumnCommandTests.java\t2025-06-16 17:02:02.155021000 +0600\n@@ -115,7 +115,7 @@\n 115|                 \"       \\\"types\\\" : [ {\\n\" +\n 116|                 \"         \\\"count\\\" : 2,\\n\" +\n 117|                 \"         \\\"id\\\" : \\\"Q3624078\\\",\\n\" +\n-118|                 \"         \\\"name\\\" : \\\"sovereign state\\\",\\n\" +\n+118|                 \"         \\\"name\\\" : \\\"country\\\",\\n\" +\n 119|                 \"         \\\"score\\\" : 2\\n\" +\n 120|                 \"       }, {\\n\" +\n 121|                 \"         \\\"count\\\" : 1,\\n\" +\n"
+  }
+]

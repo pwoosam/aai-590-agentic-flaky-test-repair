@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 17:21:21.100000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 17:21:21.130000000 +0600\n@@ -254,7 +254,7 @@\n \n         def builder = Hooks.builder()\n             .oauth2(\n-                setAccessTokenExpiration(4242),\n+                setAccessTokenExpiration(4241),\n                 setIdTokenExpiration(2424))\n \n         def expectedToString = expected \"\"\"\n"
+  }
+]

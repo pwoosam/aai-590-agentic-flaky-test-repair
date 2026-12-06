@@ -1,0 +1,5 @@
+Old-side mismatch at src/test/java/com/lazerycode/jmeter/json/TestConfigTest.java:27 (declared position).
+Staged source: '        assertThat(testConfig.getFullConfig())'
+Patch old line: '    }'
+error: patch failed: src/test/java/com/lazerycode/jmeter/json/TestConfigTest.java:27
+error: src/test/java/com/lazerycode/jmeter/json/TestConfigTest.java: patch does not apply

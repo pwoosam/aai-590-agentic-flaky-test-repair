@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-16 15:22:21.121521500 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-16 15:22:21.155521700 +0600\n@@ -69,7 +69,7 @@\n 70|            \"errorSummary\":\"Errors were found in the user profile\",\n 71|            \"errorCauses\":[\n 72|               { \"errorSummary\":\"You specified an invalid email domain\",\n-73|                  \"reason\":\"INVALID_EMAIL_DOMAIN\",\n+73|                  \"reason\":\"INVALID_EMAIL_DOMAIN\",\n 74|                  \"locationType\":\"body\",\n 75|                  \"location\":\"data.userProfile.login\",\n 76|                  \"domain\":\"end-user\"\n"
+  }
+]

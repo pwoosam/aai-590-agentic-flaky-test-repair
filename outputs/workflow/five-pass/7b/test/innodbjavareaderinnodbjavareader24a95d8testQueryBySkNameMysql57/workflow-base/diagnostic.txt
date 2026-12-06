@@ -1,0 +1,5 @@
+Old-side mismatch at innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:117 (declared position).
+Staged source: '        testInstance.isMysql8Flag.set(false);'
+Patch old line: '    testQueryBySkName(a -> a.withMysql57());'
+error: patch failed: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java:117
+error: innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/AbstractTest.java: patch does not apply

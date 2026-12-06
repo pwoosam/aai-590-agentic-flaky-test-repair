@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java Fixed/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n--- Flaky/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\t2025-06-16 14:22:11.121025000 +0600\n+++ Fixed/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\t2025-06-16 14:22:11.155025000 +0600\n@@ -121,7 +121,7 @@\n     }\n \n     @Test\n-    public void testAddStatics() {\n+    public void testAddStatics() throws InterruptedException {\n         Blade blade = Blade.create();\n         blade.staticOptions(options -> {\n             options.addStatic(\"/assets/\");\n@@ -130,6 +130,7 @@\n         assertEquals(7, blade.staticOptions().getPaths().size());\n         assertEquals(Boolean.TRUE, blade.staticOptions().getPaths().contains(\"/assets/\"));\n         assertEquals(Boolean.FALSE, blade.staticOptions().getPaths().contains(\"/hello/\"));\n+        Thread.sleep(1000);\n     }\n \n     @Test\n"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n@@ -171,7 +171,7 @@ public void keywordNames() throws Exception {\n     String json = \"{\\\"long\\\":111,\\\"default\\\":true}\";\n     KeywordNames value = OBJECT_MAPPER.readValue(json, KeywordNames.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n-  }\n+  }\n \n   @Test\n   public void lazyAttribute() throws Exception {\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n@@ -173,7 +173,7 @@ public void keywordNames() throws Exception {\n     KeywordNames value = OBJECT_MAPPER.readValue(json, KeywordNames.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n   }\n-\n+  @Test\n   public void lazyAttribute() throws Exception {\n     String json = \"{\\\"lazy\\\":true}\";\n     LazyAttribute value = OBJECT_MAPPER.readValue(json, LazyAttribute.class);"
+  }
+]

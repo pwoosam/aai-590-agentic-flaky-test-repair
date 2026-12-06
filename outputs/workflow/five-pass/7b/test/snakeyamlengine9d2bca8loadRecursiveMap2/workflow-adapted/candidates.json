@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java Fixed/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\n--- Flaky/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\t2025-06-17 13:27:21.100000000 +0600\n+++ Fixed/src/test/java/org/snakeyaml/engine/usecases/recursive/RecursiveMapTest.java\t2025-06-17 13:27:21.120000000 +0600\n@@ -49,7 +49,7 @@\n         map1.put(\"next\", map2);\n         map2.put(\"next\", map1);\n         Dump dump = new Dump(DumpSettings.builder().build());\n-        String output1 = dump.dumpToString(map1);\n+        String output1 = dump.dumpToString(map1, null);\n         assertEquals(\"&id001\\n\" + \"next:\\n\" + \"  next: *id001\\n\" + \"  name: second\\n\" + \"name: first\\n\",\n             output1);\n \n"
+  }
+]

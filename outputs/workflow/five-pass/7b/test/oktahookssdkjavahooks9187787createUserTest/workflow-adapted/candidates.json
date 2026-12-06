@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\t2025-06-17 17:21:21.100000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\t2025-06-17 17:21:21.120000000 +0600\n@@ -29,6 +29,7 @@\n \n     @Test\n     void createUserTest() {\n+        Hooks.builder().userImport(createUser())\n \n         def builder = Hooks.builder()\n                 .userImport(createUser())\n"
+  }
+]

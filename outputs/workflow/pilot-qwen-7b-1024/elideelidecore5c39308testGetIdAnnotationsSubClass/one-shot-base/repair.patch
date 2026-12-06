@@ -1,0 +1,12 @@
+diff --git a/elide-core/src/test/java/com/yahoo/elide/core/dictionary/EntityDictionaryTest.java b/elide-core/src/test/java/com/yahoo/elide/core/dictionary/EntityDictionaryTest.java
+--- a/elide-core/src/test/java/com/yahoo/elide/core/dictionary/EntityDictionaryTest.java
++++ b/elide-core/src/test/java/com/yahoo/elide/core/dictionary/EntityDictionaryTest.java
+@@ -544,7 +544,7 @@ public void testGetIdAnnotationsSubClass() throws Exception {
+                 .collect(Collectors.toList());
+ 
+         assertEquals(actualAnnotationsClasses, expectedAnnotationClasses,
+-                "getIdAnnotations returns annotations on the ID field when defined in a super class");
++                "getIdAnnotations returns annotations on the ID field when defined in a super class");
+     }
+ 
+     @Test

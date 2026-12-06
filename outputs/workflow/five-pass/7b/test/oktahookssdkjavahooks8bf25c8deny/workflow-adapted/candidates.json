@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 14:21:21.010000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 14:21:21.040000000 +0600\n@@ -10,6 +10,7 @@\n import static com.okta.hooks.sdk.commands.UserRegistrationCommand.addProfileProperties\n import static com.okta.hooks.sdk.commands.UserRegistrationCommand.allowRegistration\n import static com.okta.hooks.sdk.commands.UserRegistrationCommand.denyRegistration\n+import static com.okta.hooks.sdk.commands.UserRegistrationCommand.allowRegistration\n import static org.hamcrest.MatcherAssert.assertThat\n import static org.hamcrest.Matchers.is\n \n@@ -100,7 +101,7 @@\n \n         def expectedToString = expected\"\"\"{\"error\": {\"errorCauses\": [{ \"errorSummary\": \"test-error1\" },{ \"errorSummary\": \"test-error2\" }]}}\"\"\"\n         assertThat builder.toString(), is(expectedToString)\n-    }\n+    }\n \n     @Test\n     void deny() {\n"
+  }
+]

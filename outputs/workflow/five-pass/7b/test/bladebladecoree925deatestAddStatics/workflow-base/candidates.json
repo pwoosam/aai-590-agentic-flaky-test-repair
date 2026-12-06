@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java b/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n--- a/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n+++ b/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n@@ -127,7 +127,7 @@ public class BladeTest {\n         assertEquals(7, blade.staticOptions().getPaths().size());\n         assertEquals(Boolean.TRUE, blade.staticOptions().getPaths().contains(\"/assets/\"));\n         assertEquals(Boolean.FALSE, blade.staticOptions().getPaths().contains(\"/hello/\"));\n-        assertEquals(1, blade.staticOptions().getPaths().size());\n+        assertEquals(2, blade.staticOptions().getPaths().size());\n     }\n \n     @Test\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java b/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n--- a/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n+++ b/blade-core/src/test/java/com/hellokaton/blade/BladeTest.java\n@@ -127,7 +127,7 @@ public class BladeTest {\n         assertEquals(7, blade.staticOptions().getPaths().size());\n         assertEquals(Boolean.TRUE, blade.staticOptions().getPaths().contains(\"/assets/\"));\n         assertEquals(Boolean.FALSE, blade.staticOptions().getPaths().contains(\"/hello/\"));\n-        assertEquals(1, blade.staticOptions().getPaths().size());\n+        assertEquals(2, blade.staticOptions().getPaths().size());\n     }\n \n     @Test\ndiff --git a/blade-core/src/main/java/com/hellokaton/blade/Blade.java b/blade-core/src/main/java/com/hellokaton/blade/Blade.java\n--- a/blade-core/src/main/java/com/hellokaton/blade/Blade.java\n+++ b/blade-core/src/main/java/com/hellokaton/blade/Blade.java\n@@ -123,6 +123,7 @@ public class Blade {\n         this.staticOptions = new StaticOptions();\n     }\n \n+    public void addStatic(String path) {\n+        this.staticOptions.addStatic(path);\n+    }\n \n     public StaticOptions staticOptions() {\n         return this.staticOptions;"
+  }
+]

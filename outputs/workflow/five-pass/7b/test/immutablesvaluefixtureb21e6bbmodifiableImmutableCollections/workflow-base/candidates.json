@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java b/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\n--- a/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\n+++ b/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\n@@ -197,6 +197,7 @@ public void modifiableImmutableCollections() {\n     check(m.b()).isOf(\"d\", \"e\");\n \n     check(m.c().values()).isOf(1, 2);\n+    check(m.c().keySet()).isOf(\"x\", \"y\");\n \n     check(m.d().isEmpty());\n \ndiff --git a/value-fixture/pom.xml b/value-fixture/pom.xml\n--- a/value-fixture/pom.xml\n+++ b/value-fixture/pom.xml\n@@ -35,7 +35,7 @@\n     <maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>\n     <maven.compiler.source>1.8</maven.compiler.source>\n     <maven.compiler.target>1.8</maven.compiler.target>\n-  </properties>\n+  </properties>\n \n   <dependencies>\n     <dependency>"
+  }
+]

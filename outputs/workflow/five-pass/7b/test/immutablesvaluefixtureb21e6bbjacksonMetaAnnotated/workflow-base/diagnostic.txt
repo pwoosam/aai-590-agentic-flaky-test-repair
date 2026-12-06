@@ -1,0 +1,5 @@
+Old-side mismatch at value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java:170 (declared position).
+Staged source: '  @Test'
+Patch old line: '  public void keywordNames() throws Exception {'
+error: patch failed: value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java:166
+error: value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java: patch does not apply

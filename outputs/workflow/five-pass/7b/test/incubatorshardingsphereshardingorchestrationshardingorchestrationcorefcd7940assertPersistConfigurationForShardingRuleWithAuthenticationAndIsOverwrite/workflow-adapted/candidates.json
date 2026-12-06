@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java Fixed/sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java\n--- Flaky/sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java\t2025-06-17 14:27:21.120000000 +0600\n+++ Fixed/sharding-orchestration/sharding-orchestration-core/src/test/java/org/apache/shardingsphere/orchestration/internal/registry/config/service/ConfigurationServiceTest.java\t2025-06-17 14:27:21.140000000 +0600\n@@ -180,7 +180,7 @@\n         verify(regCenter).persist(\"/test/config/props\", PROPS_YAML);\n     }\n     \n-    @Test\n+    @Test(timeout = 5000)\n     public void assertPersistConfigurationForShardingRuleWithAuthenticationAndIsOverwrite() {\n         ConfigurationService configurationService = new ConfigurationService(\"test\", regCenter);\n         configurationService.persistConfiguration(\"sharding_db\", createDataSourceConfigurations(), createShardingRuleConfiguration(), createAuthentication(), createProperties(), true);\n"
+  }
+]

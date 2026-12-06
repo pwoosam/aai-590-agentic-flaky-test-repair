@@ -21,7 +21,7 @@ from dotenv import dotenv_values
 from .training.prepare import OriginalSnapshot
 from .workflow.cases import Case, allowed_path, load_cases
 from .workflow.experiment import complete_rows, fingerprint, jsonl
-from .workflow.graph import ARMS, recipe_for
+from .workflow.graph import ARMS, DATASET_FLAKE_EVIDENCE, recipe_for
 from .workflow.maven import STUDY_IMAGES
 from .workflow.prompting import REPRODUCED_TARGET_EVIDENCE, prompt_messages
 from .workflow.providers import SENSITIVE_TEXT
@@ -89,7 +89,9 @@ def writer_lock(path):
         yield file.fileno()
 
 
-def check_batch(batch, split, rows, ids, *, settings=None, require_complete=True):
+def check_batch(
+    batch, split, rows, ids, *, settings=None, require_complete=True, arms=ARMS
+):
     """Validate identities and accept only a complete-case prefix on recovery."""
     manifest_path = batch / "batch.json"
     runs_path = batch / "runs.jsonl"
@@ -101,7 +103,7 @@ def check_batch(batch, split, rows, ids, *, settings=None, require_complete=True
     if (
         manifest["split"] != split
         or manifest["provider_mode"] != "live"
-        or manifest["arms"] != list(ARMS)
+        or manifest["arms"] != list(arms)
         or manifest["case_ids"] != ids
         or manifest["case_manifest"] != fingerprint(rows)
         or manifest["settings"]["profile"] != "benchmark"
@@ -117,11 +119,11 @@ def check_batch(batch, split, rows, ids, *, settings=None, require_complete=True
             or row["project_id"] != projects.get(row["case_id"])
         ):
             raise ValueError(f"Incorrect record identity in {runs_path}")
-    expected_order = [(case_id, arm) for case_id in ids for arm in ARMS]
+    expected_order = [(case_id, arm) for case_id in ids for arm in arms]
     actual = [(row["case_id"], row["arm"]) for row in records]
     if require_complete:
-        complete_rows(records, ids, ARMS)
-    elif len(actual) % len(ARMS) or actual != expected_order[: len(actual)]:
+        complete_rows(records, ids, arms)
+    elif len(actual) % len(arms) or actual != expected_order[: len(actual)]:
         raise ValueError(
             "Not a complete-case prefix. Preserve the batch; do not resume."
         )
@@ -469,6 +471,7 @@ class Study:
                 self.root / name
                 for name in (
                     "src/holdout_local.py",
+                    "src/five_pass_local.py",
                     "src/training/prepare.py",
                     "reproflake_data.py",
                 )
@@ -484,7 +487,7 @@ class Study:
             "host": f"{platform.system()}/{platform.machine()}",
         }
 
-    def review_packet(self, name, ids):
+    def review_packet(self, name, ids, *, five_pass=False):
         selected = set(ids)
         entries = []
         archive_hashes = self.archive_hashes(ids, verify_publisher=True)
@@ -524,9 +527,12 @@ class Study:
                 context["files"] = [
                     f for f in context["files"] if allowed_path(f["path"])
                 ]
-                context["environment"][
-                    "Fresh original result"
-                ] = REPRODUCED_TARGET_EVIDENCE
+                if five_pass:
+                    context["environment"]["Dataset evidence"] = DATASET_FLAKE_EVIDENCE
+                else:
+                    context["environment"][
+                        "Fresh original result"
+                    ] = REPRODUCED_TARGET_EVIDENCE
                 entry["recipe"] = recipe_for(case)
                 entry["related_paths"] = [f["path"] for f in context["files"]]
                 messages = prompt_messages(context)
@@ -537,6 +543,10 @@ class Study:
                 if any(SENSITIVE_TEXT.search(f["text"]) for f in context["files"]):
                     entry["flags"].append("possible_sensitive_text")
             except (OSError, KeyError, ValueError, BadZipFile) as exc:
+                if five_pass:
+                    entry["flags"] = [f"source_context_{type(exc).__name__}"]
+                    entries.append(entry)
+                    continue
                 raise ValueError(
                     f"Could not review original inputs for {case.case_id}"
                 ) from exc
@@ -552,7 +562,12 @@ class Study:
             "case_ids": ids,
             "case_manifest": fingerprint(self.rows()),
             "protocol": self.protocol(),
-            "scope": "Verified publisher bytes, original-only prompt inputs, local license and common secret checks. Live workflow additionally sends bounded fresh original and retry diagnostics.",
+            "scope": (
+                "Verified publisher bytes, original-only prompt inputs, local license and common secret checks. No locally reproduced failure is sent; retries use bounded patch feedback."
+                if five_pass
+                else "Verified publisher bytes, original-only prompt inputs, local license and common secret checks. Live workflow additionally sends bounded fresh original and retry diagnostics."
+            ),
+            **({"five_pass": True} if five_pass else {}),
         }
         if packet.exists() and read(packet) != document:
             archived = packet.with_name(f"{packet.stem}-{digest(packet)}.json")
@@ -561,7 +576,8 @@ class Study:
             else:
                 packet.unlink()
         bind(packet, document)
-        self.check_review_findings(document)
+        if not five_pass:
+            self.check_review_findings(document)
         print(
             f"Recorded local source checks for {len(ids)} cases: {packet}", flush=True
         )
@@ -577,14 +593,23 @@ class Study:
         if flagged:
             raise ValueError("Source check blocked the batch: " + "; ".join(flagged))
 
-    def require_review(self, name, ids):
+    def require_review(self, name, ids, *, five_pass=False):
         packet = self.output / "review" / f"{name}.json"
         if not packet.is_file():
             raise ValueError(f"Run the local source checks first: {packet}.")
         document = read(packet)
-        self.check_review_findings(document)
+        if not five_pass:
+            self.check_review_findings(document)
         if (
-            document["case_ids"] != ids
+            bool(document.get("five_pass")) != five_pass
+            or (
+                five_pass
+                and (
+                    len(document["cases"]) != len(ids)
+                    or {entry["case_id"] for entry in document["cases"]} != set(ids)
+                )
+            )
+            or document["case_ids"] != ids
             or document["case_manifest"] != fingerprint(self.rows())
             or document["protocol"] != self.protocol()
             or document["archives"] != self.archive_hashes(ids)

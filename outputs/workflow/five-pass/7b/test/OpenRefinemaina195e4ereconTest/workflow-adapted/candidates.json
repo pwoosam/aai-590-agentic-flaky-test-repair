@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java Fixed/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\n--- Flaky/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\t2025-06-17 14:23:21.121300000 +0600\n+++ Fixed/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\t2025-06-17 14:23:21.147300000 +0600\n@@ -370,7 +370,7 @@\n                     \"        \\\"type\\\": {\\n\" +\n                     \"                \\\"id\\\": \\\"Q11424\\\",\\n\" +\n                     \"                \\\"name\\\": \\\"film\\\"\\n\" +\n-                    \"        },\\n\" +\n+                    \"        },\\n\" +\n                     \"        \\\"autoMatch\\\": true,\\n\" +\n                     \"        \\\"batchSize\\\": 10,\\n\" +\n                     \"        \\\"columnDetails\\\": [\\n\" +\n"
+  }
+]

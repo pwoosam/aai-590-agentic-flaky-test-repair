@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\nindex 1234567..89abcdef 100644\n--- a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -64,7 +64,7 @@ public class ReferencesTest {\n     // this is VERY BAD code\n     // the map has itself as a key (no idea why it may be used except of a DoS attack)\n     HashMap f = new HashMap();\n-    f.put(f, \"a\");\n+    f.put(\"f\", \"a\");\n     f.put(\"g\", root);\n \n     Dump dump = new Dump(DumpSettings.builder().build());"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\nindex 1234567..89abcdef 100644\n--- a/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n+++ b/src/test/java/org/snakeyaml/engine/usecases/references/ReferencesTest.java\n@@ -90,7 +90,7 @@ public void referencesWithRecursiveKeysNotAllowedByDefault() {\n     long time2 = System.currentTimeMillis();\n     float duration = (time2 - time1) / 1000;\n     assertTrue(duration < 1.0, \"It should fail quickly. Time was \" + duration + \" seconds.\");\n-  }\n+  }\n \n   @Test\n   @DisplayName(\"Parsing with aliases may take a lot of time, CPU and memory\")"
+  }
+]

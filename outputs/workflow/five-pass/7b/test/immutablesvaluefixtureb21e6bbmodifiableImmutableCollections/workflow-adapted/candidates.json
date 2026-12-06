@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java Fixed/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\n--- Flaky/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\t2025-06-17 12:27:21.100000000 +0600\n+++ Fixed/value-fixture/test/org/immutables/fixture/modifiable/ModifiablesTest.java\t2025-06-17 12:27:21.120000000 +0600\n@@ -197,7 +197,7 @@\n     m.addB(\"d\", \"e\");\n     m.putC(\"x\", 1);\n     m.putC(\"y\", 2);\n-    \n+\n     check(m.a()).isA(ImmutableCollection.class);\n     check(m.b()).isA(ImmutableCollection.class);\n     check(m.c()).isA(ImmutableMultimap.class);\n@@ -213,7 +213,7 @@\n     check(m.b()).isOf(\"d\", \"e\");\n \n     check(m.c().values()).isOf(1, 2);\n-    check(m.c().keySet()).isOf(\"x\", \"y\");\n+    check(m.c().keySet()).isOf(\"y\", \"x\");\n \n     check(m.d().isEmpty());\n \n"
+  }
+]

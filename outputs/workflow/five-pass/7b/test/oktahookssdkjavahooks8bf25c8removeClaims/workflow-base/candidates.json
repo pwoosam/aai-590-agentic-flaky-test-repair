@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n@@ -186,7 +186,7 @@ class TokenHooksTest {\n         assertThat builder.toString(), is(expectedToString)\n     }\n \n-    @Test\n+    @Test(timeout = 5000)\n     void removeClaims() {\n \n         def builder = Hooks.builder()\n```"
+  }
+]

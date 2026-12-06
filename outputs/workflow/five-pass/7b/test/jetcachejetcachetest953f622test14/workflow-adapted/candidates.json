@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java Fixed/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\n--- Flaky/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\t2025-06-17 13:27:21.120000000 +0600\n+++ Fixed/jetcache-test/src/test/java/com/alicp/jetcache/embedded/CaffeineCacheTest.java\t2025-06-17 13:27:21.140000000 +0600\n@@ -21,7 +21,7 @@\n \n     @Test\n     public void test() throws Exception {\n-        super.test(500, false);\n+        super.test(500, true);\n \n //        cache = EmbeddedCacheBuilder.createEmbeddedCacheBuilder()\n //                .buildFunc(getBuildFunc()).expireAfterWrite(100, TimeUnit.MILLISECONDS).limit(2).build();\n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\n--- Flaky/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-16 15:22:21.221625000 +0600\n+++ Fixed/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java\t2025-06-16 15:22:21.255625000 +0600\n@@ -118,7 +118,7 @@\n     assertThat(test.getValues().get(ID2)).isEqualTo(\"124\");\n     assertThat(test.getIds()).containsExactly(ID1, ID2, ID3);\n     assertThat(test.getTimeSeries().get(ID4)).isEqualTo(TIME_SERIES);\n-    assertThat(test.getValues().get(ID3)).isEqualTo(\"201\");\n+    assertThat(test.getValues().get(ID3)).isEqualTo(\"200\");\n   }\n \n   @Test\n"
+  }
+]

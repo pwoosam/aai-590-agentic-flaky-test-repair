@@ -1,0 +1,6 @@
+org.mockito.exceptions.verification.TooManyActualInvocations 
+connection.close();
+Wanted 1 time:
+-> at org.apache.shardingsphere.shardingjdbc.jdbc.core.datasource.MasterSlaveDataSourceTest.assertGetDatabaseProductName(MasterSlaveDataSourceTest.java:116)
+But was 2 times. Undesired invocation:
+-> at org.apache.shardingsphere.shardingjdbc.jdbc.core.context.MasterSlaveRuntimeContext.createCachedDatabaseMetaData(MasterSlaveRuntimeContext.java:50)

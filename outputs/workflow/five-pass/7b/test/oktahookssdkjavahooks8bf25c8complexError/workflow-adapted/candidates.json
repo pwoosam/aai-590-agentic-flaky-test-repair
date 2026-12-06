@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 17:21:27.122000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\t2025-06-17 17:21:27.172000000 +0600\n@@ -26,6 +26,7 @@\n import static org.hamcrest.Matchers.is\n import static org.hamcrest.Matchers.notNullValue\n import static org.hamcrest.Matchers.nullValue\n+import static org.hamcrest.Matchers.startsWith\n import static org.mockito.Mockito.*\n \n class UserRegHooksTest implements HooksSupport {\n@@ -85,7 +86,7 @@\n \n         def expectedToString = expected \"\"\"\n         {\n-            \"error\":{\n+            \"error\":notNullValue(),\n                \"errorSummary\":\"Errors were found in the user profile\",\n                \"errorCauses\":[\n                   { \"errorSummary\":\"You specified an invalid email domain\",\n"
+  }
+]

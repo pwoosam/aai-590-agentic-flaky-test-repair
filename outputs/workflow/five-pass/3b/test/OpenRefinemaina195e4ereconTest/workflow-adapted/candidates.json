@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java Fixed/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\n--- Flaky/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/main/tests/server/src/com/google/refine/model/recon/StandardReconConfigTests.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -365,7 +365,7 @@\n \n             Row row = project.rows.get(0);\n             Cell cell = row.cells.get(1);\n-            assertNotNull(cell.recon);\n+            assertNotNull(cell.recon) && cell.recon.service.equals(url.toString());\n             assertEquals(cell.recon.service, url.toString());\n             assertEquals(cell.recon.getBestCandidate().types[0], \"Q24862\");\n         }\n"
+  }
+]

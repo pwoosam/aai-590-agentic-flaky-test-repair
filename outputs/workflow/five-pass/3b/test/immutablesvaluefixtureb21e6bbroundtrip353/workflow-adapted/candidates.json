@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/value-fixture/src/main/java/org/immutables/fixture/jackson/BugsTest.java Fixed/value-fixture/src/main/java/org/immutables/fixture/jackson/BugsTest.java\n--- Flaky/value-fixture/src/main/java/org/immutables/fixture/jackson/BugsTest.java\t2025-06-16 15:22:11.121611000 +0600\n+++ Fixed/value-fixture/src/main/java/org/immutables/fixture/jackson/BugsTest.java\t2025-06-16 15:22:11.155611000 +0600\n@@ -56,7 +56,7 @@\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n-    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n+    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\");\n   }\n \n   @Test\n"
+  }
+]

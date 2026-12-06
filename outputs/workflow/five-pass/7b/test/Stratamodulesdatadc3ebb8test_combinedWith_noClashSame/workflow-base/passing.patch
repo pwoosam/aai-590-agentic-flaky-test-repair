@@ -1,0 +1,12 @@
+diff --git a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java
+--- a/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java
++++ b/modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java
+@@ -227,7 +227,7 @@ public void test_combinedWith_noClashSame() {
+     MarketData test = test1.combinedWith(test2);
+     assertThat(test.getValue(ID1)).isEqualTo(VAL1);
+     assertThat(test.getValue(ID2)).isEqualTo(VAL2);
+-    assertThat(test.getIds()).containsExactly(ID1, ID2);
++    assertThat(test.getIds()).contains(ID1, ID2);
+   }
+ 
+   @Test

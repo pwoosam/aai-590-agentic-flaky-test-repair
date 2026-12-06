@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\nindex 1234567890..abcdef0123 100644\n--- a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n@@ -56,7 +56,7 @@ public class BugsTest {\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n-    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n+    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\");\n   }\n \n   @Test\n@@ -63,7 +63,7 @@ public class BugsTest {\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n-    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n+    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\");\n   }\n }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\nindex 1234567890..abcdef0123 100644\n--- a/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/BugsTest.java\n@@ -56,7 +56,7 @@ public class BugsTest {\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n-    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n+    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\");\n   }\n \n   @Test\n@@ -63,7 +63,7 @@ public class BugsTest {\n     check(info.abraCadabra()).is(1);\n     check(info.focusPocus());\n \n-    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\".replace('\\'', '\"'));\n+    check(json).is(\"{'abra_cadabra':1,'focus_pocus':true}\");\n   }\n }"
+  }
+]

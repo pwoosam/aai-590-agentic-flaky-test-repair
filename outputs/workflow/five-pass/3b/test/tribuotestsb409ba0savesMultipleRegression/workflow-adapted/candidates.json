@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/Core/src/main/java/org/tribuo/transform/FeatureTransformer.java Fixed/Core/src/main/java/org/tribuo/transform/FeatureTransformer.java\n--- Flaky/Core/src/main/java/org/tribuo/transform/FeatureTransformer.java\t2025-06-16 15:22:21.121021000 +0600\n+++ Fixed/Core/src/main/java/org/tribuo/transform/FeatureTransformer.java\t2025-06-16 15:22:21.155021000 +0600\n@@ -1,5 +1,5 @@\n /*\n- * Copyright (c) 2015-2020, Oracle and/or its affiliates. All rights reserved.\n+ * Copyright (c) 2015-2021, Oracle and/or its affiliates. All rights reserved.\n  *\n  * Licensed under the Apache License, Version 2.0 (the \"License\");\n  * you may not use this file except in compliance with the License.\n@@ -100,7 +100,7 @@\n         }\n \n         // If we have a feature with the same name, we need to rename it.\n-        if (featureMap.containsKey(feature.getName())) {\n+        if (featureMap.containsKey(feature.getName()) && !featureMap.get(feature.getName()).equals(feature)) {\n             // We need to rename the feature.\n             String newName = feature.getName() + \"_\" + featureMap.size();\n             featureMap.put(newName, feature);\n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy b/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n--- a/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n+++ b/hooks/src/test/groovy/com/okta/hooks/sdk/UserRegHooksTest.groovy\n@@ -104,7 +104,7 @@ class UserRegHooksTest implements HooksSupport {\n \n         def builder = Hooks.builder()\n             .userRegistration(denyRegistration())\n-        \n+\n         def expectedToString = expected \"\"\"\n         { \"commands\":[\n               { \"type\":\"com.okta.action.update\",\ndiff --git a/hooks/pom.xml b/hooks/pom.xml\n--- a/hooks/pom.xml\n+++ b/hooks/pom.xml\n@@ -17,6 +17,7 @@\n     <modelVersion>4.0.0</modelVersion>\n     <groupId>com.okta</groupId>\n     <artifactId>hooks</artifactId>\n+    <version>1.0.0</version>\n     <packaging>jar</packaging>\n     <name>Okta Hooks SDK</name>\n     <description>Okta Hooks SDK for Java</description>"
+  }
+]

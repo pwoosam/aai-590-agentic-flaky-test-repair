@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\nindex 1234567890..abcdef0123 100644\n--- a/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n+++ b/value-fixture/test/org/immutables/fixture/jackson/ObjectMappedTest.java\n@@ -149,7 +149,7 @@ public void anyGetterSetter() throws Exception {\n     String json = \"{\\\"A\\\":1,\\\"B\\\":true}\";\n     AnyGetterSetter value = OBJECT_MAPPER.readValue(json, AnyGetterSetter.class);\n     check(OBJECT_MAPPER.writeValueAsString(value)).is(json);\n-  }\n+  }\n \n   @Test\n   public void anyGetterInBuilderSetter() throws Exception {"
+  }
+]

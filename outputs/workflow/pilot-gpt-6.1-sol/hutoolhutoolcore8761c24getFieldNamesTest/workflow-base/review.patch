@@ -1,0 +1,10 @@
+--- a/hutool-core/src/test/java/cn/hutool/core/util/EnumUtilTest.java
++++ b/hutool-core/src/test/java/cn/hutool/core/util/EnumUtilTest.java
+@@ -30,5 +30,6 @@
+ 	@Test
+ 	public void getFieldNamesTest() {
+ 		List<String> names = EnumUtil.getFieldNames(TestEnum.class);
+-		Assert.assertEquals(CollUtil.newArrayList("type", "name"), names);
++		names.sort(String::compareTo);
++		Assert.assertEquals(CollUtil.newArrayList("name", "type"), names);
+ 	}

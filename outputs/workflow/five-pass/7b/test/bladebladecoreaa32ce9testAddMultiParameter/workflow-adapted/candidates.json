@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\n--- Flaky/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-18 14:21:21.100000000 +0600\n+++ Fixed/blade-core/src/test/java/com/hellokaton/blade/mvc/route/ANYMatcherTest.java\t2025-06-18 14:21:21.120000000 +0600\n@@ -26,6 +26,7 @@\n import java.util.regex.Pattern;\n \n /**\n+ * @author biezhi\n  * @date 2017/9/19\n  */\n public class ANYMatcherTest {\n@@ -79,7 +80,7 @@\n         Assert.assertEquals(\"ALL\\t/index\\t/index\", route.toString());\n \n         Route removeRoute = routeMatcher.lookupRoute(\"DELETE\", \"/remove\");\n-        Assert.assertEquals(\"DELETE\\t/remove\\t/remove\", removeRoute.toString());\n+        Assert.assertEquals(\"DELETE\\t/remove\\t/remove\", removeRoute.toString());\n \n     }\n \n"
+  }
+]

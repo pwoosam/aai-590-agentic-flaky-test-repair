@@ -1,0 +1,5 @@
+Old-side mismatch at core/src/main/java/org/everit/json/schema/loader/SchemaLoader.java:40 (declared position).
+Staged source: ''
+Patch old line: 'import org.everit.json.schema.regexp.JavaUtilRegexpFactory;'
+error: patch failed: core/src/main/java/org/everit/json/schema/loader/SchemaLoader.java:40
+error: core/src/main/java/org/everit/json/schema/loader/SchemaLoader.java: patch does not apply

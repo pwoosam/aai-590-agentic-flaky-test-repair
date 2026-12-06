@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\t2025-06-16 15:22:11.121611000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/ImportHooksTest.groovy\t2025-06-16 15:22:11.155611000 +0600\n@@ -114,7 +114,7 @@\n         def expectedToString = expected \"\"\"\n         { \"commands\": [{\n             \"type\": \"com.okta.action.update\",\n-            \"value\":{\n+            \"value\": {\n                 \"credential\": \"UNVERIFIED\"\n             }\n         }]\n"
+  }
+]

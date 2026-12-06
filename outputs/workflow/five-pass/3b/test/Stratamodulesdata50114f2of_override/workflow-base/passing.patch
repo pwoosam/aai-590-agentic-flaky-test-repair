@@ -1,0 +1,22 @@
+diff --git a/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java b/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java
+index 1234567890..abcdef0123 100644
+--- a/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java
++++ b/modules/data/src/test/java/com/opengamma/strata/data/scenario/ExtendedScenarioMarketDataTest.java
+@@ -50,7 +50,7 @@ public class ExtendedScenarioMarketDataTest {
+     ExtendedScenarioMarketData<String> test = ExtendedScenarioMarketData.of(ID3, VAL3, BASE_DATA);
+     assertThat(test.getId()).isEqualTo(ID3);
+     assertThat(test.getValue()).isEqualTo(VAL3);
+-    assertThat(test.getValuationDate()).isEqualTo(MarketDataBox.ofSingleValue(VAL_DATE));
++    assertThat(test.getValuationDate()).isEqualTo(MarketDataBox.ofSingleValue(VAL_DATE));
+     assertThat(test.containsValue(ID1)).isEqualTo(true);
+     assertThat(test.containsValue(ID2)).isEqualTo(true);
+     assertThat(test.containsValue(ID3)).isEqualTo(true);
+@@ -74,7 +74,7 @@ public class ExtendedScenarioMarketDataTest {
+     ExtendedScenarioMarketData<String> test = ExtendedScenarioMarketData.of(ID1, VAL3, BASE_DATA);
+     assertThat(test.getId()).isEqualTo(ID1);
+     assertThat(test.getValue()).isEqualTo(VAL3);
+-    assertThat(test.getValuationDate()).isEqualTo(MarketDataBox.ofSingleValue(VAL_DATE));
++    assertThat(test.getValuationDate()).isEqualTo(MarketDataBox.ofSingleValue(VAL_DATE));
+     assertThat(test.containsValue(ID1)).isEqualTo(true);
+     assertThat(test.containsValue(ID2)).isEqualTo(true);
+     assertThat(test.containsValue(ID3)).isEqualTo(false);

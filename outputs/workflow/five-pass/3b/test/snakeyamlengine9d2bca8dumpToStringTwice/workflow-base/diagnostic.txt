@@ -1,0 +1,1 @@
+Hunk diff line expected: diff --git a/src/main/java/org/snakeyaml/engine/v2/api/Dump.java b/src/main/java/org/snakeyaml/engine/v2/api/Dump.java

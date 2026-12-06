@@ -1,0 +1,5 @@
+Old-side mismatch at modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java:214 (declared position).
+Staged source: '    MarketData test = test1.combinedWith(test2);'
+Patch old line: '    assertThat(test.getValue(ID1)).isEqualTo(VAL1);'
+error: patch failed: modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java:214
+error: modules/data/src/test/java/com/opengamma/strata/data/MarketDataTest.java: patch does not apply

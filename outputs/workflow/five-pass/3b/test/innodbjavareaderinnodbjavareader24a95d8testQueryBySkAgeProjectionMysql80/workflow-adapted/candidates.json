@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-16 14:22:11.121021000 +0600\n+++ Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-16 14:22:11.155021000 +0600\n@@ -1119,7 +1119,7 @@\n     testQueryBySkAgeProjectionMysql80();\n   }\n \n-  public void testQueryBySkAgeProjection(Consumer<AssertThat> func) {\n+  public void testQueryBySkAgeProjection(Consumer<AssertThat> func) throws Exception {\n     AssertThat assertThat = assertTestOf(this);\n \n     func.accept(assertThat);\n"
+  }
+]

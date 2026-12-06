@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "--- a/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java\n+++ b/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java\n@@ -267,7 +267,7 @@ public class TestTaskProgressReporter {\n     assertThat(statusUpdateTimes).isEqualTo(2);\n   }\n \n-  @Test(timeout=10000)\n+  @Test(timeout=20000)\n   public void testBytesWrittenRespectingLimit() throws Exception {\n     // add 1024 to the limit to account for writes not controlled by the test\n     testBytesWrittenLimit(LOCAL_BYTES_WRITTEN + 1024, false);\n   }\n \n-  @Test(timeout=10000)\n+  @Test(timeout=20000)\n   public void testBytesWrittenExceedingLimit() throws Exception {\n   }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java b/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java\n--- a/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java\n+++ b/hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/test/java/org/apache/hadoop/mapred/TestTaskProgressReporter.java\n@@ -267,7 +267,7 @@ public class TestTaskProgressReporter {\n     assertThat(statusUpdateTimes).isEqualTo(2);\n   }\n \n-  @Test(timeout=10000)\n+  @Test(timeout=15000)\n   public void testBytesWrittenRespectingLimit() throws Exception {\n     // add 1024 to the limit to account for writes not controlled by the test\n     testBytesWrittenLimit(LOCAL_BYTES_WRITTEN + 1024, false);\n   }\n \n   @Test(timeout=10000)\n   public void testBytesWrittenExceedingLimit() throws Exception {"
+  }
+]

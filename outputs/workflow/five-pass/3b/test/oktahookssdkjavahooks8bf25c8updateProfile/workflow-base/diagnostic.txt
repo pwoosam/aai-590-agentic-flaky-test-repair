@@ -1,0 +1,1 @@
+Hunk diff line expected: @@ -120,7 +120,7 @@ class UserRegHooksTest implements HooksSupport {

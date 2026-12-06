@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n--- a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n+++ b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n@@ -121,7 +121,7 @@ public class ListFacetTests extends RefineTest {\n         Facet facet = facetConfig.apply(project);\n         facet.computeChoices(project, engine.getAllFilteredRows());\n         TestUtils.isSerializedTo(facet, selectedEmptyChoiceFacet);\n-        assertEquals(facet.getChoices().size(), 4);\n+        assertEquals(facet.getChoices().size(), 4, \"Facet should have 4 choices\");\n     }\n }"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n--- a/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n+++ b/main/tests/server/src/com/google/refine/browsing/facets/ListFacetTests.java\n@@ -121,7 +121,7 @@ public class ListFacetTests extends RefineTest {\n         Facet facet = facetConfig.apply(project);\n         facet.computeChoices(project, engine.getAllFilteredRows());\n         TestUtils.isSerializedTo(facet, selectedEmptyChoiceFacet);\n-        assertEquals(facet.getChoices().size(), 4);\n+        assertEquals(facet.getChoices().size(), 4, \"Facet should have 4 choices\");\n     }\n }"
+  }
+]

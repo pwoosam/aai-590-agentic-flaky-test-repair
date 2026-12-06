@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\n--- Flaky/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 12:21:21.100000000 +0600\n+++ Fixed/hooks/src/test/groovy/com/okta/hooks/sdk/TokenHooksTest.groovy\t2025-06-17 12:21:21.120000000 +0600\n@@ -147,7 +147,7 @@\n         def builder = Hooks.builder()\n             .oauth2(\n                 removeAccessTokenClaims(\"access1\", \"access2\", \"access3\"),\n-                removeIdTokenClaims(\"id1\", \"id2\", \"id3\"))\n+                removeIdTokenClaims(\"id1\", \"id2\", \"id3\", \"id4\"))\n \n         def expectedToString = expected \"\"\"\n         {\"commands\": [\n@@ -181,7 +181,7 @@\n         def builder = Hooks.builder()\n             .oauth2(replaceAccessTokenClaims([\n                 access1:    \"value1\",\n-                access2:    2,\n+                access2:    2.0,\n                 access3:    true,\n                 access4:    [\"one\", \"two\", \"three\"]]),\n                 replaceIdTokenClaims([\n"
+  }
+]

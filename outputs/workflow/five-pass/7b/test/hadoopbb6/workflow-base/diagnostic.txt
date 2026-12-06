@@ -1,0 +1,19 @@
+ YARN ResourceManager ................. SKIPPED
+[INFO] Apache Hadoop YARN NodeManager ..................... SKIPPED
+[INFO] Apache Hadoop YARN Server Tests .................... SKIPPED
+[INFO] Apache Hadoop YARN Client .......................... SKIPPED
+[INFO] Apache Hadoop MapReduce Client ..................... SKIPPED
+[INFO] Apache Hadoop MapReduce Core ....................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.813 s
+[INFO] Finished at: 2026-12-03T20:00:04Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Plugin org.codehaus.mojo:build-helper-maven-plugin:1.9 or one of its dependencies could not be resolved: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.mojo:build-helper-maven-plugin:jar:1.9 has not been downloaded from it before. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException

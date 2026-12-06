@@ -1,0 +1,5 @@
+Old-side mismatch at hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java:256 (declared position).
+Staged source: '    // the param of clone monitor should not be dirty'
+Patch old line: '    assertEquals(clone.toString(), monitor.toString());'
+error: patch failed: hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java:256
+error: hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java: patch does not apply

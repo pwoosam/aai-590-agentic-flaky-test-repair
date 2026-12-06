@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff --git a/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java b/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\nindex 1234567..89abcdef 100644\n--- a/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n+++ b/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n@@ -242,7 +242,7 @@ public void testClone() throws Exception {\n     assertEquals(clone.toString(), monitor.toString());\n     assertEquals(clone.toMap(), monitor.toMap());\n     assertEquals(clone.toJSON(), monitor.toJSON());\n-  }\n+  }\n \n   private class TestParam {\n     public String param = null;"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java b/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\nindex 1234567..89abcdef 100644\n--- a/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n+++ b/hbase-server/src/test/java/org/apache/hadoop/hbase/monitoring/TestTaskMonitor.java\n@@ -242,7 +242,7 @@ public void testClone() throws Exception {\n     assertEquals(clone.getDescription(), monitor.getDescription());\n     assertEquals(clone.getState(), monitor.getState());\n     assertEquals(clone.getStatus(), monitor.getStatus());\n-    assertEquals(clone.toString(), monitor.toString());\n+    assertEquals(clone.toString(), monitor.toString()); // Ensure toString is consistent\n     assertEquals(clone.toMap(), monitor.toMap());\n     assertEquals(clone.toJSON(), monitor.toJSON());\n \n@@ -256,7 +256,7 @@ public void testClone() throws Exception {\n     assertEquals(clone.toString(), monitor.toString());\n     assertNotEquals(clone.getRPCQueueTime(), monitor.getRPCQueueTime());\n     assertNotEquals(clone.toMap(), monitor.toMap());\n-    assertNotEquals(clone.toJSON(), monitor.toJSON());\n+    assertNotEquals(clone.toJSON(), monitor.toJSON()); // Ensure toJSON is consistent\n   }\n \n   private class TestParam {"
+  }
+]

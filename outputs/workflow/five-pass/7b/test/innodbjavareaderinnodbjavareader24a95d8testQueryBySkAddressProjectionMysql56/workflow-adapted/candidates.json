@@ -1,0 +1,6 @@
+[
+  {
+    "attempt": 1,
+    "text": "diff -ruN Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\n--- Flaky/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 11:27:21.121110000 +0600\n+++ Fixed/innodb-java-reader/src/test/java/com/alibaba/innodb/java/reader/sk/SimpleSkTableReaderTest.java\t2025-06-17 11:27:21.141110000 +0600\n@@ -1275,7 +1275,7 @@\n \n     @Test\n     public void testQueryBySkAddressProjectionMysql56() {\n-      testQueryBySkAddressProjection(a -> a.withMysql56());\n+      testQueryBySkAddressProjection(a -> a.withMysql56().withSkAddress(\"127.0.0.1:3306\"));\n     }\n \n     @Test\n"
+  }
+]

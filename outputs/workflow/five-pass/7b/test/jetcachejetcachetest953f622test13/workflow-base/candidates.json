@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "text": "```diff\ndiff --git a/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java b/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n--- a/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n+++ b/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n@@ -127,7 +127,7 @@ public class CreateCacheTest {\n                 cache1.put(\"KK1\", \"V1\");\n                 Assert.assertNull(cache_A1.get(\"KK1\"));\n                 Assert.assertNull(cache2.get(\"KK1\"));\n-                \n+\n                 Assert.assertSame(getTarget(cacheSameName1), getTarget(cacheSameName2));\n                 Assert.assertSame(getTarget(cacheSameName1),\n                         getTarget(configProvider.getCacheContext().getCache(\"sameCacheName\")));\n```"
+  },
+  {
+    "attempt": 2,
+    "text": "diff --git a/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java b/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n--- a/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n+++ b/jetcache-test/src/test/java/com/alicp/jetcache/anno/filed/CreateCacheTest.java\n@@ -127,7 +127,7 @@ public class CreateCacheTest {\n                 runGeneralTest();\n                 refreshTest();\n                 cacheWithoutConvertorTest();\n-                AbstractCacheTest.penetrationProtectTest(cacheWithProtect);\n+                AbstractCacheTest.penetrationProtectTest(cacheWithProtect, 1);\n                 testCacheWithLocalExpire();\n \n                 cache1.put(\"KK1\", \"V1\");"
+  }
+]
