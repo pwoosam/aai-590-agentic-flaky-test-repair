@@ -1,0 +1,16 @@
+arm,reproduced_status,reason,count
+workflow-base,not_checked,compile_failure,1
+workflow-base,not_checked,diff_not_applicable,23
+workflow-base,not_checked,duplicate_candidate,14
+workflow-base,not_checked,malformed_diff,48
+workflow-base,not_checked,none,5
+workflow-base,not_checked,policy_rejection,12
+workflow-base,not_checked,source_review_blocked,18
+workflow-base,not_checked,stage_ValueError,1
+workflow-base,not_checked,target_still_fails,25
+workflow-base,unsupported,unsupported_recipe,35
+workflow-adapted,not_checked,malformed_diff,17
+workflow-adapted,not_checked,policy_rejection,111
+workflow-adapted,not_checked,source_review_blocked,18
+workflow-adapted,not_checked,stage_ValueError,1
+workflow-adapted,unsupported,unsupported_recipe,35

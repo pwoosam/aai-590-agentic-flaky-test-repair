@@ -25,6 +25,15 @@
 !/outputs/workflow/five-pass/3b/**
 !/outputs/workflow/five-pass/7b/
 !/outputs/workflow/five-pass/7b/**
+!/outputs/workflow/five-pass/paper/
+!/outputs/workflow/five-pass/paper/artifact-index.json
+!/outputs/workflow/five-pass/paper/3b/
+!/outputs/workflow/five-pass/paper/7b/
+!/outputs/workflow/five-pass/paper/*/funnel.csv
+!/outputs/workflow/five-pass/paper/*/paired.csv
+!/outputs/workflow/five-pass/paper/*/reasons.csv
+!/outputs/workflow/five-pass/paper/*/retries.csv
+!/outputs/workflow/five-pass/paper/*/summary.md
 
 # Python and Jupyter
 .venv/

@@ -1,0 +1,2 @@
+arm,comparison,paired_cases,projects,difference,lower_95,upper_95,left_only,right_only
+workflow-adapted,workflow-base,182,21,-0.027472527472527472,-0.06716417910447761,-0.005076142131979695,0,5

@@ -2,29 +2,75 @@
 
 **AAI 590 Capstone: Multi-Agent Flaky-Test Repair for CI/CD**
 
-This repository supports a capstone paper on reproducing and repairing flaky tests
-in Java/Maven CI pipelines. The proposed system uses the Microsoft Agent Framework
-to coordinate failure reproduction, patch proposal, and isolated validation.
-Qwen2.5-Coder-3B-Instruct will be fine-tuned on existing source code and fixing
-patches from ReproFlake, without requiring new root-cause labels.
+This is the completed AAI 590 capstone repository for flaky-test repair in
+Java/Maven CI pipelines. It combines original-only repair prompts, QLoRA
+fine-tuning of Qwen2.5-Coder, and a Microsoft Agent Framework workflow that
+proposes patches and checks them with offline Maven in Docker.
 
-**Research question:** Does fine-tuning on prior flaky-test repairs improve the
-validated repair rate compared with the same agent workflow using the base model?
-Evaluation will use held-out projects, repeated tests under the conditions that
-trigger flakiness, and regression checks.
+**Research question:** Does fine-tuning on prior flaky-test repairs improve
+execution-based patch yield over the corresponding base model?
 
-## Current status
+**Result:** On the same 182 unseen cases from 21 projects, 3B base met the
+five-pass criterion on 5/182 cases (2.75%) and 7B base on 3/182 (1.65%).
+Both adapted models achieved 0/182. The results did not support the
+fine-tuning hypothesis under this protocol. A success meant five consecutive
+passes of the patched target test under the supported recipe; the final
+holdout did not rerun the original test, check regressions, or review
+assertion preservation. A passing candidate is not a confirmed repair.
+The earlier reproduction-based pilots used different checks and are reported
+separately in the [executed evaluation notebook](notebooks/evaluate_local.ipynb).
 
-The full-corpus data acquisition and exploratory analysis are complete.
-[dataset_acquisition_eda.ipynb](./dataset_acquisition_eda.ipynb) documents data
-cleaning, repair patterns, historical execution outcomes, and project-wise splits.
-[reproflake_data.py](./reproflake_data.py) supports acquisition, parsing, and
-reference-pair preparation. The [Colab pipeline](#train-and-compare-on-colab)
-implements LoRA training and static comparison against the same un-tuned Qwen
-checkpoint. The [workflow guide](WORKFLOW.md) shows how to reproduce a failure,
-validate candidate repairs in Maven, and run the paired comparison after the
-Qwen endpoints are deployed. Neither the EDA nor the static comparison
-establishes repair performance.
+## AAI 590 code requirements
+
+| Required component                     | Where to review it                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data Cleaning                          | [Acquisition and EDA notebook](dataset_acquisition_eda.ipynb) and [`reproflake_data.py`](reproflake_data.py): source and metadata integrity, normalization, duplicate and missing-value audit, project-disjoint splits. [`src/training/data.py`](src/training/data.py) and [`prepare.py`](src/training/prepare.py) build and check non-oracle training inputs. |
+| Exploratory Data Analysis              | The saved tables and figures in the [acquisition and EDA notebook](dataset_acquisition_eda.ipynb): category and missingness distributions, patch structure, historical execution evidence, and split composition.                                                                                                                                              |
+| Model/Pipeline Design and Building     | [`src/workflow/graph.py`](src/workflow/graph.py), [`maven.py`](src/workflow/maven.py), and [`src/five_pass_local.py`](src/five_pass_local.py); the [workflow guide](WORKFLOW.md) documents architecture, isolation, and replay.                                                                                                                                |
+| Model Training                         | [3B](notebooks/train_3B_colab.ipynb) and [7B](notebooks/train_7B_colab.ipynb) training notebooks, “Budgeted supervised fine-tuning”: pinned base, completion-only QLoRA, and adapter export.                                                                                                                                                                   |
+| Model Optimization                     | The same training notebooks: GPU/token-budget preflight, checkpoint selection by validation loss, and an optional lower-learning-rate challenger compared at a matched optimizer step if time permits. The saved 3B audit documents the selected run; a challenger is not assumed to have completed.                                                           |
+| Model/Pipeline Analysis and Discussion | The training notebooks’ matched likelihood and reference-diff diagnostics; [Sections 5 and 6 of the evaluation notebook](notebooks/evaluate_local.ipynb) and [`experiment.py`](src/workflow/experiment.py) for held-out yield, paired differences, terminal outcomes, retries, latency, and limitations.                                                       |
+
+## Repository contents
+
+| File or directory                                                                                                                                            | Purpose                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`README.md`](README.md), [`WORKFLOW.md`](WORKFLOW.md)                                                                                                       | Project overview, evidence map, and detailed setup, replay, and evaluation procedures.                                                                                                                                                                                                                                                                                                                   |
+| [`dataset_acquisition_eda.ipynb`](dataset_acquisition_eda.ipynb), [`reproflake_data.py`](reproflake_data.py)                                                 | Executed acquisition/cleaning/EDA walkthrough and reusable ReproFlake I/O and analysis helpers.                                                                                                                                                                                                                                                                                                          |
+| [`train_3B_colab.ipynb`](notebooks/train_3B_colab.ipynb), [`train_7B_colab.ipynb`](notebooks/train_7B_colab.ipynb)                                           | Self-contained Colab training, adapter selection, and static comparisons with the respective base checkpoint.                                                                                                                                                                                                                                                                                            |
+| [`serve_3B_colab.ipynb`](notebooks/serve_3B_colab.ipynb), [`serve_7B_colab.ipynb`](notebooks/serve_7B_colab.ipynb)                                           | Separate Colab deployments exposing pinned base and adapted identities for each family.                                                                                                                                                                                                                                                                                                                  |
+| [`evaluate_local.ipynb`](notebooks/evaluate_local.ipynb)                                                                                                     | Executed Apple Silicon holdouts, archived pilots, evidence summaries, and the capstone Results and Conclusion. Read saved outputs without running cells.                                                                                                                                                                                                                                                 |
+| [`src/`](src/), [`src/training/`](src/training/)                                                                                                             | Python package markers (`__init__.py`); `holdout_local.py` manages historical study configuration, review and provenance; `five_pass_local.py` freezes both final cohorts and checks ledger completeness. Training `data.py` implements pair construction and `prepare.py` exposes its CLI.                                                                                                              |
+| [`src/workflow/`](src/workflow/)                                                                                                                             | `__main__.py`: CLI; `cases.py`, `prepare.py`: case loading and staging; `prompting.py`, `providers.py`: prompt rendering and provider clients; `graph.py`: orchestration and patch checks; `diff_context.py`, `assertions.py`: diff and assertion checks; `maven.py`: isolated Java execution; `progress.py`, `experiment.py`: telemetry and summaries; `training_audit.py`: training-export provenance. |
+| [`prompts/`](prompts/)                                                                                                                                       | `qwen.toml` for patch proposal and retry feedback; `copilot.toml` for routing.                                                                                                                                                                                                                                                                                                                           |
+| [`workflow_fixture/`](workflow_fixture/), [`workflow_tests/`](workflow_tests/)                                                                               | Tiny Java/Maven fixture (`pom.xml`, `Value.java`, `ValueTest.java`) with `replay.json`, plus Python tests for notebook helpers, orchestration, handoff, cohort/evidence integrity, and patch/assertion validation.                                                                                                                                                                                       |
+| [`requirements.txt`](requirements.txt), [`requirements-workflow.txt`](requirements-workflow.txt), [`.env.example`](.env.example), [`.gitignore`](.gitignore) | Data/notebook and workflow dependencies, deployment variable template, and rules excluding credentials, raw data, and local build/cache files.                                                                                                                                                                                                                                                           |
+| [`outputs/workflow/`](outputs/workflow/)                                                                                                                     | Training audit and loss series; pilot comparisons, manifests and ledgers in `paper/` and `pilot-*/`; final freezes, run ledgers, candidate/attempt records, and compact tables in `five-pass/`. Raw datasets and generated local EDA files are not required to read the saved notebook.                                                                                                                  |
+
+## Review the results without live services
+
+- [3B training audit and loss curve](outputs/workflow/training/): checkpoint
+  provenance, logged training loss, and matched validation likelihood. Lower
+  teacher-forced loss does not establish better patch generation or rule out
+  overfitting.
+- [3B final manifest and ledger](outputs/workflow/five-pass/3b/),
+  [7B final manifest and ledger](outputs/workflow/five-pass/7b/), and
+  [both sets of summary tables and the artifact index](outputs/workflow/five-pass/paper/).
+  Each final ledger contains 364 outcomes. The tables retain blocked cases,
+  rejected candidates, and timeouts; elapsed time is time to a local outcome,
+  not time to a published PR.
+- To regenerate either family’s tables from its saved ledger without Docker,
+  downloads, or model calls, install `requirements-workflow.txt` and run:
+
+  ```bash
+  python -m src.workflow summarize --batch outputs/workflow/five-pass/3b/test \
+    --output outputs/workflow/five-pass/paper/3b
+  ```
+
+Start with the saved results or the [local replay](WORKFLOW.md#run-the-vertical-slice)
+before attempting a new live run. A new run needs the public ReproFlake archives,
+a compatible Docker/Maven installation, and the matching Colab deployment;
+see the [final holdout instructions](WORKFLOW.md#run-the-capstone-holdout-from-local-jupyter).
 
 ## Run the data analysis
 
@@ -94,7 +140,7 @@ test and original repository.
 
 ## Dataset and attribution
 
-ReproFlake, *A Dataset of Reproducible Flaky-Test Failures*:
+ReproFlake, _A Dataset of Reproducible Flaky-Test Failures_:
 
 - [Paper](https://arxiv.org/abs/2605.21677)
 - [Official website](https://sites.google.com/view/reproflakedataset)
@@ -148,10 +194,13 @@ or evidence of this project's agent performance.
 
 ## Train and compare on Colab
 
-The [3B training notebook](./notebooks/train_3B_colab.ipynb) is self-contained: the
-helpers, dependency list, and training script are included in its cells.
-It uses Qwen2.5-Coder-3B-Instruct with Unsloth NF4 QLoRA, FP16 compute, and a
-Colab T4, L4, or A100. No code ZIP, Git checkout, or alternate model profile is required.
+The [3B](notebooks/train_3B_colab.ipynb) and
+[7B](notebooks/train_7B_colab.ipynb) training notebooks are self-contained: each
+includes its helpers, dependencies, and training script. They use the respective
+Qwen2.5-Coder-Instruct checkpoint with Unsloth NF4 QLoRA and FP16 compute on
+Colab. No code ZIP or Git checkout is required. The detailed settings below
+describe the 3B procedure; for 7B use the settings and runtime checks in its
+own notebook.
 
 Prepare the original-only repair inputs after running the acquisition notebook:
 
@@ -229,19 +278,21 @@ Peak CUDA measurements describe PyTorch's allocator, not GPU-wide usage.
 
 ## Serve Qwen for the live MAF evaluation
 
-Open [the 3B serving notebook](./notebooks/serve_3B_colab.ipynb) in a fresh Colab GPU
-runtime and select the audited `train/adapter` directory from Drive. It serves
+Open the [3B](notebooks/serve_3B_colab.ipynb) or
+[7B](notebooks/serve_7B_colab.ipynb) serving notebook in a fresh Colab GPU
+runtime and select the matching `train/adapter` directory from Drive. It serves
 both the pinned base and the fine-tuned model from one GPU. The optional
 ngrok tunnel takes an `NGROK_AUTHTOKEN` from Colab Secrets. No OpenAI key is
 needed. The notebook's **Connection URL and MAF configuration**
 cell gives you the live URL and settings to put in the repository-root `.env`
 file (see [`.env.example`](./.env.example)) for the
-[local MAF evaluation](./WORKFLOW.md#connect-deployed-qwen-and-freeze-the-comparison).
+[local MAF evaluation](WORKFLOW.md#run-the-capstone-holdout-from-local-jupyter).
 
 ## Validation
 
 ```bash
-python -m compileall -q .
+python -m pip install -r requirements.txt -r requirements-workflow.txt
+python -m unittest discover -s workflow_tests -q
 python -m black --check .
 ```
 
@@ -262,3 +313,17 @@ NotebookClient(
 nbformat.write(notebook, path)
 PY
 ```
+
+## Acknowledgments and AI use
+
+ReproFlake supplies the benchmark and original execution evidence. The
+implementation builds on Microsoft Agent Framework, Qwen2.5-Coder, Unsloth,
+Hugging Face tooling, Maven, and Docker. GitHub Copilot assisted with
+implementation, debugging, documentation, and submission preparation.
+Separately, Qwen generated experiment patches; GPT-6.1 Sol was used for
+workflow routing and as a patch generator in one exploratory pilot, not as
+a final holdout arm. The reported numbers come from saved execution and
+training records, not from an AI-generated estimate.
+
+No separate license is declared for the repository. ReproFlake and the
+underlying projects retain their respective licenses.

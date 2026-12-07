@@ -1,8 +1,14 @@
-# Flaky-test repair experiment
+# Flaky-test repair workflow
 
-The Python Microsoft Agent Framework graph reproduces an original Java/Maven
-failure before asking for a repair. Copilot GPT-6.1 Sol only coordinates; the
-configured Qwen model is the only live diff generator. Maven and deterministic
+For the capstone’s final 182-case comparison, see the
+[five-pass holdout](#run-the-capstone-holdout-from-local-jupyter). The
+reproduction, regression, and assertion-review procedure below describes the
+general workflow and the earlier pilots, not the final scoring protocol.
+
+In the reproduction-based workflow, the Python Microsoft Agent Framework
+graph reproduces an original Java/Maven failure before asking for a repair.
+Copilot GPT-6.1 Sol can route the workflow; Qwen generates the diffs in the
+Qwen arms. Maven and deterministic
 validation code decide whether a candidate passes. Original target trials stop
 as soon as they show both a clean pass and a failure; the original regression
 suite still runs to establish a baseline. If only one outcome appears and
@@ -288,6 +294,7 @@ before recording any case results.
    add `--limit 10` (or another size) before executing **any** holdout case.
    This samples a seeded, project-aware cohort without reducing validation
    or dropping benchmark arms. The freeze records the population and selected IDs.
+
 4. Download the frozen held-out cohort, run it without changes, and export the
    paper tables:
 
@@ -313,8 +320,18 @@ A passing patch is evidence only for the test conditions actually exercised.
 
 ### Run the capstone holdout from local Jupyter
 
-For the final **five-pass evaluation**, start with the dedicated section in
-[`evaluate_local.ipynb`](notebooks/evaluate_local.ipynb). Freeze the full
+To review the completed study, open the saved
+[`evaluate_local.ipynb`](notebooks/evaluate_local.ipynb) without rerunning
+cells, or use the [recorded evidence](README.md#review-the-results-without-live-services).
+
+For a new **five-pass evaluation**, use Python 3.11+ and install `requirements.txt` and `requirements-workflow.txt`.
+
+For a fresh checkout, run `python -m src.workflow.prepare` from the repository
+root before freezing. With no `--split` argument this builds the case manifest
+from metadata without downloading the source archives. The holdout cell
+downloads only the archives needed by the frozen cohort.
+
+Start with the notebook's final five-pass section. Freeze the full
 test split directly and run the paired holdout with the 3B deployment, then switch
 the Colab serving notebook and local `.env` to 7B and repeat. Sol is not a
 holdout arm. Both families use the same cohort, generation settings and
@@ -328,22 +345,17 @@ Run each family's holdout cell after freezing that family; no confirmation
 string is needed. The cell still checks the frozen manifest and environment
 before execution.
 
-The notebook preserves candidate and passing-patch files locally under
-`outputs/workflow/five-pass/` alongside the run ledgers. The final Results
-and Conclusion are notebook Markdown cells; the analysis cell produces
-tables and an evidence index, not a separate prose export. The instructions
-below also describe the earlier reproduction-based pilot.
+The notebook preserves candidate and passing-patch files alongside the run
+ledgers. The saved study is under `outputs/workflow/five-pass/`. The final
+Results and Conclusion are notebook Markdown cells; the analysis cell
+produces tables and an evidence index, not a separate prose export.
 
-Open [`notebooks/evaluate_local.ipynb`](notebooks/evaluate_local.ipynb) in a
-native Apple Silicon kernel with the data, notebook, and workflow dependencies.
-Set the repository and Colab export paths in the first cell. Follow the phases
-in order: Docker and audit, endpoint identity, local source review, validation
-pilots, complete validation, freeze, holdout, and report. The notebook records
-local checks for publisher provenance, licenses and original-only inputs
-before enabling public-source transmission. It stops on flagged inputs
-rather than dropping cases. No separate review confirmation is needed.
+### Archived reproduction-based experiments
 
-The deadline pilot uses the same six validation cases for the Qwen workflow
+The historical notebook cells are not required to run or score the final
+holdout. The earlier 3B training-audit cell requires `REPROFLAKE_COLAB_EXPORT`
+to point to the local copy of the Colab run. The deadline pilot uses the same
+six validation cases for the Qwen workflow
 arms and GPT-6.1 Sol as a tool-free patch generator. The Sol option is
 restricted to explicitly selected validation smoke cases and cannot run a
 frozen test batch. The workflow and Maven budgets match the Qwen pilot; the
@@ -354,14 +366,12 @@ adapter on the same six cases. Configure the 7B endpoint and adapter in
 `.env`, then run the **Qwen 7B base and fine-tuned adapter** section.
 `doctor --qwen --qwen-checkpoint 7b` verifies both served identities; the
 7B pilot reuses the 3B workflow budgets and writes a separate manifest and
-ledger. This checks serving provenance, not 7B training provenance, and
-does not enable 7B for the frozen holdout.
+ledger. That pilot checks serving provenance, not 7B training provenance.
 
 The historical reproduction-based holdout cell still requires its launch
 string. After interruption, that notebook path can
 resume only at a complete-case boundary; preserve a partial case rather than
 mixing original baselines across its arms. The CLI remains unchanged. The
 evidence cell accepts only a complete frozen batch and writes the summary
-tables and evidence index under `outputs/workflow/paper/`. Sections 5 and 6
-are authored in notebook Markdown; the export cell copies the saved prose
-only when it is marked as reviewed against the completed test ledger.
+tables and evidence index under `outputs/workflow/paper/`. The historical
+full-validation batch was interrupted and is not used in the final results.

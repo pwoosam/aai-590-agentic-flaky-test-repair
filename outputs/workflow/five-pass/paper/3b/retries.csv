@@ -1,0 +1,5 @@
+arm,retry_category,dispatched,next_attempt_validated,next_attempt_validation_rate
+workflow-base,diff_not_applicable,30,2,0.066667
+workflow-base,malformed_diff,61,0,0.0
+workflow-base,target_still_fails,25,0,0.0
+workflow-adapted,malformed_diff,38,0,0.0
